@@ -1,4 +1,4 @@
-```
+
 x11docker: Create a new X server & run GUI applications and desktop 
            environments in docker and show them on your display.
            Useful to avoid security issues concerning X forwarding.
@@ -40,6 +40,8 @@ Options:
  
 X server options: 
      --auto            auto choose X server for docker applications (default)
+                       (regards options --wm and --gpu. If --wm=none, a desktop
+                       environment in container is assumed.)
  -a, --xpra            use xpra to show application windows on host display
                        (needs package 'xpra' to be installed.
                        On Ubuntu 16.04 also package 'xvfb')
@@ -86,7 +88,7 @@ No X server at all:
      --nothing         Do not provide any X or wayland server
      
 Window manager:
- -w, --wm COMMAND      host window manager to use. Default: 'none'.
+ -w, --wm COMMAND      host window manager to use.
                        If COMMAND='auto' or 'm', autodetect a host wm.
                        Usefull f.e to run single applications in Xephyr.
 
@@ -107,10 +109,15 @@ Screensize and related options:
                        Simulates multiple monitors. (experimental)
 
 Shared home, GPU, clipboard and sound options:
+     --user N          Create container user N (N=name or N=uid). Default: 
+                       same as host user. N can also be an unknown user id.
+                       You can specify a group id with N being 'user:gid'.
  -m, --home            share folder ~/x11docker/imagename in host home folder
                        with created container. (docker user namespaces will
                        be disabled if configured, currently not supported.)
-     --homedir         specify custom host folder for option --home.
+     --homedir DIR     specify custom host folder DIR for option --home.
+     --sharedir DIR    share host folder DIR with r/w access at same location.
+                       (can be specified multiple times for multiple folders).
  -c, --clipboard       share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
  -p, --pulseaudio      enable sound with pulseaudio over tcp. Needs
@@ -119,7 +126,7 @@ Shared home, GPU, clipboard and sound options:
                        /dev/dri. Works with all X and Wayland options except
                        --xpra --xephyr, --nxagent and --xdummy.
                        Needs MESA/OpenGL to be installed in image.
-                       Degrades container isolation, container access to GPU.
+                       Degrades container isolation. Container access to GPU.
                        
 Advanced options:
  -s, --sudo            use 'sudo' to run 'su -c docker ...' (Ubuntu special)
@@ -131,16 +138,13 @@ Advanced options:
                        for QT5 applications running on Wayland)
                        (needs dbus-x11 to be installed in image)
      --env VAR=value   set custom environment variable VAR=value
-     --cachedir DIR    custom cache folder. (Default: $HOME/.cache/x11docker)
-     --user N          instead of host user, share user N (N=name or N=uid)
-                       with container. N can be an unknown user id, too.
-                       You can specify a group id with N being 'user:gid'.
  -v, --verbose         be verbose
 
 Developer options:
      --showenv         echo $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
  -S, --sharewayland    share Wayland socket and WAYLAND_DISPLAY.
      --westonini FILE  custom weston.ini for --weston and --weston-xwayland.
+     --cachedir DIR    custom cache folder. (Default: $HOME/.cache/x11docker)
      --xhost+          set "xhost +" on new X server (testing purposes only)
      --no-auth         disable cookie authentication (testing purposes only)
      --trusted         Use trusted cookies for --hostdisplay and --kwin-native
@@ -172,7 +176,5 @@ Installation options   (needs root permissions):
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
 
-x11docker version: 3.5.0
+x11docker version: 3.5.3
 Please report issues at https://github.com/mviereck/x11docker
-
-```
