@@ -29,7 +29,7 @@ Dependencies:
   more important: 
       xpra xserver-xephyr weston xwayland xdotool xvfb
   less important: 
-      xclip pulseaudio kwin nxagent xvfb xdpyinfo
+      xclip pulseaudio kwin nxagent xdpyinfo
   least important:
       xserver-xorg-legacy xserver-xorg-video-dummy
 
@@ -48,12 +48,12 @@ X server options:
  -y, --xephyr          use Xephyr to show desktops in a window on host display
                        (needs package 'xserver-xephyr' to be installed)
  -A, --xpra-xwayland   use xpra to show single applications using Xwayland.
-                       Supports options --gpu and --scale.
-                       (needs xpra and xwayland, on X also weston and xdotool)
+                       Supports options --gpu and --scale. (Needs 'xpra' and 
+                       'xwayland', on X also 'weston' and 'xdotool')
  -Y, --weston-xwayland similar to --xephyr, but support of option --gpu.
-                       Use Weston with Xwayland. Runs as nested server
-                       in X or on its own from console. Needs packages 'weston'
-                       and 'xwayland' to be installed.
+                       Uses Weston with Xwayland. Runs as nested server
+                       in X or on its own from console. (Needs packages 'weston'
+                       and 'xwayland' to be installed.)
  -h, --hostdisplay     share host display :0, QUITE BAD CONTAINER ISOLATION.
                        Discouraged, use with full trusted images only.
                        Least overhead of all X server usage variations.
@@ -68,31 +68,33 @@ X server options:
 special X servers:
  -n, --nxagent         seamless like --xpra if --wm is empty or not given,
                        windowed like --xephyr if --wm is given or 'none'.
-                       Needs nxagent to be installed. (experimental)
+                       (Needs nxagent to be installed.) (experimental)
  -X, --xwayland        use Xwayland, needs a running Wayland compositor.
-                       Needs 'xwayland' to be installed.
+                       (Needs 'xwayland' to be installed.)
      --kwin-xwayland   like --weston-xwayland, but using kwin_wayland
  -N, --kwin-native     similar to --kwin-xwayland, but uses builtin xwayland
                        of kwin_wayland. (Experimental, testing purposes).
      --xdummy          invisible X server for custom setups of VNC, xpra
-                       or network access. Needs package 'xvfb' or 
-                       'xserver-xorg-video-dummy'
+                       or network access. (Needs package 'xvfb' or 
+                       'xserver-xorg-video-dummy'.)
                        
 No X server at all:
  -W, --weston          Weston without X for pure Wayland applications.
-                       Runs in X or from console. Needs package weston.
+                       Runs in X or from console. (Needs package weston.)
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
-                       (Needs already running Wayland compositor)
+                       (Needs already running Wayland compositor.)
  -K, --kwin            KWin without X for pure Wayland applications.
-                       Runs from X or from console. Needs kwin_wayland.
+                       Runs from X or from console. (Needs kwin_wayland.)
      --nothing         Do not provide any X or wayland server
      
 Window manager:
  -w, --wm COMMAND      host window manager to use.
-                       If COMMAND='auto' or 'm', autodetect a host wm.
+                       If COMMAND=auto or 'm', autodetect a host wm.
                        Usefull f.e to run single applications in Xephyr.
+                       If COMMAND=none or 'n', don't use a host wm, but assume
+                       a desktop environment in image (influences --auto).
 
-Screensize and related options:                       
+Screensize and related options:
  -f, --fullscreen      run Xephyr, nxagent or Weston in fullscreen mode.
      --size XxY        set Xephyr, Weston or KWin screen size (f.e. 800x600).
  -r, --resizeable      make Xephyr window resizeable (Note: some window
@@ -105,6 +107,7 @@ Screensize and related options:
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270  (flipped = mirrored).
      --dpi N           dpi value (dots per inch) to submit to clients.
+                       Influences font size of some applications.
      --output-count N  Count of outputs for Weston, KWin or Xephyr. Default: 1
                        Simulates multiple monitors. (experimental)
 
@@ -112,8 +115,8 @@ Shared home, GPU, clipboard and sound options:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
- -m, --home            share folder ~/x11docker/imagename in host home folder
-                       with created container. (docker user namespaces will
+ -m, --home            use a host folder ~/x11docker/imagename as home folder
+                       in container. (Note: docker user namespaces will
                        be disabled if configured, currently not supported.)
      --homedir DIR     specify custom host folder DIR for option --home.
      --sharedir DIR    share host folder DIR with r/w access at same location.
@@ -121,7 +124,7 @@ Shared home, GPU, clipboard and sound options:
  -c, --clipboard       share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
  -p, --pulseaudio      enable sound with pulseaudio over tcp. Needs
-                       pulseaudio to be installed on host and in image
+                       pulseaudio to be installed on host and in image.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
                        /dev/dri. Works with all X and Wayland options except
                        --xpra --xephyr, --nxagent and --xdummy.
@@ -154,14 +157,14 @@ Developer options:
                        If --gpu is set, --trusted is used.
      --vt N            use vt / tty N (affects --xorg, --xdummy, --xpra)
      --display N       use display number N
-     --ps              preserve container on exit (as a default, x11docker sets
-                       docker run option '--rm' to remove created container)
-     --ipc             set docker run option --ipc=host, BREAKS ISOLATION
+     --ps              preserve container on exit.
+     --ipc             set docker run option --ipc=host, BREAKS ISOLATION.
                        share host interprocess communication and shared memory.
                        Allows MIT-SHM extension.
-     --net             set docker run option --net=host, BREAKS ISOLATION
-                       share host network stack including dbus connections.
-     --cap-default     allow docker default container capabilities.
+     --net             set docker run option --net=host, BREAKS ISOLATION.
+                       share host network stack including dbus communication.
+     --cap-default     allow default docker container capabilities.
+                       (Default: '--cap-drop=ALL' to improve security).
      --root            allow root to run x11docker (discouraged).
 
 Options not starting docker or X server:
@@ -176,6 +179,6 @@ Installation options   (needs root permissions):
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
 
-x11docker version: 3.5.3
+x11docker version: 3.5.5
 Please report issues at https://github.com/mviereck/x11docker
 ```
