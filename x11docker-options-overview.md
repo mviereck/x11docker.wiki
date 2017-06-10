@@ -43,13 +43,15 @@ X server options:
                        (regards options --wm and --gpu. If --wm=none, a desktop
                        environment in container is assumed.)
  -a, --xpra            use xpra to show application windows on host display
-                       (needs package 'xpra' to be installed.
-                       On Ubuntu 16.04 also package 'xvfb')
+                       (needs package 'xpra' to be installed. On Ubuntu 16.04 
+                       also package 'xvfb'). If option --wm is given, xpra runs 
+                       in desktop mode like --xephyr.
  -y, --xephyr          use Xephyr to show desktops in a window on host display
                        (needs package 'xserver-xephyr' to be installed)
  -A, --xpra-xwayland   use xpra to show single applications using Xwayland.
                        Supports options --gpu and --scale. (Needs 'xpra' and 
-                       'xwayland', on X also 'weston' and 'xdotool')
+                       'xwayland', on X also 'weston' and 'xdotool') If option
+                       --wm is given, xpra runs in desktop mode like --xephyr.
  -Y, --weston-xwayland similar to --xephyr, but support of option --gpu.
                        Uses Weston with Xwayland. Runs as nested server
                        in X or on its own from console. (Needs packages 'weston'
@@ -179,6 +181,7 @@ Installation options   (needs root permissions):
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
 
-x11docker version: 3.5.5
+x11docker version: 3.5.5.2
 Please report issues at https://github.com/mviereck/x11docker
+
 ```
