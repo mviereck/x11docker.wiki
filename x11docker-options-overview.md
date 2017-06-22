@@ -59,13 +59,13 @@ X server options:
  -h, --hostdisplay     share host display :0, QUITE BAD CONTAINER ISOLATION.
                        Discouraged, use with full trusted images only.
                        Least overhead of all X server usage variations.
- -x, --xorg            use new core Xorg server, Runs from console.
+ -x, --xorg            use new core Xorg server. Runs from console.
                        On Ubuntu 16.04 you need package xserver-xorg-legacy.
                        Edit file '/etc/X11/Xwrapper.conf' and 
                        replace line:        allowed_users=console
                        with lines           allowed_users=anybody
                                             needs_root_rights=yes
-                       (This allows to start from within X, too!)
+                       (This allows to start from within X, too.)
  
 special X servers:
  -n, --nxagent         seamless like --xpra if --wm is empty or not given,
@@ -113,7 +113,7 @@ Screensize and related options:
      --output-count N  Count of outputs for Weston, KWin or Xephyr. Default: 1
                        Simulates multiple monitors. (experimental)
 
-Shared home, GPU, clipboard and sound options:
+User, shared folders, GPU, clipboard and sound options:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
@@ -146,6 +146,8 @@ Advanced options:
  -v, --verbose         be verbose
 
 Developer options:
+     --sudouser        sudo without password for container user (testing only,
+                       severe reduction of default x11docker security).
      --showenv         echo $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
  -S, --sharewayland    share Wayland socket and WAYLAND_DISPLAY.
      --westonini FILE  custom weston.ini for --weston and --weston-xwayland.
@@ -175,13 +177,13 @@ Options not starting docker or X server:
      --orphaned        cleanup check for orphaned containers and cache files
 
 Installation options   (needs root permissions):
-     --install         install x11docker (and x11docker-gui) on your system
+     --install         install x11docker and x11docker-gui on your system
                        (uses /usr/local/bin, creates icon and desktop entry,
                        creates /usr/share/doc/x11docker for readme and license)
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
 
-x11docker version: 3.5.5.2
+x11docker version: 3.5.6
 Please report issues at https://github.com/mviereck/x11docker
 
 ```
