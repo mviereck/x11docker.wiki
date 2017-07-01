@@ -15,6 +15,13 @@ To run a host application on a new X server:
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
 To run only a new empty X server:
   x11docker [OPTIONS]
+To run a HTML5 web application (needs package websockify):
+  Example:
+    read Xenv < <(x11docker --xdummy  x11docker/lxde pcmanfm)
+    echo $Xenv && export $Xenv
+    xpra start $DISPLAY --use-display --html=on --bind-tcp=localhost:14500
+  (In your browser go to adress:  http://localhost:14500
+   Further infos at https://xpra.org/trac/wiki/Clients/HTML5 ).
 
  * The new X server will be terminated once dockered application is closed.
  * On systems without a root password like Ubuntu, use option '--sudo'.
@@ -183,7 +190,6 @@ Installation options   (needs root permissions):
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
 
-x11docker version: 3.5.6
+x11docker version: 3.5.7
 Please report issues at https://github.com/mviereck/x11docker
-
 ```
