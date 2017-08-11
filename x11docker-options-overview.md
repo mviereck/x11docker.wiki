@@ -1,7 +1,6 @@
 ```
-x11docker: Create a new X server & run GUI applications and desktop 
-           environments in docker and show them on your display.
-           Useful to avoid security issues concerning X forwarding.
+x11docker: Run GUI applications and desktop environments in docker.
+           Avoids X security leaks using additional X servers.
            Container user is same as host user to avoid root in container.
            Default docker container capabilities are dropped.
            Wayland support included. Published under MIT license.
@@ -81,17 +80,21 @@ special X servers:
  -X, --xwayland        use Xwayland, needs a running Wayland compositor.
                        (Needs 'xwayland' to be installed.)
      --kwin-xwayland   like --weston-xwayland, but using kwin_wayland
- -N, --kwin-native     similar to --kwin-xwayland, but uses builtin xwayland
-                       of kwin_wayland. (Experimental, testing purposes).
-     --xdummy          invisible X server for custom setups of VNC, xpra
-                       or network access. (Needs package 'xvfb' or 
-                       'xserver-xorg-video-dummy'.)
+ -N, --kwin-native     Seamless X and Wayland together. Experimental.
+     --xdummy          invisible X server. (needs 'xserver-xorg-video-dummy')
+     --xvfb            invisible X server. (needs 'xvfb')
+                       --xdummy and --xvfb can be used for custom access,
+                       for example with xpra and/or ssh. They include
+                       option --showenv.
+                       Along with option --gpu, an invisible setup with Weston,
+                       Xwayland and xdotool is used (instead of Xdummy or Xvfb) 
                        
 No X server at all:
  -W, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
                        (Needs already running Wayland compositor.)
+                       (Can be combined with --hostdisplay.)
  -K, --kwin            KWin without X for pure Wayland applications.
                        Runs from X or from console. (Needs kwin_wayland.)
      --nothing         Do not provide any X or wayland server
@@ -102,6 +105,8 @@ Window manager:
                        Usefull f.e to run single applications in Xephyr.
                        If COMMAND=none or 'n', don't use a host wm, but assume
                        a desktop environment in image (influences --auto).
+ -d, --desktop         use windowed desktop mode (influences --auto).
+                       (setting option --wm=none has the same effect).
 
 Screensize and related options:
  -f, --fullscreen      run Xephyr, nxagent or Weston in fullscreen mode.
@@ -112,7 +117,7 @@ Screensize and related options:
                        Allowed for --xpra and --xpra-xwayland: 0.25 ... 8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
-     --rotate N        Rotate display (--weston and --weston-xwayland only)
+     --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270  (flipped = mirrored).
      --dpi N           dpi value (dots per inch) to submit to clients.
@@ -141,25 +146,28 @@ User, shared folders, GPU, clipboard and sound options:
                        Degrades container isolation. Container access to GPU.
                        
 Advanced options:
- -s, --sudo            use 'sudo' to run 'su -c docker ...' (Ubuntu special)
- -P, --no-password     don't ask for root password
  -o, --no-xhost        disable any access to host X server granted by xhost
  -E, --waylandenv      set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
- -d, --dbus            start image command with dbus-launch (often needed
-                       for QT5 applications running on Wayland)
+ -b, --dbus            start image command with dbus-launch.
+                       (often needed for QT5 applications running on Wayland)
                        (needs dbus-x11 to be installed in image)
      --env VAR=value   set custom environment variable VAR=value
  -v, --verbose         be verbose
+     --pw FRONTEND     choose frontend for password prompt. Possible FRONTEND:
+                      pkexec su sudo gksu gksudo lxsu lxsudo kdesu kdesudo none
 
 Developer options:
      --sudouser        sudo without password for container user (testing only,
                        severe reduction of default x11docker security).
+     --hostuser USER   run X (and container user) as user USER. Default is
+                       result of $(logname). (x11docker needs to run as root).
      --showenv         echo $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
  -S, --sharewayland    share Wayland socket and WAYLAND_DISPLAY.
      --westonini FILE  custom weston.ini for --weston and --weston-xwayland.
      --cachedir DIR    custom cache folder. (Default: $HOME/.cache/x11docker)
-     --xhost+          set "xhost +" on new X server (testing purposes only)
+     --xhost STR       set "xhost STR" on new X server (see 'man xhost').
+                       (Use with care. '--xhost +' allows access for everyone).
      --no-auth         disable cookie authentication (testing purposes only)
      --trusted         Use trusted cookies for --hostdisplay and --kwin-native
  -   --untrusted       create untrusted cookies. Restricts X access. 
@@ -175,8 +183,10 @@ Developer options:
      --net             set docker run option --net=host, BREAKS ISOLATION.
                        share host network stack including dbus communication.
      --cap-default     allow default docker container capabilities.
-                       (Default: '--cap-drop=ALL' to improve security).
-     --root            allow root to run x11docker (discouraged).
+                       Disables contaier security hardening normally done with
+                        '--cap-drop=ALL --security-opt=no-new-privileges'
+     --rw              Allow read/write access to container root filesystem
+                       (default for --user=root and --sudouser)
 
 Options not starting docker or X server:
      --license         show license of script (MIT) and exit
@@ -185,11 +195,18 @@ Options not starting docker or X server:
 
 Installation options   (needs root permissions):
      --install         install x11docker and x11docker-gui on your system
-                       (uses /usr/local/bin, creates icon and desktop entry,
+                       (uses /usr/bin, creates xdg icon and desktop entry,
                        creates /usr/share/doc/x11docker for readme and license)
      --update          update x11docker with latest version from github
      --remove          remove x11docker from your system
+     
+Weaknesses / ToDo:
+ - If docker daemon runs with --selinux-enabled, it is disabled for x11docker 
+   containers as it inhibits access to X unix socket.
+   Compare: http://www.projectatomic.io/blog/2015/06/using-volumes-with-docker-can-cause-problems-with-selinux/
+ - User namespace remapping has limited support and is disabled for 
+   options --home and --homedir.
 
-x11docker version: 3.5.7
+x11docker version: 3.6.0
 Please report issues at https://github.com/mviereck/x11docker
 ```
