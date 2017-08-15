@@ -6,7 +6,7 @@ x11docker: Run GUI applications and desktop environments in docker.
            Wayland support included. Published under MIT license.
 
 Usage:
-To run a docker image with new X server (auto-choosing X server option):
+To run a docker image with new X server (auto-choosing X server):
   x11docker [OPTIONS] IMAGE [COMMAND]
   x11docker [OPTIONS] -- "[DOCKER_RUN_OPTIONS]" IMAGE [COMMAND [ARG1 ARG2 ...]]
 To run a host application on a new X server:
@@ -99,7 +99,7 @@ No X server at all:
                        Runs from X or from console. (Needs kwin_wayland.)
      --nothing         Do not provide any X or wayland server
      
-Window manager:
+Host window manager and container desktop environment:
  -w, --wm COMMAND      host window manager to use.
                        If COMMAND=auto or 'm', autodetect a host wm.
                        Usefull f.e to run single applications in Xephyr.
@@ -146,6 +146,7 @@ User, shared folders, GPU, clipboard and sound options:
                        Degrades container isolation. Container access to GPU.
                        
 Advanced options:
+     --no-entrypoint   disable ENTRYPOINT in image to allow other commands, too
  -o, --no-xhost        disable any access to host X server granted by xhost
  -E, --waylandenv      set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
@@ -154,8 +155,11 @@ Advanced options:
                        (needs dbus-x11 to be installed in image)
      --env VAR=value   set custom environment variable VAR=value
  -v, --verbose         be verbose
+     --silent          do not show any terminal messages
+     --stdout          show stdout of image command
+     --stderr          show stderr of image command
      --pw FRONTEND     choose frontend for password prompt. Possible FRONTEND:
-                      pkexec su sudo gksu gksudo lxsu lxsudo kdesu kdesudo none
+                     pkexec su sudo gksu gksudo lxsu lxsudo kdesu kdesudo none
 
 Developer options:
      --sudouser        sudo without password for container user (testing only,
@@ -207,6 +211,6 @@ Weaknesses / ToDo:
  - User namespace remapping has limited support and is disabled for 
    options --home and --homedir.
 
-x11docker version: 3.6.0
+x11docker version: 3.6.1
 Please report issues at https://github.com/mviereck/x11docker
 ```
