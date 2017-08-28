@@ -110,11 +110,9 @@ Host window manager and container desktop environment:
 
 Screensize and related options:
  -f, --fullscreen      run Xephyr, nxagent or Weston in fullscreen mode.
-     --size XxY        set Xephyr, Weston or KWin screen size (f.e. 800x600).
- -r, --resizeable      make Xephyr window resizeable (Note: some window
-                       managers/desktops won't like this and may misbehave).
- -l, --scale N         scale factor N for xpra or Weston. 
-                       Allowed for --xpra and --xpra-xwayland: 0.25 ... 8.0.
+     --size XxY        set screen size of new X server (f.e. 800x600).
+ -l, --scale N         scale factor N for xpra, Xorg or Weston. 
+                       Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
      --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
@@ -159,7 +157,8 @@ Advanced options:
      --stdout          show stdout of image command
      --stderr          show stderr of image command
      --pw FRONTEND     choose frontend for password prompt. Possible FRONTEND:
-                     pkexec su sudo gksu gksudo lxsu lxsudo kdesu kdesudo none
+                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
+                         pkexec beesu none
 
 Developer options:
      --sudouser        sudo without password for container user (testing only,
@@ -211,6 +210,6 @@ Weaknesses / ToDo:
  - User namespace remapping has limited support and is disabled for 
    options --home and --homedir.
 
-x11docker version: 3.6.1
+x11docker version: 3.6.1.11
 Please report issues at https://github.com/mviereck/x11docker
 ```
