@@ -108,7 +108,7 @@ Host window manager and container desktop environment:
  -d, --desktop         use windowed desktop mode (influences --auto).
                        (setting option --wm=none has the same effect).
 
-Screensize and related options:
+Screensize and appearance options:
  -f, --fullscreen      run Xephyr, nxagent or Weston in fullscreen mode.
      --size XxY        set screen size of new X server (f.e. 800x600).
  -l, --scale N         scale factor N for xpra, Xorg or Weston. 
@@ -122,6 +122,7 @@ Screensize and related options:
                        Influences font size of some applications.
      --output-count N  Count of outputs for Weston, KWin or Xephyr. Default: 1
                        Simulates multiple monitors. (experimental)
+     --xfishtank       Show fish tank on new X server (needs xfishtank)
 
 User, shared folders, GPU, clipboard and sound options:
      --user N          Create container user N (N=name or N=uid). Default: 
@@ -210,6 +211,6 @@ Weaknesses / ToDo:
  - User namespace remapping has limited support and is disabled for 
    options --home and --homedir.
 
-x11docker version: 3.6.1.11
+x11docker version: 3.6.2
 Please report issues at https://github.com/mviereck/x11docker
 ```
