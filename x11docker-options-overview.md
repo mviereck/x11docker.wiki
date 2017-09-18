@@ -45,51 +45,47 @@ Options:
      --xonly           only create empty X server (default for no image name)
  
 X server options: 
-     --auto            auto choose X server for docker applications (default)
-                       (regards options --wm and --gpu. If --wm=none, a desktop
-                       environment in container is assumed.)
- -a, --xpra            use xpra to show application windows on host display
-                       (needs package 'xpra' to be installed. On Ubuntu 16.04 
-                       also package 'xvfb'). If option --wm is given, xpra runs 
-                       in desktop mode like --xephyr.
- -y, --xephyr          use Xephyr to show desktops in a window on host display
-                       (needs package 'xserver-xephyr' to be installed)
- -A, --xpra-xwayland   use xpra to show single applications using Xwayland.
-                       Supports options --gpu and --scale. (Needs 'xpra' and 
-                       'xwayland', on X also 'weston' and 'xdotool') If option
-                       --wm is given, xpra runs in desktop mode like --xephyr.
- -Y, --weston-xwayland similar to --xephyr, but support of option --gpu.
-                       Uses Weston with Xwayland. Runs as nested server
-                       in X or on its own from console. (Needs packages 'weston'
-                       and 'xwayland' to be installed.)
- -h, --hostdisplay     share host display :0, QUITE BAD CONTAINER ISOLATION.
-                       Discouraged, use with full trusted images only.
-                       Least overhead of all X server usage variations.
- -x, --xorg            use new core Xorg server. Runs from console.
-                       On Ubuntu 16.04 you need package xserver-xorg-legacy.
-                       Edit file '/etc/X11/Xwrapper.conf' and 
+     --auto            Auto choose X server for docker applications (default).
+                       (Regards options --desktop, --gpu and --wm).
+ -a, --xpra            Use xpra to show application windows on host display.
+                       (Needs 'xpra' to be installed. On Ubuntu 16.04 also 
+                       'xvfb'. With option --desktop it runs in desktop mode.)
+ -y, --xephyr          Use Xephyr to show desktops in a window on host display.
+                       (Needs 'Xephyr' to be installed)
+ -A, --xpra-xwayland   Use xpra to show single applications using Xwayland.
+                       Supports options --gpu and --scale. (Needs 'xpra', 
+                       'Xwayland', 'weston' and 'xdotool').
+ -Y, --weston-xwayland Similar to --xephyr, but support of option --gpu.
+                       Runs as nested server in X or on its own from console. 
+                       (Needs 'weston' and 'Xwayland' to be installed.)
+ -h, --hostdisplay     Share host display :0, QUITE BAD CONTAINER ISOLATION!
+                       Least overhead of all X server options.
+ -x, --xorg            Use new core Xorg server. Runs ootb from console.
+                       Switch tty with <CTRL><ALT><F1>....<F12>.
+                       To run from within X, edit '/etc/X11/Xwrapper.conf' and
                        replace line:        allowed_users=console
                        with lines           allowed_users=anybody
                                             needs_root_rights=yes
-                       (This allows to start from within X, too.)
+                       Ubuntu 16.04 and debian 9: install xserver-xorg-legacy.
  
-special X servers:
- -n, --nxagent         seamless like --xpra if --wm is empty or not given,
-                       windowed like --xephyr if --wm is given or 'none'.
-                       (Needs nxagent to be installed.) (experimental)
- -X, --xwayland        use Xwayland, needs a running Wayland compositor.
-                       (Needs 'xwayland' to be installed.)
-     --kwin-xwayland   like --weston-xwayland, but using kwin_wayland
+Special X servers:
+ -n, --nxagent         Like --xpra for single applications, but faster.
+                       With --desktop like --xephyr, but resizeable.
+                       (Needs 'nxagent' to be installed.) (experimental)
  -N, --kwin-native     Seamless X and Wayland together. Experimental.
-     --xdummy          invisible X server. (needs 'xserver-xorg-video-dummy')
-     --xvfb            invisible X server. (needs 'xvfb')
+     --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
+ -X, --xwayland        Use Xwayland, needs a running Wayland compositor.
+                       (Needs 'Xwayland' to be installed.)
+     --xdummy          Invisible X server. (Needs 'xserver-xorg-video-dummy')
+     --xvfb            Invisible X server. (Needs 'xvfb')
                        --xdummy and --xvfb can be used for custom access,
-                       for example with xpra and/or ssh. They include
-                       option --showenv.
+                       for example with VNC or ssh. 
+                       Output of environment variables on stdout.
                        Along with option --gpu, an invisible setup with Weston,
                        Xwayland and xdotool is used (instead of Xdummy or Xvfb) 
+     --nothing         Do not provide any X or wayland server
                        
-No X server at all:
+Wayland without X:
  -W, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
@@ -97,120 +93,103 @@ No X server at all:
                        (Can be combined with --hostdisplay.)
  -K, --kwin            KWin without X for pure Wayland applications.
                        Runs from X or from console. (Needs kwin_wayland.)
-     --nothing         Do not provide any X or wayland server
      
 Host window manager and container desktop environment:
- -w, --wm COMMAND      host window manager to use.
+ -d, --desktop         Indicate desktop environment in image.
+ -w, --wm COMMAND      Host window manager to use.
                        If COMMAND=auto or 'm', autodetect a host wm.
                        Usefull f.e to run single applications in Xephyr.
-                       If COMMAND=none or 'n', don't use a host wm, but assume
-                       a desktop environment in image (influences --auto).
- -d, --desktop         use windowed desktop mode (influences --auto).
-                       (setting option --wm=none has the same effect).
 
 Screensize and appearance options:
- -f, --fullscreen      run Xephyr, nxagent or Weston in fullscreen mode.
-     --size XxY        set screen size of new X server (f.e. 800x600).
- -l, --scale N         scale factor N for xpra, Xorg or Weston. 
+ -f, --fullscreen      Run Xephyr, nxagent or Weston in fullscreen mode.
+     --size XxY        Screen size of new X server (f.e. 800x600).
+ -l, --scale N         Scale/zoom factor N for xpra, Xorg or Weston. 
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
      --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
-                       flipped-180, flipped-270  (flipped = mirrored).
+                       flipped-180, flipped-270.  (flipped = mirrored)
      --dpi N           dpi value (dots per inch) to submit to clients.
                        Influences font size of some applications.
-     --output-count N  Count of outputs for Weston, KWin or Xephyr. Default: 1
-                       Simulates multiple monitors. (experimental)
+     --output-count N  Multiple outputs for Weston, KWin or Xephyr.
      --xfishtank       Show fish tank on new X server (needs xfishtank)
 
-User, shared folders, GPU, clipboard and sound options:
-     --user N          Create container user N (N=name or N=uid). Default: 
-                       same as host user. N can also be an unknown user id.
-                       You can specify a group id with N being 'user:gid'.
- -m, --home            use a host folder ~/x11docker/imagename as home folder
-                       in container. (Note: docker user namespaces will
-                       be disabled if configured, currently not supported.)
-     --homedir DIR     specify custom host folder DIR for option --home.
-     --sharedir DIR    share host folder DIR with r/w access at same location.
+Shared folders, GPU, clipboard and sound options:
+ -m, --home            Share a host folder ~/x11docker/imagename as home folder
+                       in container.
+     --homedir DIR     Specify custom host folder DIR for option --home.
+     --sharedir DIR    Share host folder (or file) DIR with r/w access.
                        (can be specified multiple times for multiple folders).
- -c, --clipboard       share clipboard between X servers (works best with xpra.
+ -c, --clipboard       Share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
- -p, --pulseaudio      enable sound with pulseaudio over tcp. Needs
-                       pulseaudio to be installed on host and in image.
+ -p, --pulseaudio      Sound with pulseaudio over tcp. Needs
+                       'pulseaudio' to be installed on host and in image.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
-                       /dev/dri. Works with all X and Wayland options except
-                       --xpra --xephyr, --nxagent and --xdummy.
-                       Needs MESA/OpenGL to be installed in image.
+                       /dev/dri. Needs MESA/OpenGL to be installed in image.
                        Degrades container isolation. Container access to GPU.
                        
 Advanced options:
-     --no-entrypoint   disable ENTRYPOINT in image to allow other commands, too
- -o, --no-xhost        disable any access to host X server granted by xhost
- -E, --waylandenv      set some environment variables summoning some toolkits
+     --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+ -o, --no-xhost        Disable any access to host X server granted by xhost
+ -E, --waylandenv      Set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
- -b, --dbus            start image command with dbus-launch.
-                       (often needed for QT5 applications running on Wayland)
-                       (needs dbus-x11 to be installed in image)
-     --env VAR=value   set custom environment variable VAR=value
- -v, --verbose         be verbose
-     --silent          do not show any terminal messages
-     --stdout          show stdout of image command
-     --stderr          show stderr of image command
-     --pw FRONTEND     choose frontend for password prompt. Possible FRONTEND:
+ -b, --dbus            Start image command with dbus-launch.
+                       (often needed for QT5 applications running on Wayland).
+                       (Needs dbus-x11 to be installed in image)
+     --env VAR=value   Set custom environment variable VAR=value
+ -v, --verbose         Be verbose. (Shows logfiles).
+     --silent          Do not show any terminal messages.
+     --stdout          Show stdout of container applications.
+     --stderr          Show stderr of container applcations.
+     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
 
 Developer options:
-     --sudouser        sudo without password for container user (testing only,
-                       severe reduction of default x11docker security).
-     --hostuser USER   run X (and container user) as user USER. Default is
+     --user N          Create container user N (N=name or N=uid). Default: 
+                       same as host user. N can also be an unknown user id.
+                       You can specify a group id with N being 'user:gid'.
+     --sudouser        sudo without password for container user,
+                       Severe reduction of default x11docker security!
+     --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker needs to run as root).
      --showenv         echo $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
- -S, --sharewayland    share Wayland socket and WAYLAND_DISPLAY.
-     --westonini FILE  custom weston.ini for --weston and --weston-xwayland.
-     --cachedir DIR    custom cache folder. (Default: $HOME/.cache/x11docker)
-     --xhost STR       set "xhost STR" on new X server (see 'man xhost').
+ -S, --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
+     --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
+     --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
+     --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
                        (Use with care. '--xhost +' allows access for everyone).
-     --no-auth         disable cookie authentication (testing purposes only)
+     --no-auth         Disable cookie authentication.
      --trusted         Use trusted cookies for --hostdisplay and --kwin-native
- -   --untrusted       create untrusted cookies. Restricts X access. 
+ -   --untrusted       Create untrusted cookies. Restricts X access. 
                        Default for --hostdisplay and --kwin-native to avoid
                        MIT-SHM errors. Avoids keylogging with --hostdisplay.
                        If --gpu is set, --trusted is used.
-     --vt N            use vt / tty N (affects --xorg, --xdummy, --xpra)
-     --display N       use display number N
-     --ps              preserve container on exit.
-     --ipc             set docker run option --ipc=host, BREAKS ISOLATION.
-                       share host interprocess communication and shared memory.
-                       Allows MIT-SHM extension.
-     --net             set docker run option --net=host, BREAKS ISOLATION.
-                       share host network stack including dbus communication.
-     --cap-default     allow default docker container capabilities.
-                       Disables contaier security hardening normally done with
+     --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra)
+     --display N       Use display number N
+     --ps              Preserve container and cache files on exit.
+     --ipc             Set docker run option --ipc=host, BREAKS ISOLATION.
+                       Shares host interprocess communication and 
+                       shared memory. Allows MIT-SHM extension.
+     --net             Set docker run option --net=host, BREAKS ISOLATION.
+                       Shares host network stack including dbus communication.
+     --cap-default     Allow default docker container capabilities.
+                       Disables container security hardening normally done with
                         '--cap-drop=ALL --security-opt=no-new-privileges'
      --rw              Allow read/write access to container root filesystem
-                       (default for --user=root and --sudouser)
+                       (default for --user=root and --sudouser).
 
 Options not starting docker or X server:
-     --license         show license of script (MIT) and exit
-     --starter         create starter on desktop and exit
-     --orphaned        cleanup check for orphaned containers and cache files
+     --license         Show license of script (MIT) and exit.
+     --starter         Create starter on desktop and exit.
+     --orphaned        Cleanup check for orphaned containers and cache files.
 
 Installation options   (needs root permissions):
-     --install         install x11docker and x11docker-gui on your system
-                       (uses /usr/bin, creates xdg icon and desktop entry,
-                       creates /usr/share/doc/x11docker for readme and license)
-     --update          update x11docker with latest version from github
-     --remove          remove x11docker from your system
-     
-Weaknesses / ToDo:
- - If docker daemon runs with --selinux-enabled, it is disabled for x11docker 
-   containers as it inhibits access to X unix socket.
-   Compare: http://www.projectatomic.io/blog/2015/06/using-volumes-with-docker-can-cause-problems-with-selinux/
- - User namespace remapping has limited support and is disabled for 
-   options --home and --homedir.
+     --install         Install x11docker and x11docker-gui on your system.
+     --update          Update x11docker with latest version from github.
+     --remove          Remove x11docker from your system.
 
-x11docker version: 3.6.2
+x11docker version: 3.6.2.2
 Please report issues at https://github.com/mviereck/x11docker
 ```
