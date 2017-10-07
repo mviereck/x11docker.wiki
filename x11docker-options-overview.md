@@ -89,7 +89,7 @@ X server options:
                        Ubuntu 16.04 and debian 9: Install xserver-xorg-legacy.
  
 Special X servers:
- -n, --nxagent         Like --xpra for single applications, but faster.
+ -n, --nxagent         Like --xpra for single applications, but faster startup.
                        With --desktop like --xephyr, but resizeable.
                        (Needs 'nxagent' to be installed). (Experimental).
  -N, --kwin-native     Seamless X and Wayland together. (Experimental).
@@ -127,18 +127,18 @@ Screensize and appearance options:
      --dpi N           dpi value (dots per inch) to submit to clients.
                        Influences font size of some applications.
      --output-count N  Multiple outputs for Weston, KWin or Xephyr.
-     --xfishtank       Show fish tank on new X server (needs xfishtank)
+     --xfishtank       Show fish tank on new X server (needs 'xfishtank').
                        
 Advanced options:
  -v, --verbose         Be verbose. (Shows logfiles).
      --silent          Do not show any terminal messages.
      --stdout          Show stdout of container applications.
-     --stderr          Show stderr of container applcations.
+     --stderr          Show stderr of container applications.
  -E, --waylandenv      Set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
  -b, --dbus            Start image command with dbus-launch.
                        (often needed for QT5 applications running on Wayland).
-                       (Needs dbus-x11 to be installed in image)
+                       (Needs 'dbus-launch' to be installed in image)
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
@@ -148,7 +148,7 @@ Developer options:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
-     --sudouser        sudo without password for container user,
+     --sudouser        sudo without password for container user.
                        Severe reduction of default x11docker security!
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
@@ -162,7 +162,7 @@ Developer options:
  -o, --no-xhost        Disable any access to host X server granted by xhost
      --no-auth         Disable cookie authentication on new X server.
      --trusted         Use trusted cookies for --hostdisplay and --kwin-native
- -   --untrusted       Create untrusted cookies. Restricts X access. 
+     --untrusted       Create untrusted cookies. Restricts X access. 
                        Default for --hostdisplay and --kwin-native to avoid
                        MIT-SHM errors. Avoids keylogging with --hostdisplay.
                        If --gpu is set, --trusted is used.
@@ -191,7 +191,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.6.2.4
+x11docker version: 3.6.2.6
 Please report issues at https://github.com/mviereck/x11docker
-
 ```
