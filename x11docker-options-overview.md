@@ -62,7 +62,9 @@ Shared folders, GPU, clipboard and sound options:
  -p, --pulseaudio      Sound with pulseaudio over tcp. Needs
                        'pulseaudio' to be installed on host and in image.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
-                       /dev/dri. Needs MESA/OpenGL to be installed in image.
+                       /dev/dri. Works best with open source drivers (mesa)
+                       installed on host and in image. Closed source drivers 
+                       need to be the very same on host and in image.
                        Degrades container isolation. Container access to GPU.
 
 X server options: 
@@ -72,7 +74,7 @@ X server options:
                        (Needs 'xpra' to be installed. On Ubuntu 16.04 also 
                        'Xvfb'. With option --desktop it runs in desktop mode.)
  -y, --xephyr          Use Xephyr to show desktops in a window on host display.
-                       (Needs 'Xephyr' to be installed)
+                       (Needs 'Xephyr'. Possible fallback alternative: 'Xnest').
  -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
                        (Needs 'xpra', 'Xwayland', 'weston' and 'xdotool').
  -Y, --weston-xwayland Like --xephyr, but supports option --gpu.
@@ -137,9 +139,10 @@ Advanced options:
  -E, --waylandenv      Set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
  -b, --dbus            Start image command with dbus-launch.
-                       (often needed for QT5 applications running on Wayland).
-                       (Needs 'dbus-launch' to be installed in image)
+                       (Needed often for QT5 applications running on Wayland).
+                       (Needs 'dbus-launch' to be installed in image).
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --no-internet     Disable internet access for container.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
@@ -184,13 +187,13 @@ Developer options:
 Options not starting docker or X server:
      --license         Show license of x11docker (MIT) and exit.
      --starter         Create starter on desktop and exit.
-     --orphaned        Clean up orphaned containers and cache files.
+     --cleanup         Clean up orphaned containers and cache files.
 
 Installation options   (needs root permissions):
      --install         Install x11docker and x11docker-gui on your system.
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.6.2.6
+x11docker version: 3.6.3
 Please report issues at https://github.com/mviereck/x11docker
 ```
