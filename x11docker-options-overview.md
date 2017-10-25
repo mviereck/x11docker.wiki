@@ -62,8 +62,8 @@ Shared folders, GPU, clipboard and sound options:
  -p, --pulseaudio      Sound with pulseaudio over tcp. Needs
                        'pulseaudio' to be installed on host and in image.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
-                       /dev/dri. Works best with open source drivers (mesa)
-                       installed on host and in image. Closed source drivers 
+                       /dev/dri. Works best with open source drivers installed
+                       on host and OpenGL/Mesa in image. Closed source drivers 
                        need to be the very same on host and in image.
                        Degrades container isolation. Container access to GPU.
 
@@ -133,7 +133,7 @@ Screensize and appearance options:
                        
 Advanced options:
  -v, --verbose         Be verbose. (Shows logfiles).
-     --silent          Do not show any terminal messages.
+     --silent          Do not show terminal messages (except errors).
      --stdout          Show stdout of container applications.
      --stderr          Show stderr of container applications.
  -E, --waylandenv      Set some environment variables summoning some toolkits
@@ -194,6 +194,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.6.3
+x11docker version: 3.6.3.9
 Please report issues at https://github.com/mviereck/x11docker
 ```
