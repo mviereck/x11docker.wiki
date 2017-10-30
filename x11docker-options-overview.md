@@ -35,7 +35,7 @@ Dependencies on host:
        xclip pulseaudio kwin_wayland nxagent xdpyinfo Xvfb
    * least important:
        xserver-xorg-legacy xserver-xorg-video-dummy xfishtank
-       xdg-user-dir xdg-icon-resource unzip
+       xdg-desktop-icon xdg-icon-resource unzip
 Dependencies in image:
   Doesn't have dependencies inside of docker images, except for special 
   options --gpu, --pulseaudio and --dbus, see below at option descriptions.
@@ -61,6 +61,10 @@ Shared folders, GPU, clipboard and sound options:
                        Most other X servers need xclip to be installed).
  -p, --pulseaudio      Sound with pulseaudio over tcp. Needs
                        'pulseaudio' to be installed on host and in image.
+     --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
+                       set desired sound card with:   --env ALSA_CARD=cardname
+                       Degrades isolation. Container access to sound hardware.
+                       Pulseaudio running on host can disturb ALSA sound.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
                        /dev/dri. Works best with open source drivers installed
                        on host and OpenGL/Mesa in image. Closed source drivers 
@@ -94,7 +98,6 @@ Special X servers:
  -n, --nxagent         Like --xpra for single applications, but faster startup.
                        With --desktop like --xephyr, but resizeable.
                        (Needs 'nxagent' to be installed). (Experimental).
- -N, --kwin-native     Seamless X and Wayland together. (Experimental).
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
  -X, --xwayland        Use Xwayland, needs a running Wayland compositor.
                        (Needs 'Xwayland' to be installed.)
@@ -164,11 +167,10 @@ Developer options:
                        (Use with care. '--xhost +' allows access for everyone).
  -o, --no-xhost        Disable any access to host X server granted by xhost
      --no-auth         Disable cookie authentication on new X server.
-     --trusted         Use trusted cookies for --hostdisplay and --kwin-native
+     --trusted         Use trusted cookies for --hostdisplay
      --untrusted       Create untrusted cookies. Restricts X access. 
-                       Default for --hostdisplay and --kwin-native to avoid
-                       MIT-SHM errors. Avoids keylogging with --hostdisplay.
-                       If --gpu is set, --trusted is used.
+                       Default for --hostdisplay to avoid keylogging and
+                       MIT-SHM errors. If --gpu is set, --trusted is used.
      --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra)
      --display N       Use display number N
      --ps              Preserve container and cache files on exit.
@@ -194,6 +196,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.6.3.9
+x11docker version: 3.7.0
 Please report issues at https://github.com/mviereck/x11docker
 ```
