@@ -43,13 +43,17 @@ Dependencies in image:
 Options:
      --help            display this message and exit
  -e, --exe             execute host application on new X server (no docker)
-     --xonly           only create empty X server (default if no image name)
+     --xonly           only create empty X server
      
 Container desktop environment, host window manager:
  -d, --desktop         Indicate desktop environment in image.
- -w, --wm COMMAND      Host window manager to use.
-                       Usefull f.e to run single applications in Xephyr.
-                       If COMMAND is 'auto' or 'm', autodetect a host wm.
+ -w, --wm COMMAND      Host window manager to use for single applications in
+                       desktop-like X server options like --xephyr.
+                       If COMMAND is 'auto' or 'm', it autodetects a host wm.
+ -W, --wayland         Set up a wayland environment. (Some QT5 apps also need
+                       --dbus, some GTK3 apps must run without --dbus.)
+ -b, --dbus            Start image command with dbus-launch.
+                       (Needs 'dbus-launch' to be installed in image).
 
 Shared folders, GPU, clipboard and sound options:
  -m, --home            Share a host folder ~/x11docker/imagename as home folder
@@ -59,12 +63,11 @@ Shared folders, GPU, clipboard and sound options:
                        (can be specified multiple times for multiple folders).
  -c, --clipboard       Share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
- -p, --pulseaudio      Sound with pulseaudio over tcp. Needs
-                       'pulseaudio' to be installed on host and in image.
+ -p, --pulseaudio      Sound with pulseaudio over tcp. Degrades isolation.
+                       Needs 'pulseaudio' to be installed on host and in image.
      --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
-                       set desired sound card with:   --env ALSA_CARD=cardname
+                       define desired sound card with: --env ALSA_CARD=cardname
                        Degrades isolation. Container access to sound hardware.
-                       Pulseaudio running on host can disturb ALSA sound.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
                        /dev/dri. Works best with open source drivers installed
                        on host and OpenGL/Mesa in image. Closed source drivers 
@@ -97,11 +100,12 @@ X server options:
 Special X servers:
  -n, --nxagent         Like --xpra for single applications, but faster startup.
                        With --desktop like --xephyr, but resizeable.
-                       (Needs 'nxagent' to be installed). (Experimental).
+                       (Needs 'nxagent', best since nxagent version 3.5.99).
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
+                       (Needs 'kwin_wayland' and 'Xwayland').
  -X, --xwayland        Use Xwayland, needs a running Wayland compositor.
                        (Needs 'Xwayland' to be installed.)
-     --xdummy          Invisible X server. (Needs 'xserver-xorg-video-dummy')
+     --xdummy          Invisible X server. (Needs Xorg's dummy video driver)
      --xvfb            Invisible X server. (Needs 'Xvfb')
                        --xdummy and --xvfb can be used for custom access,
                        for example with VNC or ssh. 
@@ -111,7 +115,7 @@ Special X servers:
      --nothing         Do not provide any X or wayland server.
                        
 Wayland without X:
- -W, --weston          Weston without X for pure Wayland applications.
+ -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
                        (Needs already running Wayland compositor.)
@@ -141,20 +145,27 @@ Advanced options:
      --stderr          Show stderr of container applications.
  -E, --waylandenv      Set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
- -b, --dbus            Start image command with dbus-launch.
-                       (Needed often for QT5 applications running on Wayland).
-                       (Needs 'dbus-launch' to be installed in image).
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
      --no-internet     Disable internet access for container.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
+                         
+Init system:
+     --tini            Default: init system tini (builtin of docker).
+     --no-init         No init system in container. Image command is PID 1.
+     --runit           Init system runit. Degrades container isolation.
+     --systemd         Init system systemd. Degrades container isolation.
+                       Works best with fedora based images.
+                       Debian based images need option --sys-admin, too.
+     --sys-admin       Advanced container privileges (--cap-add SYS_ADMIN).
+                       Do not use with security in mind.
 
 Developer options:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
-     --sudouser        sudo without password for container user.
+     --sudouser        Add user to group sudo, password:  x11docker
                        Severe reduction of default x11docker security!
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
@@ -196,6 +207,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.7.0
+x11docker version: 3.8.0
 Please report issues at https://github.com/mviereck/x11docker
 ```
