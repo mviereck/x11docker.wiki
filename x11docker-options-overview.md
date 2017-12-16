@@ -4,13 +4,14 @@ x11docker: Run GUI applications and desktop environments in docker.
  Focus on security:
    * Avoids X security leaks using additional X servers.
    * Container user is same as host user to avoid root in container.
-   * Default docker container capabilities are dropped.
+   * Default docker container capabilities are dropped (except 'chown').
  Features:
    * Hardware acceleration for OpenGL
    * Pulseaudio sound
    * Clipboard sharing
    * Persistent home folders
    * Wayland support
+   * Init system support
    * No dependencies in docker images
  
 Usage:
@@ -37,8 +38,8 @@ Dependencies on host:
        xserver-xorg-legacy xserver-xorg-video-dummy xfishtank
        xdg-desktop-icon xdg-icon-resource unzip
 Dependencies in image:
-  Doesn't have dependencies inside of docker images, except for special 
-  options --gpu, --pulseaudio and --dbus, see below at option descriptions.
+  Doesn't have dependencies inside of docker images, except for
+  options --gpu and --pulseaudio, see below at option descriptions.
    
 Options:
      --help            display this message and exit
@@ -52,8 +53,7 @@ Container desktop environment, host window manager:
                        If COMMAND is 'auto' or 'm', it autodetects a host wm.
  -W, --wayland         Set up a wayland environment. (Some QT5 apps also need
                        --dbus, some GTK3 apps must run without --dbus.)
- -b, --dbus            Start image command with dbus-launch.
-                       (Needs 'dbus-launch' to be installed in image).
+ -b, --dbus            Run image command with dbus-launch (s.a. --dbusdaemon)
 
 Shared folders, GPU, clipboard and sound options:
  -m, --home            Share a host folder ~/x11docker/imagename as home folder
@@ -155,12 +155,17 @@ Init system:
      --tini            Default: init system tini (builtin of docker).
      --no-init         No init system in container. Image command is PID 1.
      --runit           Init system runit. Degrades container isolation.
+     --openrc          Init system OpenRC. Degrades container isolation a bit,
+                       but needs less capabilities than --runit and --systemd.
      --systemd         Init system systemd. Degrades container isolation.
-                       Works best with fedora based images.
+                       Works best with fedora based images. For faster startup,
+                       mask services that fail in container anyway.
                        Debian based images need option --sys-admin, too.
      --sys-admin       Advanced container privileges (--cap-add SYS_ADMIN).
                        Do not use with security in mind.
-
+     --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
+                       Can be used with --openrc.
+                       
 Developer options:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
@@ -170,34 +175,32 @@ Developer options:
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
      --env VAR=value   Set custom environment variable VAR=value
-     --showenv         echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
+     --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
+     --dbusdaemon      Run dbus system daemon and consolekit in container.
  -S, --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
-     --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
-     --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
                        (Use with care. '--xhost +' allows access for everyone).
- -o, --no-xhost        Disable any access to host X server granted by xhost
+ -o, --no-xhost        Disable any access to host X server granted by xhost.
      --no-auth         Disable cookie authentication on new X server.
      --trusted         Use trusted cookies for --hostdisplay
      --untrusted       Create untrusted cookies. Restricts X access. 
                        Default for --hostdisplay to avoid keylogging and
                        MIT-SHM errors. If --gpu is set, --trusted is used.
-     --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra)
-     --display N       Use display number N
+     --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
+     --display N       Use display number N for new X server.
+     --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
+     --ipc             Sets docker option --ipc=host, disables IPC namespacing.
+                       Severe reduction of container isolation! Shares 
+                       host interprocess communication and shared memory. 
+                       Allows MIT-SHM extension of X servers.
+     --net             Set docker run option --net=host, disables network
+                       namespacing. Severe reduction of container isolation!
+                       Shares host network stack, allows dbus communication.
+     --cap-default     Allow default docker container capabilities and 
+                       disable container security hardening of x11docker.
+     --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
      --ps              Preserve container and cache files on exit.
-     --ipc             Set docker run option --ipc=host, BREAKS ISOLATION.
-                       Shares host interprocess communication and 
-                       shared memory. Allows MIT-SHM extension.
-     --net             Set docker run option --net=host, BREAKS ISOLATION.
-                       Shares host network stack including dbus communication.
-     --cap-default     Allow default docker container capabilities.
-                       Disables container security hardening normally done with
-                        '--cap-drop=ALL --security-opt=no-new-privileges'
-                       (default for --user=root and --sudouser).
-     --rw              Allow read/write access to container root filesystem
-                       (default for --user=root and --sudouser).
-
-Options not starting docker or X server:
+                       
      --license         Show license of x11docker (MIT) and exit.
      --starter         Create starter on desktop and exit.
      --cleanup         Clean up orphaned containers and cache files.
@@ -207,6 +210,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.8.0
+x11docker version: 3.9.0.3
 Please report issues at https://github.com/mviereck/x11docker
 ```
