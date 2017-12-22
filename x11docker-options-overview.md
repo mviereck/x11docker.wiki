@@ -158,11 +158,7 @@ Init system:
      --openrc          Init system OpenRC. Degrades container isolation a bit,
                        but needs less capabilities than --runit and --systemd.
      --systemd         Init system systemd. Degrades container isolation.
-                       Works best with fedora based images. For faster startup,
-                       mask services that fail in container anyway.
-                       Debian based images need option --sys-admin, too.
-     --sys-admin       Advanced container privileges (--cap-add SYS_ADMIN).
-                       Do not use with security in mind.
+                       For faster startup mask services that fail in container.
      --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
                        Can be used with --openrc.
                        
@@ -177,6 +173,7 @@ Developer options:
      --env VAR=value   Set custom environment variable VAR=value
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
      --dbusdaemon      Run dbus system daemon and consolekit in container.
+                       With --systemd: unmask dbus and systemd-logind.
  -S, --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
                        (Use with care. '--xhost +' allows access for everyone).
@@ -198,6 +195,9 @@ Developer options:
                        Shares host network stack, allows dbus communication.
      --cap-default     Allow default docker container capabilities and 
                        disable container security hardening of x11docker.
+     --sys-admin       Advanced container privileges (--cap-add SYS_ADMIN).
+                       Use only for troubleshooting with --systemd.
+                       Do not use with security in mind.
      --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
      --ps              Preserve container and cache files on exit.
                        
@@ -210,6 +210,6 @@ Installation options   (needs root permissions):
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.0.3
+x11docker version: 3.9.0.5
 Please report issues at https://github.com/mviereck/x11docker
 ```
