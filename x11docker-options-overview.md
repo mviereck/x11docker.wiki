@@ -12,7 +12,7 @@ x11docker: Run GUI applications and desktop environments in docker.
    * Clipboard sharing
    * Persistent home folders
    * Wayland support
-   * Init system support (systemd, openrc, runit)
+   * Init system support (systemd, openrc, runit, tini)
     
 Usage:
 To run a docker image with new X server (auto-choosing X server):
@@ -43,62 +43,64 @@ Dependencies in image:
   options --gpu and --pulseaudio, see below at option descriptions.
    
 Options:
-     --help            display this message and exit
- -e, --exe             execute host application on new X server (no docker)
-     --xonly           only create empty X server
+     --help            display this message and exit.
+ -e, --exe             execute host application on new X server (no docker).
+     --xonly           only create empty X server.
      
-Container environment:
+Basic settings: (especially influencing auto choosing X server)
  -d, --desktop         Indicate desktop environment in image.
  -W, --wayland         Set up a wayland environment. (Some QT5 apps also need
-                       --dbus, some GTK3 apps must run without --dbus.)
- -b, --dbus            Run image command with dbus-launch (s.a. --dbusdaemon)
+                       option --dbus, some GTK3 apps must run without --dbus.)
  -w, --wm COMMAND      Host window manager to use for single applications in
                        nested X server options like --xephyr.
                        To autodetect a host wm, use --wm=auto or short: -wm
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
-
-Shared folders, GPU, clipboard and sound options:
- -m, --home            Share a host folder ~/x11docker/imagename as home folder
-                       in container (to store persistent data).
-     --homedir DIR     Specify custom host folder DIR for option --home.
-     --sharedir DIR    Share host folder (or file) DIR with r/w access.
-                       (can be specified multiple times for multiple folders).
- -c, --clipboard       Share clipboard between X servers (works best with xpra.
-                       Most other X servers need xclip to be installed).
- -p, --pulseaudio      Sound with pulseaudio over tcp. Degrades isolation.
-                       Needs 'pulseaudio' to be installed on host and in image.
-     --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
-                       define desired sound card with: --env ALSA_CARD=cardname
-                       Degrades isolation. Container access to sound hardware.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
                        /dev/dri. Works best with open source drivers installed
                        on host and OpenGL/Mesa in image. Closed source drivers 
                        need to be the very same on host and in image.
                        Degrades container isolation. Container access to GPU.
 
+Shared folders:
+ -m, --home            Share a host folder ~/x11docker/imagename as home folder
+                       in container (to store persistent data).
+     --homedir DIR     Specify custom host folder DIR for option --home.
+     --sharedir DIR    Share host folder (or file) DIR with r/w access.
+                       (can be specified multiple times for multiple folders).
+                       
+Clipboard and sound options:
+ -c, --clipboard       Share clipboard between X servers (works best with xpra.
+                       Most other X servers need xclip to be installed).
+ -p, --pulseaudio      Sound with pulseaudio over tcp. Degrades isolation.
+                       Needs 'pulseaudio' on host and in image.
+     --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
+                       define desired sound card with: --env ALSA_CARD=cardname
+                       Degrades isolation. Container access to sound hardware.
+
 X server options: 
      --auto            Auto choose X server for docker applications (default).
-                       (Regards options --desktop, --gpu and --wm).
+                       (Regards options --desktop, --gpu, --wayland and --wm).
  -a, --xpra            Use xpra to show application windows on host display.
-                       (Needs 'xpra' to be installed. On Ubuntu 16.04 also 
-                       'Xvfb'. With option --desktop it runs in desktop mode.)
- -y, --xephyr          Use Xephyr to show desktops in a window on host display.
-                       (Needs 'Xephyr'. Possible fallback alternative: 'Xnest').
+                       (Needs 'xpra' on host. Get it from www.xpra.org.
+                       With option --desktop xpra runs in nested desktop mode.)
+ -y, --xephyr          Use nested X server Xephyr to show container desktops 
+                       in a window on host display. (Needs 'Xephyr' or 'Xnest').
+                       With option --wm=auto usefull for single apps, too.
  -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
                        (Needs 'xpra', 'Xwayland', 'weston' and 'xdotool').
  -Y, --weston-xwayland Like --xephyr, but supports option --gpu.
                        Runs as nested server in X or on its own from console. 
-                       (Needs 'weston' and 'Xwayland' to be installed.)
- -h, --hostdisplay     Share host display :0, QUITE BAD CONTAINER ISOLATION!
+                       (Needs 'weston' and 'Xwayland'.)
+ -h, --hostdisplay     Share host display :0, quite bad container isolation!
                        Least overhead of all X server options.
- -x, --xorg            Use new core Xorg server. Runs ootb from console.
+ -x, --xorg            Run new core Xorg server. Runs ootb from console.
                        Switch tty with <CTRL><ALT><F1>....<F12>.
                        To run from within X, edit '/etc/X11/Xwrapper.conf' and
                        replace line:        allowed_users=console
                        with lines           allowed_users=anybody
                                             needs_root_rights=yes
-                       Ubuntu 16.04 and debian 9: Install xserver-xorg-legacy.
+                       Debian 9 and Ubuntu 16.04: Install xserver-xorg-legacy.
                        
 Special X servers:
  -n, --nxagent         Like --xpra for single applications, but faster startup.
@@ -112,12 +114,12 @@ Special X servers:
      --xvfb            Invisible X server. (Needs 'Xvfb')
                        --xdummy and --xvfb can be used for custom access,
                        for example with VNC or ssh. 
-                       Output of environment variables on stdout.
-                       Along with option --gpu, an invisible setup with Weston,
+                       Output of environment variables on stdout. (--showenv)
+                       Along with option --gpu an invisible setup with Weston,
                        Xwayland and xdotool is used (instead of Xdummy or Xvfb)
-     --nothing         Do not provide any X or wayland server.
+     --nothing         Do not provide any X or Wayland server.
                        
-Wayland without X:
+Wayland without X: (see also above: --wayland)
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -K, --kwin            KWin without X for pure Wayland applications.
@@ -128,7 +130,7 @@ Wayland without X:
  -E, --waylandenv      Set some environment variables summoning some toolkits
                        to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
 
-Screensize and appearance options:
+X appearance options:
  -f, --fullscreen      Run Xephyr, nxagent or Weston in fullscreen mode.
      --size XxY        Screen size of new X server (f.e. 800x600).
  -l, --scale N         Scale/zoom factor N for xpra, Xorg or Weston. 
@@ -154,7 +156,7 @@ Advanced options:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
                          
-Init system:
+Init system and dbus daemon:
      --tini            Default: init system tini (built-in of docker).
      --no-init         No init system in container. Image command is PID 1.
      --runit           Init system runit. Degrades container isolation.
@@ -167,22 +169,25 @@ Init system:
                        Needs 'systemd' installed in image.
      --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
                        Can be used with --openrc.
+     --dbus-daemon     Run dbus system daemon in container. (includes --dbus)
+ -b, --dbus            Run image command with dbus-launch.
                        
-\*\*\*Developer options:
-
-Container user:
+User settings:
      --user N          Create container user N (N=name or N=uid). Default: 
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
-     --sudouser        Add user to group sudo, password:  x11docker
-                       Severe reduction of default x11docker security!
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
+     --sudouser        Allow sudo and su for container user. Use with care,
+                       severe reduction of default x11docker security!
+                       Password:  x11docker
 
 Container environment:
-     --dbus-daemon     Run dbus system daemon in container.
      --env VAR=value   Set custom environment variable VAR=value
+                       Special usecase for language: '--env LANG=$LANG'
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
+                       For custom access to new X server. Get environment
+                       with:  read xenv < <(x11docker --showenv [...])
      --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
 
 X authentication: 
@@ -210,6 +215,8 @@ Container capabilities:
                        Shares host network stack, allows dbus communication.
      --cap-default     Allow default docker container capabilities and 
                        disable container security hardening of x11docker.
+       Custom capabilities can be added with --cap-add=CAP after  --
+     
 Miscellaneous:
      --starter         Create starter on desktop and exit.
      --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
@@ -217,11 +224,11 @@ Miscellaneous:
      --ps              Preserve container and cache files on exit.
      --cleanup         Clean up orphaned containers and cache files.
 
-Installation options (needs root permissions):
+Installation options (need root permissions):
      --install         Install x11docker and x11docker-gui on your system.
      --update          Update x11docker with latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.1
+x11docker version: 3.9.1.4
 Please report issues at https://github.com/mviereck/x11docker
 ```
