@@ -225,10 +225,10 @@ Miscellaneous:
      --cleanup         Clean up orphaned containers and cache files.
 
 Installation options (need root permissions):
-     --install         Install x11docker and x11docker-gui on your system.
-     --update          Update x11docker with latest version from github.
+     --install         Install x11docker and x11docker-gui from current folder.
+     --update          Download and install latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.1.4
+x11docker version: 3.9.2
 Please report issues at https://github.com/mviereck/x11docker
 ```
