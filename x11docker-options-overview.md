@@ -203,6 +203,7 @@ X authentication:
 X and Wayland configuration:
      --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --display N       Use display number N for new X server.
+     --xtest           Enable XTEST. Default for --xvfb, --xdummy, --xpra.
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
 
 Container capabilities:
@@ -229,6 +230,6 @@ Installation options (need root permissions):
      --update          Download and install latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.2
+x11docker version: 3.9.3
 Please report issues at https://github.com/mviereck/x11docker
 ```
