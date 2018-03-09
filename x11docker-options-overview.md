@@ -40,7 +40,7 @@ Dependencies on host:
        
 Dependencies in image:
   Doesn't have dependencies inside of docker images, except for
-  options --gpu and --pulseaudio, see below at option descriptions.
+  options --gpu, --lang and --pulseaudio, see below at option descriptions.
    
 Options:
      --help            display this message and exit.
@@ -69,7 +69,7 @@ Shared folders:
      --sharedir DIR    Share host folder (or file) DIR with r/w access.
                        (can be specified multiple times for multiple folders).
                        
-Clipboard and sound options:
+Clipboard, sound, language:
  -c, --clipboard       Share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
  -p, --pulseaudio      Sound with pulseaudio over tcp. Degrades isolation.
@@ -77,6 +77,10 @@ Clipboard and sound options:
      --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
                        define desired sound card with: --env ALSA_CARD=cardname
                        Degrades isolation. Container access to sound hardware.
+     --lang LOCALE     Language setting: search for utf8 LOCALE in image, 
+                       create it if missing, set LANG. Needs package 'locale'
+                       in image. LOCALE can be e.g. ru, en, de, zh_CN, cs_CZ.
+                       Same as host: --lang=$LANG. 
 
 X server options: 
      --auto            Auto choose X server for docker applications (default).
@@ -167,10 +171,11 @@ Init system and dbus daemon:
      --systemd         Init system systemd. Degrades container isolation.
                        For faster startup mask services that fail in container.
                        Needs 'systemd' installed in image.
+                       Old systemd versions in image need --sys-admin, too.
      --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
                        Can be used with --openrc.
-     --dbus-daemon     Run dbus system daemon in container. (includes --dbus)
- -b, --dbus            Run image command with dbus-launch.
+     --dbus-system     Run dbus system daemon in container. (includes --dbus)
+ -b, --dbus            Run dbus session daemon for image command.
                        
 User settings:
      --user N          Create container user N (N=name or N=uid). Default: 
@@ -189,6 +194,7 @@ Container environment:
                        For custom access to new X server. Get environment
                        with:  read xenv < <(x11docker --showenv [...])
      --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
+                       See also --waylandenv above.
 
 X authentication: 
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
@@ -203,20 +209,24 @@ X authentication:
 X and Wayland configuration:
      --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --display N       Use display number N for new X server.
+     --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
+                       For possible LAYOUT look at /usr/share/X11/xkb/symbols.
+                       See current one with 'setxkbmap -query'
      --xtest           Enable XTEST. Default for --xvfb, --xdummy, --xpra.
      --no-xtest        Disable XTEST. Default for most options.
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
 
 Container capabilities:
-     --ipc             Sets docker option --ipc=host, disables IPC namespacing.
+     --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
                        Severe reduction of container isolation! Shares 
                        host interprocess communication and shared memory. 
                        Allows MIT-SHM extension of X servers.
-     --net             Set docker run option --net=host, disables network
+     --hostnet         Set docker run option --net=host, disables network
                        namespacing. Severe reduction of container isolation!
                        Shares host network stack, allows dbus communication.
      --cap-default     Allow default docker container capabilities and 
                        disable container security hardening of x11docker.
+     --sys-admin       Add capability SYS_ADMIN. Please avoid that.
        Custom capabilities can be added with --cap-add=CAP after  --
      
 Miscellaneous:
@@ -231,6 +241,6 @@ Installation options (need root permissions):
      --update          Download and install latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.3.2
+x11docker version: 3.9.6
 Please report issues at https://github.com/mviereck/x11docker
 ```
