@@ -1,18 +1,18 @@
 ```
 x11docker: Run GUI applications and desktop environments in docker.
-   * No dependencies in docker images
 
- Focus on security:
-   * Avoids X security leaks using additional X servers.
-   * Container user is same as host user to avoid root in container.
-   * Default docker container capabilities are dropped.
  Optional features:
    * Hardware acceleration for OpenGL
    * Pulseaudio and ALSA sound
    * Clipboard sharing
    * Persistent home folders
    * Wayland support
+   * Language locale creation
    * Init system support (systemd, openrc, runit, tini)
+ Focus on security:
+   * Avoids X security leaks using additional X servers.
+   * Container user is same as host user to avoid root in container.
+   * Default docker container capabilities are dropped.
     
 Usage:
 To run a docker image with new X server (auto-choosing X server):
@@ -36,7 +36,7 @@ Dependencies on host:
        xclip pulseaudio kwin_wayland nxagent xdpyinfo Xvfb
    * least important:
        xserver-xorg-legacy xserver-xorg-video-dummy xfishtank
-       xdg-desktop-icon xdg-icon-resource unzip
+       xdg-desktop-icon xdg-icon-resource unzip wget
        
 Dependencies in image:
   Doesn't have dependencies inside of docker images, except for
@@ -49,6 +49,11 @@ Options:
      
 Basic settings: (especially influencing auto choosing X server)
  -d, --desktop         Indicate desktop environment in image.
+ -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
+                       /dev/dri. Works best with open source drivers installed
+                       on host and OpenGL/Mesa in image. Closed source drivers 
+                       need to be the very same on host and in image.
+                       Degrades container isolation. Container access to GPU.
  -W, --wayland         Set up a wayland environment. (Some QT5 apps also need
                        option --dbus, some GTK3 apps must run without --dbus.)
  -w, --wm COMMAND      Host window manager to use for single applications in
@@ -56,11 +61,6 @@ Basic settings: (especially influencing auto choosing X server)
                        To autodetect a host wm, use --wm=auto or short: -wm
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
- -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
-                       /dev/dri. Works best with open source drivers installed
-                       on host and OpenGL/Mesa in image. Closed source drivers 
-                       need to be the very same on host and in image.
-                       Degrades container isolation. Container access to GPU.
 
 Shared folders:
  -m, --home            Share a host folder ~/x11docker/imagename as home folder
@@ -77,10 +77,26 @@ Clipboard, sound, language:
      --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
                        define desired sound card with: --env ALSA_CARD=cardname
                        Degrades isolation. Container access to sound hardware.
-     --lang LOCALE     Language setting: search for utf8 LOCALE in image, 
-                       create it if missing, set LANG. Needs package 'locale'
-                       in image. LOCALE can be e.g. ru, en, de, zh_CN, cs_CZ.
-                       Same as host: --lang=$LANG. 
+     --lang LOCALE     Language setting: search for utf8 LOCALE in image and 
+                       create it if missing. Needs package 'locale' im image.
+                       LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
+                       Same as host: --lang=$LANG.
+                       
+Special options:
+     --no-internet     Disable internet access for container.
+     --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --env VAR=value   Set custom environment variable VAR=value
+                       Special usecase for user shell: '--env SHELL=/bin/sh'
+     --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
+                       For custom access to new X server. Get environment with:
+                         read xenv < <(x11docker --showenv [...])
+     --sudouser        Allow sudo and su for container user. Use with care,
+                       severe reduction of default x11docker security!
+                       Password:  x11docker
+     --add COMMAND     Add custom host command to xinitrc (use sh syntax).
+     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
+                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
+                         pkexec beesu none
 
 X server options: 
      --auto            Auto choose X server for docker applications (default).
@@ -91,6 +107,9 @@ X server options:
  -y, --xephyr          Use nested X server Xephyr to show container desktops 
                        in a window on host display. (Needs 'Xephyr' or 'Xnest').
                        With option --wm=auto usefull for single apps, too.
+ -n, --nxagent         Like --xpra for single applications, but faster startup.
+                       With --desktop like --xephyr, but resizeable.
+                       (Needs 'nxagent', best since nxagent version 3.5.99).
  -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
                        (Needs 'xpra', 'Xwayland', 'weston' and 'xdotool').
  -Y, --weston-xwayland Like --xephyr, but supports option --gpu.
@@ -107,9 +126,6 @@ X server options:
                        Debian 9 and Ubuntu 16.04: Install xserver-xorg-legacy.
                        
 Special X servers:
- -n, --nxagent         Like --xpra for single applications, but faster startup.
-                       With --desktop like --xephyr, but resizeable.
-                       (Needs 'nxagent', best since nxagent version 3.5.99).
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
                        (Needs 'kwin_wayland' and 'Xwayland').
  -X, --xwayland        Use Xwayland, needs a running Wayland compositor.
@@ -127,16 +143,14 @@ Wayland without X: (see also above: --wayland)
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -K, --kwin            KWin without X for pure Wayland applications.
-                       Runs from X or from console. (Needs kwin_wayland.)
+                       Runs in X or from console. (Needs kwin_wayland.)
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
                        (Needs already running Wayland compositor like Gnome 3.)
                        (Can be combined with --hostdisplay.)
- -E, --waylandenv      Set some environment variables summoning some toolkits
-                       to use Wayland. (GTK3 QT5 Clutter SDL Elementary Evas)
 
-X appearance options:
+X and Wayland appearance options:
  -f, --fullscreen      Run Xephyr, nxagent or Weston in fullscreen mode.
-     --size XxY        Screen size of new X server (f.e. 800x600).
+     --size XxY        Screen size of new X server (e.g. 800x600).
  -l, --scale N         Scale/zoom factor N for xpra, Xorg or Weston. 
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
@@ -148,53 +162,6 @@ X appearance options:
                        Influences font size of some applications.
      --output-count N  Multiple outputs for Weston, KWin or Xephyr.
      --xfishtank       Show fish tank on new X server (needs 'xfishtank').
-                       
-Advanced options:
- -v, --verbose         Be verbose. (Shows logfiles).
-     --silent          Do not show terminal messages (except errors).
-     --stdout          Show stdout of container applications.
-     --stderr          Show stderr of container applications.
-     --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
-     --no-internet     Disable internet access for container.
-     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
-                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
-                         pkexec beesu none
-                         
-Init system and dbus daemon:
-     --tini            Default: init system tini (built-in of docker).
-     --no-init         No init system in container. Image command is PID 1.
-     --runit           Init system runit. Degrades container isolation.
-                       Needs 'runit' installed in image.
-     --openrc          Init system OpenRC. Degrades container isolation a bit,
-                       but needs less capabilities than --runit and --systemd.
-                       Needs 'openrc' installed in image.
-     --systemd         Init system systemd. Degrades container isolation.
-                       For faster startup mask services that fail in container.
-                       Needs 'systemd' installed in image.
-                       Old systemd versions in image need --sys-admin, too.
-     --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
-                       Can be used with --openrc.
-     --dbus-system     Run dbus system daemon in container. (includes --dbus)
- -b, --dbus            Run dbus session daemon for image command.
-                       
-User settings:
-     --user N          Create container user N (N=name or N=uid). Default: 
-                       same as host user. N can also be an unknown user id.
-                       You can specify a group id with N being 'user:gid'.
-     --hostuser USER   Run X (and container user) as user USER. Default is
-                       result of $(logname). (x11docker must run as root).
-     --sudouser        Allow sudo and su for container user. Use with care,
-                       severe reduction of default x11docker security!
-                       Password:  x11docker
-
-Container environment:
-     --env VAR=value   Set custom environment variable VAR=value
-                       Special usecase for language: '--env LANG=$LANG'
-     --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
-                       For custom access to new X server. Get environment
-                       with:  read xenv < <(x11docker --showenv [...])
-     --sharewayland    Share Wayland socket and set WAYLAND_DISPLAY.
-                       See also --waylandenv above.
 
 X authentication: 
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
@@ -207,14 +174,39 @@ X authentication:
                        MIT-SHM errors. If --gpu is set, --trusted is used.
 
 X and Wayland configuration:
-     --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --display N       Use display number N for new X server.
+     --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
-                       See current one with 'setxkbmap -query'
      --xtest           Enable XTEST. Default for --xvfb, --xdummy, --xpra.
      --no-xtest        Disable XTEST. Default for most options.
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
+                       
+User settings:
+     --user N          Create container user N (N=name or N=uid). Default: 
+                       same as host user. N can also be an unknown user id.
+                       You can specify a group id with N being 'user:gid'.
+     --hostuser USER   Run X (and container user) as user USER. Default is
+                       result of $(logname). (x11docker must run as root).
+                         
+Init system and dbus daemon:
+     --tini            Default: init system tini (built-in of docker).
+     --no-init         No init system in container. Image command is PID 1.
+     --runit           Init system runit. Degrades container isolation.
+                       Needs 'runit' installed in image. 'dbus' is recommended.
+     --openrc          Init system OpenRC. Degrades container isolation a bit,
+                       but needs less capabilities than --runit and --systemd.
+                       Needs 'openrc' installed in image. 'dbus' recommended.
+     --systemd         Init system systemd. Degrades container isolation.
+                       For faster startup mask services that fail in container.
+                       Needs 'systemd' installed in image.
+                       Old systemd versions in image need --sys-admin, too.
+     --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
+                       Can be used with --openrc.
+     --dbus-system     Run dbus system daemon in container (includes --dbus).
+                       Enables consolekit and ck-launch-session if available.
+                       Default for --systemd, --openrc and --runit. 
+ -b, --dbus            Run dbus user session daemon for image command.
 
 Container capabilities:
      --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
@@ -230,17 +222,26 @@ Container capabilities:
        Custom capabilities can be added with --cap-add=CAP after  --
      
 Miscellaneous:
-     --starter         Create starter on desktop and exit.
+     --starter         Create starter on desktop and exit. You can move the
+                       created .desktop file to ~/.local/share/applications
+                       to get a menu entry.
      --cachedir DIR    Custom cache folder. (Default: $HOME/.cache/x11docker)
      --license         Show license of x11docker (MIT) and exit.
      --ps              Preserve container and cache files on exit.
      --cleanup         Clean up orphaned containers and cache files.
+       
+Verbose options:
+ -v, --verbose         Be verbose. (Shows logfiles).
+     --silent          Do not show terminal messages (except errors).
+     --debug           Debug mode: show command lines while executed. (set -x)
+     --stdout          Show stdout of container applications.
+     --stderr          Show stderr of container applications.
 
 Installation options (need root permissions):
      --install         Install x11docker and x11docker-gui from current folder.
      --update          Download and install latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.6
+x11docker version: 3.9.7.2
 Please report issues at https://github.com/mviereck/x11docker
 ```
