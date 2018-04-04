@@ -23,11 +23,13 @@ To run a host application on a new X server:
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
 To run only a new empty X server:
   x11docker [OPTIONS]
+To run more than one command, use 'sh -c' syntax. Example: 
+  x11docker [OPTIONS] -- IMAGE sh -c "cd /etc && xterm"
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed. 
   It will check for them on startup and show messages if some are missing. 
-  List of possible needed packages:
+  List of possibly needed packages:
    * most recommended to allow security and convenience:
        xpra Xephyr xauth xrandr
    * advanced GPU support:
@@ -72,7 +74,7 @@ Shared folders:
 Clipboard, sound, language:
  -c, --clipboard       Share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
- -p, --pulseaudio      Sound with pulseaudio over tcp. Degrades isolation.
+ -p, --pulseaudio      Sound with pulseaudio. Degrades isolation.
                        Needs 'pulseaudio' on host and in image.
      --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
                        define desired sound card with: --env ALSA_CARD=cardname
@@ -85,15 +87,16 @@ Clipboard, sound, language:
 Special options:
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --workdir DIR     Set working directory DIR
      --env VAR=value   Set custom environment variable VAR=value
-                       Special usecase for user shell: '--env SHELL=/bin/sh'
+                       Special use case for user shell: '--env SHELL=/bin/sh'
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
                        For custom access to new X server. Get environment with:
                          read xenv < <(x11docker --showenv [...])
      --sudouser        Allow sudo and su for container user. Use with care,
                        severe reduction of default x11docker security!
                        Password:  x11docker
-     --add COMMAND     Add custom host command to xinitrc (use sh syntax).
+     --add COMMAND     Add host command to xinitrc (sh syntax. You may need & ).
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
@@ -197,16 +200,18 @@ Init system and dbus daemon:
      --openrc          Init system OpenRC. Degrades container isolation a bit,
                        but needs less capabilities than --runit and --systemd.
                        Needs 'openrc' installed in image. 'dbus' recommended.
+     --sysvinit        Init system SysVinit. Degrades container isolation a bit,
+                       but needs less capabilities than  others.
+                       Needs 'sysvinit' installed in image. 'dbus' recommended.
      --systemd         Init system systemd. Degrades container isolation.
                        For faster startup mask services that fail in container.
                        Needs 'systemd' installed in image.
                        Old systemd versions in image need --sys-admin, too.
      --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
                        Can be used with --openrc.
-     --dbus-system     Run dbus system daemon in container (includes --dbus).
-                       Enables consolekit and ck-launch-session if available.
-                       Default for --systemd, --openrc and --runit. 
  -b, --dbus            Run dbus user session daemon for image command.
+     --dbus-system     Run dbus system daemon in container (includes --dbus).
+                       Default for --systemd, --sysvinit, --openrc and --runit. 
 
 Container capabilities:
      --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
@@ -242,6 +247,6 @@ Installation options (need root permissions):
      --update          Download and install latest version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.7.2
+x11docker version: 3.9.8.4
 Please report issues at https://github.com/mviereck/x11docker
 ```
