@@ -8,11 +8,11 @@ x11docker: Run GUI applications and desktop environments in docker.
    * Persistent home folders
    * Wayland support
    * Language locale creation
-   * Init system support (systemd, openrc, runit, tini)
+   * Init system support (systemd, SysVinit, OpenRC, runit, tini)
  Focus on security:
    * Avoids X security leaks using additional X servers.
    * Container user is same as host user to avoid root in container.
-   * Default docker container capabilities are dropped.
+   * Restricts container capabilities to bare minimum.
     
 Usage:
 To run a docker image with new X server (auto-choosing X server):
@@ -53,16 +53,15 @@ Basic settings: (especially influencing auto choosing X server)
  -d, --desktop         Indicate desktop environment in image.
  -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
                        /dev/dri. Works best with open source drivers installed
-                       on host and OpenGL/Mesa in image. Closed source drivers 
-                       need to be the very same on host and in image.
+                       on host and OpenGL/Mesa in image. 
+                       For closed source nvidia drivers regard terminal output.
                        Degrades container isolation. Container access to GPU.
- -W, --wayland         Set up a wayland environment. (Some QT5 apps also need
-                       option --dbus, some GTK3 apps must run without --dbus.)
  -w, --wm COMMAND      Host window manager to use for single applications in
                        nested X server options like --xephyr.
                        To autodetect a host wm, use --wm=auto or short: -wm
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
+ -W, --wayland         Create a Wayland environment.
 
 Shared folders:
  -m, --home            Share a host folder ~/x11docker/imagename as home folder
@@ -85,6 +84,9 @@ Clipboard, sound, language:
                        Same as host: --lang=$LANG.
                        
 Special options:
+     --sudouser        Allow sudo and su for container user. Use with care,
+                       severe reduction of default x11docker security!
+                       Password:  x11docker
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
      --workdir DIR     Set working directory DIR
@@ -93,10 +95,9 @@ Special options:
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
                        For custom access to new X server. Get environment with:
                          read xenv < <(x11docker --showenv [...])
-     --sudouser        Allow sudo and su for container user. Use with care,
-                       severe reduction of default x11docker security!
-                       Password:  x11docker
-     --add COMMAND     Add host command to xinitrc (sh syntax. You may need & ).
+     --showid          Echo container ID on stdout.
+     --runfromhost CMD Run host command CMD on new X server (you may need & ).
+     --runasroot CMD   Run command CMD as root in container on startup.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
@@ -191,6 +192,7 @@ User settings:
                        You can specify a group id with N being 'user:gid'.
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
+     --group-add GROUP Additional group GROUP for container user.
                          
 Init system and dbus daemon:
      --tini            Default: init system tini (built-in of docker).
@@ -235,18 +237,19 @@ Miscellaneous:
      --ps              Preserve container and cache files on exit.
      --cleanup         Clean up orphaned containers and cache files.
        
-Verbose options:
- -v, --verbose         Be verbose. (Shows logfiles).
-     --silent          Do not show terminal messages (except errors).
-     --debug           Debug mode: show command lines while executed. (set -x)
+Verbosity options:
+ -v, --verbose         Be verbose. Output of logfile on stderr.
+     --silent          Do not show terminal messages.
+     --debug           Debug mode: Show some debug output,
      --stdout          Show stdout of container applications.
      --stderr          Show stderr of container applications.
 
 Installation options (need root permissions):
      --install         Install x11docker and x11docker-gui from current folder.
-     --update          Download and install latest version from github.
+     --update          Download and install latest release from github.
+     --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 3.9.8.4
+x11docker version: 4.2.0
 Please report issues at https://github.com/mviereck/x11docker
 ```
