@@ -9,6 +9,7 @@ x11docker: Run GUI applications and desktop environments in docker.
    * Wayland support
    * Language locale creation
    * Init system support (systemd, SysVinit, OpenRC, runit, tini)
+   * DBus in container
  Focus on security:
    * Avoids X security leaks using additional X servers.
    * Container user is same as host user to avoid root in container.
@@ -23,22 +24,22 @@ To run a host application on a new X server:
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
 To run only a new empty X server:
   x11docker [OPTIONS]
-To run more than one command, use 'sh -c' syntax. Example: 
-  x11docker [OPTIONS] -- IMAGE sh -c "cd /etc && xterm"
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed. 
   It will check for them on startup and show messages if some are missing. 
   List of possibly needed packages:
    * most recommended to allow security and convenience:
-       xpra Xephyr xauth xrandr
+       X servers: nxagent Xephyr
+       X tools:   xauth xrandr
    * advanced GPU support:
-       weston Xwayland xdotool
+       Desktop mode:  weston Xwayland 
+       Seamless mode: weston Xwayland xpra xdotool
    * less important: 
-       xclip pulseaudio kwin_wayland nxagent xdpyinfo Xvfb
+       xclip xdpyinfo xdg-utils pulseaudio
    * least important:
-       xserver-xorg-legacy xserver-xorg-video-dummy xfishtank
-       xdg-desktop-icon xdg-icon-resource unzip wget
+       unzip wget xfishtank kwin_wayland Xvfb
+       xserver-xorg-legacy xserver-xorg-video-dummy
        
 Dependencies in image:
   Doesn't have dependencies inside of docker images, except for
@@ -61,7 +62,6 @@ Basic settings: (especially influencing auto choosing X server)
                        To autodetect a host wm, use --wm=auto or short: -wm
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
- -W, --wayland         Create a Wayland environment.
 
 Shared folders:
  -m, --home            Share a host folder ~/x11docker/imagename as home folder
@@ -89,13 +89,15 @@ Special options:
                        Password:  x11docker
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
-     --workdir DIR     Set working directory DIR
+     --workdir DIR     Set working directory DIR.
+     --stdin           Forward stdin of x11docker to image command.
      --env VAR=value   Set custom environment variable VAR=value
                        Special use case for user shell: '--env SHELL=/bin/sh'
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
                        For custom access to new X server. Get environment with:
                          read xenv < <(x11docker --showenv [...])
      --showid          Echo container ID on stdout.
+     --showpid1        Echo host PID of container PID 1 on stdout.
      --runfromhost CMD Run host command CMD on new X server (you may need & ).
      --runasroot CMD   Run command CMD as root in container on startup.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
@@ -103,25 +105,24 @@ Special options:
                          pkexec beesu none
 
 X server options: 
-     --auto            Auto choose X server for docker applications (default).
+     --auto            Auto choose X server (default).
                        (Regards options --desktop, --gpu, --wayland and --wm).
- -a, --xpra            Use xpra to show application windows on host display.
-                       (Needs 'xpra' on host. Get it from www.xpra.org.
-                       With option --desktop xpra runs in nested desktop mode.)
- -y, --xephyr          Use nested X server Xephyr to show container desktops 
-                       in a window on host display. (Needs 'Xephyr' or 'Xnest').
-                       With option --wm=auto usefull for single apps, too.
- -n, --nxagent         Like --xpra for single applications, but faster startup.
-                       With --desktop like --xephyr, but resizeable.
+ -n, --nxagent         Nested X server running within your primary X server.
+                       Seamless applications or desktop mode with --desktop.
                        (Needs 'nxagent', best since nxagent version 3.5.99).
+ -y, --xephyr          Nested X server for --desktop mode. Without --desktop,
+                       a host window manager will be provided (option --wm).
+                       (Needs 'Xephyr' or 'Xnest').
+ -a, --xpra            Nested X server supporting seamless and --desktop mode.
+                       Needs 'xpra' <= v2.2.5 on host.
  -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
                        (Needs 'xpra', 'Xwayland', 'weston' and 'xdotool').
  -Y, --weston-xwayland Like --xephyr, but supports option --gpu.
-                       Runs as nested server in X or on its own from console. 
+                       Console start as well as nested within X possible.
                        (Needs 'weston' and 'Xwayland'.)
  -h, --hostdisplay     Share host display :0, quite bad container isolation!
                        Least overhead of all X server options.
- -x, --xorg            Run new core Xorg server. Runs ootb from console.
+ -x, --xorg            Core Xorg server. Runs ootb from console.
                        Switch tty with <CTRL><ALT><F1>....<F12>.
                        To run from within X, edit '/etc/X11/Xwrapper.conf' and
                        replace line:        allowed_users=console
@@ -132,18 +133,21 @@ X server options:
 Special X servers:
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
                        (Needs 'kwin_wayland' and 'Xwayland').
- -X, --xwayland        Use Xwayland, needs a running Wayland compositor.
+ -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
                        (Needs 'Xwayland' to be installed.)
      --xdummy          Invisible X server. (Needs Xorg's dummy video driver)
      --xvfb            Invisible X server. (Needs 'Xvfb')
-                       --xdummy and --xvfb can be used for custom access,
-                       for example with VNC or ssh. 
+                       --xdummy and --xvfb can be used for custom  VNC access.
                        Output of environment variables on stdout. (--showenv)
                        Along with option --gpu an invisible setup with Weston,
-                       Xwayland and xdotool is used (instead of Xdummy or Xvfb)
+                       Xwayland and xdotool is used (instead of Xdummy or Xvfb).
      --nothing         Do not provide any X or Wayland server.
                        
-Wayland without X: (see also above: --wayland)
+Wayland without X:
+ -W, --wayland         Automatically set up a Wayland environment.
+                       Chooses one of following options and regards --desktop.
+                       Sets some Wayland environment variables and runs
+                       dbus system daemon (--dbus-system).
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -K, --kwin            KWin without X for pure Wayland applications.
@@ -213,7 +217,7 @@ Init system and dbus daemon:
                        Can be used with --openrc.
  -b, --dbus            Run dbus user session daemon for image command.
      --dbus-system     Run dbus system daemon in container (includes --dbus).
-                       Default for --systemd, --sysvinit, --openrc and --runit. 
+                       Default for --wayland and for init options except --tini.
 
 Container capabilities:
      --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
@@ -250,6 +254,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 4.2.0
+x11docker version: 4.3.1
 Please report issues at https://github.com/mviereck/x11docker
 ```
