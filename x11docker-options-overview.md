@@ -1,20 +1,6 @@
 ```
 x11docker: Run GUI applications and desktop environments in docker.
 
- Optional features:
-   * Hardware acceleration for OpenGL
-   * Pulseaudio and ALSA sound
-   * Clipboard sharing
-   * Persistent home folders
-   * Wayland support
-   * Language locale creation
-   * Init system support (systemd, SysVinit, OpenRC, runit, tini)
-   * DBus in container
- Focus on security:
-   * Avoids X security leaks using additional X servers.
-   * Container user is same as host user to avoid root in container.
-   * Restricts container capabilities to bare minimum.
-    
 Usage:
 To run a docker image with new X server (auto-choosing X server):
   x11docker [OPTIONS] IMAGE [COMMAND]
@@ -24,6 +10,20 @@ To run a host application on a new X server:
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
 To run only a new empty X server:
   x11docker [OPTIONS]
+
+Optional features:
+  * Hardware acceleration for OpenGL
+  * Pulseaudio and ALSA sound
+  * Clipboard sharing
+  * Persistent home folders
+  * Wayland support
+  * Language locale creation
+  * Init system support (systemd, SysVinit, OpenRC, runit, tini)
+  * DBus in container
+Focus on security:
+  * Avoids X security leaks using additional X servers.
+  * Container user is same as host user to avoid root in container.
+  * Restricts container capabilities to bare minimum.
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed. 
@@ -42,8 +42,12 @@ Dependencies on host:
        xserver-xorg-legacy xserver-xorg-video-dummy
        
 Dependencies in image:
-  Doesn't have dependencies inside of docker images, except for
-  options --gpu, --lang and --pulseaudio, see below at option descriptions.
+  Doesn't have dependencies inside of docker images, except for options:
+   --gpu:  OpenGL packages, mostly already installed as package dependencies.
+   --lang: localedef to create missing language locales.
+   --pulseaudio: sound with pulseaudio needs pulseaudio on host and in image.
+   --dbus, --dbus-system: needs obviously dbus in image.
+   --systemd, --runit,--openrc, --sysvinit: init systems need to be installed.
    
 Options:
      --help            display this message and exit.
@@ -147,7 +151,7 @@ Wayland without X:
  -W, --wayland         Automatically set up a Wayland environment.
                        Chooses one of following options and regards --desktop.
                        Sets some Wayland environment variables and runs
-                       dbus system daemon (--dbus-system).
+                       dbus system daemon (--dbus-system) in container.
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -K, --kwin            KWin without X for pure Wayland applications.
@@ -254,6 +258,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 4.3.1
-Please report issues at https://github.com/mviereck/x11docker
+x11docker version: 4.3.2
+Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
