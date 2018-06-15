@@ -217,8 +217,8 @@ Init system and dbus daemon:
                        For faster startup mask services that fail in container.
                        Needs 'systemd' installed in image.
                        Old systemd versions in image need --sys-admin, too.
-     --sharecgroup     Share /sys/fs/cgroup. Default for --systemd.
-                       Can be used with --openrc.
+     --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
+                       used with --dbus-system or init options.
  -b, --dbus            Run dbus user session daemon for image command.
      --dbus-system     Run dbus system daemon in container (includes --dbus).
                        Default for --wayland and for init options except --tini.
@@ -258,6 +258,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 4.3.2
+x11docker version: 4.3.4
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
