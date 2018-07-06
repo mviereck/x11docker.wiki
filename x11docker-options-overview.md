@@ -111,21 +111,24 @@ Special options:
 X server options: 
      --auto            Auto choose X server (default).
                        (Regards options --desktop, --gpu, --wayland and --wm).
- -n, --nxagent         Nested X server running within your primary X server.
-                       Seamless applications or desktop mode with --desktop.
-                       (Needs 'nxagent', best since nxagent version 3.5.99).
+ -a, --xpra            Nested X server supporting seamless and --desktop mode.
+                       Needs 'xpra' on host. For faster startup see --nxagent.
  -y, --xephyr          Nested X server for --desktop mode. Without --desktop,
                        a host window manager will be provided (option --wm).
                        (Needs 'Xephyr' or 'Xnest').
- -a, --xpra            Nested X server supporting seamless and --desktop mode.
-                       Needs 'xpra' <= v2.2.5 on host.
+ -n, --nxagent         Nested X server supporting seamless and --desktop mode.
+                       Faster than --xpra and more flexible than --xephyr, but
+                       some compositing applications have issues.
+                       (Needs 'nxagent', best since nxagent version 3.5.99).
  -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
                        (Needs 'xpra', 'Xwayland', 'weston' and 'xdotool').
- -Y, --weston-xwayland Like --xephyr, but supports option --gpu.
-                       Console start as well as nested within X possible.
+ -Y, --weston-xwayland Desktop mode like --xephyr, but supports option --gpu.
+                       Runs from console, within X and within Wayland.
                        (Needs 'weston' and 'Xwayland'.)
- -h, --hostdisplay     Share host display :0, quite bad container isolation!
+ -h, --hostdisplay     Share host display :0. Quite bad container isolation!
                        Least overhead of all X server options.
+                       Some apps may fail due to restricted untrusted cookies.
+                       Remove restrictions by the way with option --clipboard.
  -x, --xorg            Core Xorg server. Runs ootb from console.
                        Switch tty with <CTRL><ALT><F1>....<F12>.
                        To run from within X, edit '/etc/X11/Xwrapper.conf' and
@@ -258,6 +261,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 4.3.4
+x11docker version: 4.3.6
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
