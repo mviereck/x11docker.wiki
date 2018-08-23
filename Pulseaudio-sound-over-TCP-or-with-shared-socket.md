@@ -29,7 +29,7 @@ docker run --rm \
 ```
 The cookie will be created by pulseaudio itself.
 
-## Pulseaudio over TCP:
+## Pulseaudio over TCP
 
 Get IP address from host:
 ```
