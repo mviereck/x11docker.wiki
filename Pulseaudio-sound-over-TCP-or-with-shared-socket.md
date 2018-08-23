@@ -1,4 +1,6 @@
 # Pulseaudio sound in docker container
+This page describes two possible ways how to set up pulseaudio sound for docker containers without x11docker.
+Both ways need pulseaudio server on host.
 
 ## Pulseaudio with shared socket
 
