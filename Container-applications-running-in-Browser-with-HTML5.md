@@ -1,0 +1,17 @@
+# HTML5 with xpra
+To provide dockered applications as HTML5 web applications, you need `xpra` and `websockify`. Example:
+```
+read Xenv < <(x11docker --xdummy  x11docker/lxde pcmanfm)
+echo $Xenv && export $Xenv
+# replace "start" with "start-desktop" to forward a desktop environment
+xpra start $DISPLAY --use-display --html=on --bind-tcp=localhost:14501 --start-via-proxy=no
+```
+Now you can access your application at http://localhost:14501. Option settings are possible at http://localhost:14501/connect.html. Further infos at [xpra wiki: HTML5 clients](https://xpra.org/trac/wiki/Clients/HTML5).
+
+# HTML5 with GTK3 broadway
+[Broadway](https://developer.gnome.org/gtk3/stable/gtk-broadway.html) is a GTK3 specific feature to allow HTML5 web applications. The image needs `libgtk-3-bin` (debian) or `gtk3` (Arch Linux) to be installed. A possible setup with x11docker:
+```
+x11docker --nothing --env BROADWAY_DISPLAY=:5 --env GDK_BACKEND=broadway \
+          -- --publish=8085:8085 x11docker/xfce "broadwayd :5 & sleep 2 && xfce4-terminal"
+```
+Now you can access the dockered web application at http://localhost:8085. A sample setup without x11docker is [moondev/gtk3-docker](https://github.com/moondev/gtk3-docker). 
