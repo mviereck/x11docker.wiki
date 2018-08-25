@@ -9,6 +9,6 @@
    - [VNC access to x11docker sessions.](https://github.com/mviereck/x11docker/wiki/VNC)
 
 ### Some insights for custom setups without x11docker
- - [How to provide X display to container](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
+ - [How to provide X display to docker containers](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
  - [How to set up pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Pulseaudio-sound-over-TCP-or-with-shared-socket)
  - [How to set up hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
