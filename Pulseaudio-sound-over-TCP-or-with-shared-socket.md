@@ -3,7 +3,7 @@ This page describes two possible ways how to set up pulseaudio sound for docker 
 Both ways need pulseaudio server on host. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`.
 
 ## ALSA
-For ALSA sound instead of pulseaudio just share sound devices with `--device /dev/snd`. You would not need the more advanced setup needed for pulseaudio, but will have trouble if more than one application tries to access sound hardware.
+For ALSA sound instead of pulseaudio just share sound devices with `--device /dev/snd`. You would not need the more advanced pulseaudio setup, but will have trouble if more than one application tries to access sound hardware.
 
 ## Pulseaudio with shared socket
 
