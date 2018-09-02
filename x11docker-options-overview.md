@@ -16,6 +16,7 @@ Optional features:
   * Hardware acceleration for OpenGL
   * Pulseaudio and ALSA sound
   * Clipboard sharing
+  * Printer access
   * Persistent home folders
   * Wayland support
   * Language locale creation
@@ -77,7 +78,7 @@ Shared folders:
      --sharedir DIR    Share host folder (or file) DIR with r/w access.
                        (Can be specified multiple times).
 
-Clipboard, sound, language:
+Clipboard, sound, printer, language:
  -c, --clipboard       Share clipboard between X servers (works best with xpra.
                        Most other X servers need xclip to be installed).
  -p, --pulseaudio [=MODE]  Sound with pulseaudio. Degrades isolation.
@@ -90,6 +91,7 @@ Clipboard, sound, language:
                        create it if missing. Needs package 'locale' im image.
                        LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
                        Same as host: --lang=$LANG.
+     --printer         Printer access through CUPS server.
 
 Special options:
      --env VAR=value   Set custom environment variable VAR=value
@@ -270,6 +272,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.0.0
+x11docker version: 5.1.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
