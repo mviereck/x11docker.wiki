@@ -4,7 +4,7 @@ Most documentation is already given in [README.md](https://github.com/mviereck/x
 This wiki provides some additional information.
 
 ### Special setups with x11docker
- - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-X-server)
+ - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
  - Remote access:
    - [SSH access to GUI containers.](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) Detachable setup possible with `xpra`.
    - [HTML5 web applications in browser.](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5)
