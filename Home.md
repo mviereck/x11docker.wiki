@@ -16,3 +16,4 @@ This wiki provides some additional information.
  - [How to set up pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Pulseaudio-sound-over-TCP-or-with-shared-socket)
  - [How to set up hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
  - [How to share webcam with container.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
+ - [How to access CUPS printer.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
