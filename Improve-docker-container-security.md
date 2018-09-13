@@ -7,3 +7,4 @@
    - Compare `man capabilities` and [docker documentation about capabilities](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities).
  - Do *NOT* use `--privileged`.
  - Forbid gaining privileges in container (e.g. with `su`) with option `--security-opt=no-new-privileges`.
+ - Mount container root file system read-only and only allow rw access for `/tmp` with `--read-only --tmpfs /tmp`
