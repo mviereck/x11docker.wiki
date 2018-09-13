@@ -17,3 +17,4 @@ This wiki provides some additional information.
  - [How to set up hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
  - [How to share webcam with container.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
  - [How to access CUPS printer.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
+ - [How to improve container security.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
