@@ -133,9 +133,6 @@ Xcommand="/usr/bin/Xephyr :$Newdisplaynumber \
   echo "# run window manager in Xephyr"
   echo $Windowmanager' & Windowmanagerpid=$!'
 
-  echo "# show docker log"
-  echo 'tail --retry -n +1 -F '$Dockerlogfile' 2>/dev/null & Tailpid=$!'
-
   echo "# run docker"
   echo "$Dockercommand"
 } > $Xinitrc
