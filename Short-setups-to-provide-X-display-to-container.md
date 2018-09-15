@@ -32,13 +32,13 @@ docker run --rm -e DISPLAY=:1 \
 This solution is more secure than the above one as it does not give access to display :0 with host applications and does not need `--ipc=host`. To use this with single applications you can run a host window manager on Xephyr display, too, for example with `env DISPLAY=:1 x-window-manager`.
 
 ## Extended Xephyr script
- - Finds free display number.
- - Creates X Cookie.
- - Unprivileged container user.
- - Improved container security.
+ - Finds free display number and creates an X cookie.
+ - Unprivileged container user, improved container security.
+ - A window manager from host can be specified.
  - Examples:
    - `xephyrdocker xfwm4 x11docker/lxde pcmanfm`
    - `xephyrdocker : x11docker/lxde`
+   - `xephyrdocker : -v /etc/passwd:/etc/passwd:ro x11docker/xfce`
 ```
 #! /bin/bash
 #
@@ -96,8 +96,7 @@ Dockercommand="docker run --rm \
   $(command -v docker-init >/dev/null && echo --init) \
   $Dockerimage"  
 
-
-# command to run Xorg or Xephyr
+# command to run Xephyr
 # /usr/bin/Xephyr                an absolute path to X server executable must be given for xinit
 # :$Newdisplaynumber             first argument has to be new display
 # -auth $Xservercookie           path to cookie file for X server. Must be different from cookie file of client, not sure why
