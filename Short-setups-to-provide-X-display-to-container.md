@@ -32,6 +32,13 @@ docker run --rm -e DISPLAY=:1 \
 This solution is more secure than the above one as it does not give access to display :0 with host applications and does not need `--ipc=host`. To use this with single applications you can run a host window manager on Xephyr display, too, for example with `env DISPLAY=:1 x-window-manager`.
 
 ## Extended Xephyr script
+ - Finds free display number.
+ - Creates X Cookie.
+ - Unprivileged container user.
+ - Improved container security.
+ - Examples:
+   - `xephyrdocker xfwm4 x11docker/lxde pcmanfm`
+   - `xephyrdocker : x11docker/lxde`
 ```
 #! /bin/bash
 #
