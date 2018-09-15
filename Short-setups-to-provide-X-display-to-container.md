@@ -30,3 +30,109 @@ docker run --rm -e DISPLAY=:1 \
             IMAGENAME IMAGECOMMAND
 ```
 This solution is more secure than the above one as it does not give access to display :0 with host applications and does not need `--ipc=host`. To use this with single applications you can run a host window manager on Xephyr display, too, for example with `env DISPLAY=:1 x-window-manager`.
+
+## Extended Xephyr script
+```
+#! /bin/bash
+#
+# Xephyrdocker:     Example script to run docker GUI applications in Xephyr.
+#
+# Usage:
+#   Xephyrdocker WINDOWMANAGER DOCKERIMAGE [IMAGECOMMAND [ARGS]]
+#
+# WINDOWMANAGER     host window manager for use with single GUI applications.
+#                   To run without window manager from host, use ":"
+# DOCKERIMAGE       docker image containing GUI applications or a desktop
+# IMAGECOMMAND      command to run in image
+#
+Windowmanager="$1" && shift
+Dockerimage="$*"
+
+# Container user
+Useruid=$(id -u)
+Usergid=$(id -g)
+Username="$(id -un)"
+[ "$Useruid" = "0" ] && Useruid=1000 && Usergid=1000
+
+# Find free display number
+for ((Newdisplaynumber=1 ; Newdisplaynumber <= 100 ; Newdisplaynumber++)) ; do
+  [ -e /tmp/.X11-unix/X$Newdisplaynumber ] || break
+done
+Newxsocket=/tmp/.X11-unix/X$Newdisplaynumber
+
+# cache folder and files
+Cachefolder=/tmp/Xephyrdocker_X$Newdisplaynumber
+[ -e "$Cachefolder" ] && rm -R "$Cachefolder"
+mkdir -p $Cachefolder
+Xclientcookie=$Cachefolder/Xcookie.client
+Xservercookie=$Cachefolder/Xcookie.server
+Xinitrc=$Cachefolder/xinitrc
+
+# command to run docker
+# --rm                               created container will be discarded.
+# -e DISPLAY=$Newdisplay             set environment variable to new display
+# -e XAUTHORITY=/Xcookie             set environment variable XAUTHORITY to provided cookie
+# -v $Xclientcookie:/Xcookie:ro      provide cookie file to container
+# -v $NewXsocket:$NewXsocket:ro      Share new X socket of Xephyr
+# --user $Useruid:$Usergid           Security: avoid root in container
+# --cap-drop ALL                     Security: disable needless capabilities
+# --security-opt no-new-privileges   Security: forbid new privileges
+Dockercommand="docker run --rm \
+  -e DISPLAY=:$Newdisplaynumber \
+  -e XAUTHORITY=/Xcookie \
+  -v $Xclientcookie:/Xcookie:ro \
+  -v $Newxsocket:$Newxsocket:rw \
+  --user $Useruid:$Usergid \
+  --env HOME=/tmp \
+  --cap-drop ALL \
+  --security-opt no-new-privileges \
+  $(command -v docker-init >/dev/null && echo --init) \
+  $Dockerimage"  
+
+
+# command to run Xorg or Xephyr
+# /usr/bin/Xephyr                an absolute path to X server executable must be given for xinit
+# :$Newdisplaynumber             first argument has to be new display
+# -auth $Xservercookie           path to cookie file for X server. Must be different from cookie file of client, not sure why
+# -extension MIT-SHM             disable MIT-SHM to avoid rendering glitches and bad RAM access (+ instead of - enables it)
+# -nolisten tcp                  disable tcp connections for security reasons
+# -retro                         nice retro look
+Xcommand="/usr/bin/Xephyr :$Newdisplaynumber \
+  -auth $Xservercookie \
+  -extension MIT-SHM \
+  -nolisten tcp \
+  -screen 1000x750x24 \
+  -retro"
+
+# create xinitrc
+{ echo "#! /bin/bash"
+
+  echo "# set environment variables to new display and new cookie"
+  echo "export DISPLAY=:$Newdisplaynumber"
+  echo "export XAUTHORITY=$Xclientcookie"
+
+  echo "# same keyboard layout as on host"
+  echo "echo '$(setxkbmap -display $DISPLAY -print)' | xkbcomp - :$Newdisplaynumber"
+
+  echo "# create new XAUTHORITY cookie file" 
+  echo ":> $Xclientcookie"
+  echo "xauth generate :$Newdisplaynumber . trusted"
+  echo "cp $Xclientcookie $Xservercookie"
+  echo "# create prepared cookie with localhost identification disabled by ffff,"
+  echo "# needed if X socket is shared instead connecting over tcp. ffff means 'familiy wild'"
+  echo 'Cookie=$(xauth nlist '":$Newdisplaynumber | sed -e 's/^..../ffff/')" 
+  echo 'echo $Cookie | xauth -f '$Xclientcookie' nmerge -'
+
+  echo "# run window manager in Xephyr"
+  echo $Windowmanager' & Windowmanagerpid=$!'
+
+  echo "# show docker log"
+  echo 'tail --retry -n +1 -F '$Dockerlogfile' 2>/dev/null & Tailpid=$!'
+
+  echo "# run docker"
+  echo "$Dockercommand"
+} > $Xinitrc
+
+xinit  $Xinitrc -- $Xcommand
+rm -Rf $Cachefolder
+```
