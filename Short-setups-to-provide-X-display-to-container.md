@@ -42,15 +42,16 @@ This solution is more secure than the above one as it does not give access to di
 ```
 #! /bin/bash
 #
-# Xephyrdocker:     Example script to run docker GUI applications in Xephyr.
+# Xephyrdocker:       Example script to run docker GUI applications in Xephyr.
 #
 # Usage:
-#   Xephyrdocker WINDOWMANAGER DOCKERIMAGE [IMAGECOMMAND [ARGS]]
+#   Xephyrdocker WINDOWMANAGER [DOCKER_RUN_OPTIONS] DOCKERIMAGE [IMAGECOMMAND]
 #
-# WINDOWMANAGER     host window manager for use with single GUI applications.
-#                   To run without window manager from host, use ":"
-# DOCKERIMAGE       docker image containing GUI applications or a desktop
-# IMAGECOMMAND      command to run in image
+# WINDOWMANAGER       Host window manager for use with single GUI applications.
+#                     To run without window manager from host, use ":"
+# DOCKER_RUN_OPTIONS  Custom options for 'docker run'
+# DOCKERIMAGE         docker image containing GUI applications or a desktop
+# IMAGECOMMAND        Command to run in image
 #
 Windowmanager="$1" && shift
 Dockerimage="$*"
