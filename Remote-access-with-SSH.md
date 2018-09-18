@@ -5,17 +5,23 @@ You can run x11docker on remote servers with `ssh -X` like a regular X applicati
 SSH setup with xpra allows detaching and reattaching to a remote session. 
 
 Example for an SSH setup with xpra:
+ - Server setup:
 ```
-read Xenv < <(x11docker --xdummy --display=30 x11docker/lxde pcmanfm)
-echo $Xenv && export $Xenv
-# replace "start" with "start-desktop" to forward a desktop environment
-xpra start :30 --use-display --start-via-proxy=no
+# run invisible Xvfb X server with display number :30.
+# catch X environment with 'read < <(...)' construct.
+# docker container runs on invisible new display.
+read Xenv < <(x11docker --xvfb --display=30 --showenv x11docker/lxde pcmanfm)
+
+# start xpra server with new environment variables.
+# (replace "start" with "start-desktop" to forward a desktop environment)
+env $Xenv xpra start :30 --use-display --start-via-proxy=no
 ```
-On another system in your network, attach with xpra over SSH:
+ - Client setup:
 ```
+# Attach xpra client over SSH to xpra server
 xpra attach ssh:HOSTNAME:30     # replace HOSTNAME with IP or host name of ssh server
 ```
-You can detach the SSH connection and reattach later again without terminating the application:
+You can detach the SSH connection and attach later again without terminating the container application:
 ```
 xpra detach ssh:HOSTNAME:30
 ```
