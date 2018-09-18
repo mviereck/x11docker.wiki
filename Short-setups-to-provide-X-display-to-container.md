@@ -33,7 +33,8 @@ This solution is more secure than the above one as it does not give access to di
 
 ## Extended Xephyr script
  - Finds free display number and creates an X cookie.
- - Unprivileged container user, improved container security.
+ - Unprivileged container user with entry in `/etc/passwd` of container.
+ - Restricted container capabilities to improve security.
  - A window manager from host can be specified.
  - Examples:
    - `xephyrdocker : x11docker/xfce`
