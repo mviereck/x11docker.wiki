@@ -36,9 +36,9 @@ This solution is more secure than the above one as it does not give access to di
  - Unprivileged container user, improved container security.
  - A window manager from host can be specified.
  - Examples:
-   - `xephyrdocker xfwm4 x11docker/lxde pcmanfm`
-   - `xephyrdocker : x11docker/lxde`
-   - `xephyrdocker : -v /etc/passwd:/etc/passwd:ro x11docker/xfce`
+   - `xephyrdocker : x11docker/xfce`
+   - `xephyrdocker "openbox --sm-disable" x11docker/lxde pcmanfm`
+   - `xephyrdocker xfwm4 --device /dev/snd jess/nes /games/zelda.rom`
 ```
 #! /bin/bash
 #
