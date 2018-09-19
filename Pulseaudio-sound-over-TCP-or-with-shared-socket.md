@@ -4,6 +4,7 @@ Both ways need pulseaudio server on host. x11docker supports both ways with `--p
 
 ## ALSA
 For ALSA sound instead of pulseaudio just share sound devices with `--device /dev/snd`. You would not need the more advanced pulseaudio setup, but will have trouble if more than one application tries to access sound hardware.
+ - If you can't hear sound, you may need to set environment variable `--env ALSA_CARD=Generic` or another card name that shows up in `aplay -l`.
 
 ## Pulseaudio with shared socket
 
