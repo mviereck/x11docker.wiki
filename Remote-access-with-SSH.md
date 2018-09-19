@@ -29,4 +29,7 @@ You can stop xpra server without terminating x11docker:
 ```
 xpra stop ssh:HOSTNAME:30
 ```
-Warning: don't try this on localhost due to an xpra memory bug. On localhost, use `xpra attach :30` instead.
+
+## Annotations
+ - Warning: don't try this on localhost due to an xpra memory bug. On localhost, use `xpra attach :30` instead.
+ - If your client does have a big display resolution or a multimonitor setup, xpra may scale up the size of forwarded windows. Check output of `xrandr | grep current` or xpra client output for your client display resolution. It may be e.g. `2084x768`. Add `--size 2048x768` to `x11docker --xvfb [...]` command to get a matching server display size.
