@@ -13,8 +13,8 @@ This wiki provides some additional information.
 
 ### Some insights for custom setups without x11docker
  - [How to provide X display to docker containers](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
- - [How to set up pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Pulseaudio-sound-over-TCP-or-with-shared-socket)
+ - [How to set up ALSA or Pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Pulseaudio-sound-over-TCP-or-with-shared-socket)
  - [How to set up hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
- - [How to share webcam with container.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
- - [How to access CUPS printer.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
- - [How to improve container security.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
+ - [How to share webcam with docker containers.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
+ - [How to access CUPS printer in docker containers.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
+ - [How to improve docker container security.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
