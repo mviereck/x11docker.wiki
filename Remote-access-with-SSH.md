@@ -56,6 +56,7 @@ read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb --showenv $IMAGECOMMAND)
 # extracts display from new X environment
 Newdisplay=$(sh -c "export $Xenv ; echo \$DISPLAY")
 # start remote xpra server
+# (replace "xpra start" with "xpra start-desktop" for desktop environments)
 ssh $HOSTNAME -- env $Xenv xpra start $Newdisplay --use-display --start-via-proxy=no
 # start local xpra client
 xpra attach ssh:$HOSTNAME$Newdisplay
