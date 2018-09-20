@@ -6,7 +6,7 @@ Pulseaudio can be provided with shared unix sockets or with a TCP connection.
 Both ways need Pulseaudio server on host and Pulseaudio client library (debian: `libpulse0`) in image. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`.
 
 ## ALSA
-For ALSA sound instead of pulseaudio just share sound devices with `--device /dev/snd`. You would not need the more advanced pulseaudio setup, but will have trouble if more than one application tries to access sound hardware.
+For ALSA sound instead just share sound devices with `--device /dev/snd`. You would not need the more advanced Pulseaudio setup, but will have trouble if more than one application tries to access the sound hardware.
  - If you can't hear sound, you may need to set environment variable `--env ALSA_CARD=Generic` or another card name that shows up in `aplay -l`.
 
 ## Pulseaudio with shared socket
