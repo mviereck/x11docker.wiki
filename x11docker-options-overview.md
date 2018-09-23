@@ -75,8 +75,7 @@ Shared folders:
      --homedir DIR     Specify custom host folder DIR for option --home.
      --homebasedir DIR Custom base folder for option --home.
                        (Compare --cachebasedir below).
-     --sharedir DIR    Share host folder (or file) DIR with r/w access.
-                       (Can be specified multiple times).
+     --sharedir DIR    Share host folder (or file) DIR. DIR:ro sets read-only. 
 
 Clipboard, sound, printer, language:
  -c, --clipboard       Share clipboard between X servers (works best with xpra.
@@ -91,7 +90,8 @@ Clipboard, sound, printer, language:
                        create it if missing. Needs package 'locale' im image.
                        LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
                        Same as host: --lang=$LANG.
-     --printer         Printer access through CUPS server.
+     --printer         Share host printers through CUPS server.
+     --webcam          Share host webcam device files.
 
 Special options:
      --env VAR=value   Set custom environment variable VAR=value
@@ -235,6 +235,7 @@ Init system and dbus daemon:
  -b, --dbus            Run dbus user session daemon for image command.
      --dbus-system     Run dbus system daemon in container (includes --dbus).
                        Default for --wayland and for init options except --tini.
+     --hostdbus        Connect to DBus session from host.
 
 Container capabilities:
      --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
@@ -261,10 +262,12 @@ Miscellaneous:
 Verbosity options:
  -v, --verbose [=c]    Be verbose. Output of logfile on stderr.
                        Optional argument '=c' generates colored output. 
-     --silent          Do not show terminal messages.
-     --debug           Debug mode: Show some debug output,
+ -D, --debug           Debug mode: Show some debug output,
+     --silent          Do not show x11docker terminal messages.
      --stdout          Show stdout of container applications.
      --stderr          Show stderr of container applications.
+ -Q                    Shortcut for: --stdout --stderr
+ -q                    Shortcut for: --stdout --stderr --silent
 
 Installation options (need root permissions):
      --install         Install x11docker and x11docker-gui from current folder.
@@ -272,6 +275,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.1.0
+x11docker version: 5.2.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
