@@ -12,6 +12,7 @@ For ALSA sound just share sound devices with `--device /dev/snd`. You would not 
 ```
 docker run --rm --device /dev/snd alsaimage speaker-test
 ```
+ - Applications that only support Pulseaudio can be fooled with [apulse](https://github.com/i-rinat/apulse). Example: `apulse firefox` sets up a fake Pulseaudio environment, but forwards the sound signals to ALSA.
 
 ## Pulseaudio with shared socket
 
