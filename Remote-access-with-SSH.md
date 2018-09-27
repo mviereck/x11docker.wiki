@@ -53,11 +53,14 @@ IMAGECOMMAND="x11docker/lxde lxterminal"   # Change to desired image name and co
 
 # Runs x11docker on remote server. Reads new X environment variables from its output.
 read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb --showenv $IMAGECOMMAND)
-# extracts display from new X environment
+
+# extract DISPLAY from new X environment
 Newdisplay=$(sh -c "export $Xenv ; echo \$DISPLAY")
+
 # start remote xpra server
 # (replace "xpra start" with "xpra start-desktop" for desktop environments)
 ssh $HOSTNAME -- env $Xenv xpra start $Newdisplay --use-display --start-via-proxy=no
+
 # start local xpra client
 xpra attach ssh:$HOSTNAME$Newdisplay
 ```
