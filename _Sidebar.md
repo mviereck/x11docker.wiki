@@ -23,6 +23,6 @@
 
 [How to access CUPS printer](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
 
-[How to connect to host DBus](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
+[How to access host DBus](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
 
 [How to improve security](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
