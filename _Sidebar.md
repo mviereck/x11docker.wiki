@@ -1,21 +1,28 @@
-# Welcome to x11docker wiki!
-Most documentation is already given in [README.md](https://github.com/mviereck/x11docker/blob/master/README.md) and in [output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview).
-
-This wiki provides some additional information.
+### Basics
+[Output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview).
 
 ### Special setups with x11docker
- - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
- - Remote access:
-   - [SSH access to GUI containers.](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) Detachable setup possible with `xpra`.
-   - [HTML5 web applications in browser.](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5)
-   - [VNC access to x11docker sessions.](https://github.com/mviereck/x11docker/wiki/VNC)
- - [Wayland on MS Windows.](https://github.com/mviereck/x11docker/wiki/Wayland-on-MS-Windows)
+[Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
 
-### Some insights for custom setups without x11docker
- - [How to provide X display to docker containers](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
- - [How to set up ALSA or Pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Container-sound:-ALSA-or-Pulseaudio)
- - [How to set up hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
- - [How to share webcam with docker containers.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
- - [How to access CUPS printer in docker containers.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
- - [How to connect container to DBus from host](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
- - [How to improve docker container security.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
+[SSH access to GUI containers](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH)
+
+[HTML5 web applications](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5)
+
+[VNC access](https://github.com/mviereck/x11docker/wiki/VNC)
+
+[Wayland on MS Windows.](https://github.com/mviereck/x11docker/wiki/Wayland-on-MS-Windows)
+
+### Setups without x11docker
+[How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
+
+[How to set up ALSA or Pulseaudio](https://github.com/mviereck/x11docker/wiki/Container-sound:-ALSA-or-Pulseaudio)
+
+[How to set up GPU](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
+
+[How to share webcam](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
+
+[How to access CUPS printer](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
+
+[How to connect to host DBus](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
+
+[How to improve security](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
