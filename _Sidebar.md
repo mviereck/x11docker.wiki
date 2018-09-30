@@ -14,6 +14,8 @@
 
 [Wayland on MS Windows.](https://github.com/mviereck/x11docker/wiki/Wayland-on-MS-Windows)
 
+[NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
+
 ### Setups without x11docker
 [How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
 
