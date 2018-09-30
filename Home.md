@@ -3,7 +3,7 @@ Most documentation is already given in [README.md](https://github.com/mviereck/x
 
 This wiki provides some additional information.
 
-### Detailed informations
+### Detailed x11docker option informations
  - [Detailed description of X server and Wayland options.](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options)
  - [Setup for option `--xorg`.](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg)
 
