@@ -1,0 +1,15 @@
+# Setup for option --xorg
+ - Option `--xorg` runs from console without additional setup. 
+ - To run a second core Xorg server from within an already running X session, you have two possibilities:
+   - Run x11docker as root, or
+   - Edit or create file `/etc/X11/Xwrapper.config` and replace line:
+```
+allowed_users=console
+```
+with lines:
+```
+allowed_users=anybody
+needs_root_rights=yes
+```
+On debian 9 and Ubuntu 16.04 you need to install package `xserver-xorg-legacy`. 
+(Depending on your hardware and system setup, you may not need line `needs_root_rights=yes`).
