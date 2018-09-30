@@ -21,7 +21,7 @@
 | `--kwin` | `kwin_wayland` | X | X | X |
 | `--hostwayland` | - | - | X | - |
 
-# Description of x11docker X server options
+# Description of X server options
 
 | X server options | Description |
 | --- | --- |
@@ -37,7 +37,7 @@
 | `--xwayland` | Core Xwayland needs a Wayland environment to run in. Fullscreen display can be moved around with `[META][LMB]`. |
 | `--xdummy` `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). Output of environment variables on stdout. With `--gpu` a setup with Weston, Xwayland and xdotool is used (instead of Xdummy or Xvfb). |
 
-# Description of x11docker Wayland options
+# Description of Wayland options
 
 | Wayland options | Description |
 | --- | --- |
