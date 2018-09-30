@@ -10,7 +10,7 @@
 | `--xephyr` | `Xephyr`| X | - | - |
 | `--nxagent` | `nxagent`| X | - | - |
 | `--hostdisplay` | - | X | - | - |
-| `--xorg` | `Xorg`| [(X)](#setup-for-option---xorg) | [(X)](#setup-for-option---xorg) | X |
+| `--xorg` | `Xorg`| [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | X |
 | `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | X | - | - |
 | `--weston-xwayland` | `weston` `Xwayland` | X | X | X |
 | `--kwin-xwayland` | `kwin_wayland` `Xwayland` | X | X | X |
@@ -64,19 +64,3 @@
 | `--weston` | X | - | X |
 | `--kwin` | X | - | X |
 | `--hostwayland` | X | X | - |
-
-# Setup for option --xorg
- - Option `--xorg` runs from console without additional setup. 
- - To run a second core Xorg server from within an already running X session, you have two possibilities:
-   - Run x11docker as root, or
-   - Edit or create file `/etc/X11/Xwrapper.config` and replace line:
-```
-allowed_users=console
-```
-with lines:
-```
-allowed_users=anybody
-needs_root_rights=yes
-```
-On debian 9 and Ubuntu 16.04 you need to install package `xserver-xorg-legacy`. 
-(Depending on your hardware and system setup, you may not need line `needs_root_rights=yes`).
