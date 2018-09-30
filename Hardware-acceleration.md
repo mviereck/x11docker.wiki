@@ -22,7 +22,7 @@ The free driver for NVIDIA graphics cards is `nouveau`. With `nouveau` driver fo
 
 Closed source non-free proprietary `nvidia-driver` needs a quite customized and non-portable setup.
 
-To ease things, x11docker allows automated install of nvidia driver in containers. Follow instructions given by x11docker terminal output. 
+To ease things, x11docker allows automated install of nvidia driver in containers. Follow instructions given by x11docker terminal output or look at [x11docker wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container).
 
 For a setup without automated install by x11docker, you need to install the driver matching your host driver version in image. The image will not be portable anymore.
 
