@@ -1,11 +1,15 @@
+# Recommended base
+| | | Available options |
+| --- | --- | --- |
+| Minimal base | `Xorg` (probably already installed) | `--hostdisplay` `--xorg` |
+| Recommended base | `xpra` `Xephyr` | `--xpra` `--xephyr` |
+| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` `--weston-xwayland` `--weston` |
+| Recommended tools | `xauth` `xrandr` `xdpyinfo` | |
+
 # Dependencies of X server and Wayland options
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
 | --- | --- | :---: | :---: | :---: |
-| Minimal base | `Xorg` (probably already installed) | X | - | X |
-| ***Recommended base*** | `xpra` `Xephyr` | X | - | - |
-| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | X | X | X |
-| ***Recommended tools*** | `xauth` `xrandr` `xdpyinfo` | | | |
 | `--xpra` | `xpra` | X | - | - |
 | `--xephyr` | `Xephyr`| X | - | - |
 | `--nxagent` | `nxagent`| X | - | - |
