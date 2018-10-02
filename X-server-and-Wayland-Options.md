@@ -1,9 +1,9 @@
 # Recommended base
 | | | Available options |
 | --- | --- | --- |
-| Minimal base | `Xorg` (probably already installed) | `--hostdisplay` `--xorg` |
-| Recommended base | `xpra` `Xephyr` | `--xpra` `--xephyr` |
-| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` `--weston` `--weston-xwayland` `--xwayland` |
+| Minimal base | `Xorg` (probably already installed) | `--hostdisplay` <br> `--xorg` |
+| Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
+| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` |
 | Recommended tools | `xauth` `xrandr` `xdpyinfo` | |
 
 # Dependencies of X server and Wayland options
@@ -30,7 +30,7 @@
 | X server options | Description |
 | --- | --- |
 | `--auto` (default) | Automatically chooses an X server depending on installed dependencies and on given or missing options `--desktop`, `--gpu` and `--wayland`. |
-| `--xpra` | Seamless integration of application windows on host display. Best `--clipboard` support, picture clips are possible.  Seamless scaling (0,5x, 1.5x, 3x ...) with option `--scale`. Supports option `--desktop`, too, but `--xephyr` is more performant in desktop mode. |
+| `--xpra` | Seamless integration of application windows on host display. <br> Best `--clipboard` support, picture clips are possible. <br> Seamless scaling (0,5x, 1.5x, 3x ...) with option `--scale`. <br> Supports option `--desktop`, too, but `--xephyr` is more performant in desktop mode. |
 | `--xephyr` | Nested X server for `--desktop`  mode. Desktop appears in a window on host display. |
 | `--nxagent` | Fast and resizeable alternative to `--xpra` and `--xephyr`, but some compositing applications may fail. |
 | `--hostdisplay` | Shares host display `:0` instead of running second X server. ***Attention: Low security, quite bad container isolation!*** Some x11docker security restrictions to avoid keylogging and remote host control may cause some applications to fail. Options `--clipboard` and `--gpu` remove these restrictions. If security is not a concern, get a quite fast setup with `--hostdisplay --gpu`. |
