@@ -3,7 +3,7 @@
 | --- | --- | --- |
 | Minimal base | `Xorg` (probably already installed) | `--hostdisplay` `--xorg` |
 | Recommended base | `xpra` `Xephyr` | `--xpra` `--xephyr` |
-| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` `--weston-xwayland` `--weston` |
+| Recommended base for `--gpu` | `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` `--weston` `--weston-xwayland` `--xwayland` |
 | Recommended tools | `xauth` `xrandr` `xdpyinfo` | |
 
 # Dependencies of X server and Wayland options
