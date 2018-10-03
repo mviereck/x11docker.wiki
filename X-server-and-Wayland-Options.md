@@ -20,7 +20,7 @@
 | `--kwin-xwayland` | `kwin_wayland` `Xwayland` | X | X | X |
 | `--xwayland` | `Xwayland` | - | X | - |
 | `--xvfb` | `Xvfb` | X | X | X |
-| `--xdummy` | dummy video driver. Debian: `xserver-xorg-video-dummy`. Fedora: `xorg-x11-drv-dummy` | X | X | X |
+| `--xdummy` | dummy video driver. Debian: `xserver-xorg-video-dummy`, Fedora: `xorg-x11-drv-dummy`, Arch: `xf86-video-dummy` | X | X | X |
 | `--weston` | `weston` | X | X | X |
 | `--kwin` | `kwin_wayland` | X | X | X |
 | `--hostwayland` | - | - | X | - |
