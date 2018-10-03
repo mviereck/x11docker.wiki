@@ -63,8 +63,8 @@
 | `--weston-xwayland` | X | - | X |
 | `--kwin-xwayland` | X | - | X |
 | `--xwayland` | X | - | X |
-| `--xvfb` | - | - | X |
-| `--xdummy` | - | - | X |
+| `--xvfb` | (X) | - | X |
+| `--xdummy` | (X) | - | X |
 | `--weston` | X | - | X |
 | `--kwin` | X | - | X |
 | `--hostwayland` | X | X | - |
