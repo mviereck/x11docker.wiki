@@ -46,9 +46,9 @@
 | Wayland options | Description |
 | --- | --- |
 | `--wayland` | Automatically sets up a Wayland environment. <br> Sets some Wayland environment variables. <br> Regards option `--desktop`. |
-| `--weston` | Weston without X to run pure Wayland applications. <br> Runs in X, in Wayland and from console. <br> Scaling and rotation is possible. |
+| `--weston` | Weston without X to run pure Wayland applications. <br> Scaling and rotation is possible. <br> Runs in X, in Wayland and from console. |
 | `--kwin` | kwin_wayland without X to run pure Wayland applications. <br> Runs in X, in Wayland and from console. |
-| `--hostwayland` | Shares host wayland socket without X to run pure Wayland applications. <br> Needs a running Wayland compositor. |
+| `--hostwayland` | Shares host Wayland socket without X to run pure Wayland applications. <br> Needs a running Wayland compositor. |
 
 # Attributes of X server and Wayland options
 
