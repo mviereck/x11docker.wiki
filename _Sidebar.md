@@ -27,6 +27,8 @@
 ### Setups without x11docker
 [How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
 
+[How to provide Wayland](https://github.com/mviereck/x11docker/wiki/How-to-provide-Wayland-socket-to-docker-container)
+
 [How to set up sound](https://github.com/mviereck/x11docker/wiki/Container-sound:-ALSA-or-Pulseaudio)
 
 [How to set up GPU](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
