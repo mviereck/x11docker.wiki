@@ -12,7 +12,7 @@ This works flawlessly with open source drivers (MESA) on host and in image.
 Additionally it can make sense to share `/dev/vga_arbiter`, too, as it may be needed for some multimonitor setups. Use docker run option `--device /dev/vga_arbiter`.
 
 ### Install open source drivers in image
- - debian and Ubuntu images: `mesa-utils mesa-utils-extra`
+ - Debian and Ubuntu images: `mesa-utils mesa-utils-extra`
  - CentOS and fedora images: `glx-utils mesa-dri-drivers`
  - Alpine and NixOS images: `mesa-demos mesa-dri-ati mesa-dri-intel mesa-dri-nouveau mesa-dri-swrast`
  - Arch Linux images: `mesa-demos`
@@ -27,6 +27,8 @@ To ease things, x11docker allows automated install of nvidia driver in container
 For a setup without automated install by x11docker, you need to install the driver matching your host driver version in image. The image will not be portable anymore.
 
 ### Install NVIDIA driver in image
-Find out installed driver version in `/proc/driver/nvidia/version`. Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image.
+ - Find out installed driver version in `/proc/driver/nvidia/version`. 
+ - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image.
+ - Alternatively try with NVIDIA driver package from image base system if it provides one.
 ### Share `/dev/nvidia*` with container
 Share all files matching `/dev/nvidia*` with docker run option `--device`. Share `/dev/dri` and `/dev/vga_arbiter`, too.
