@@ -21,6 +21,7 @@ This wiki provides some additional information.
  - [How to provide X display to docker containers.](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
  - [How to provide Wayland socket to docker container.](https://github.com/mviereck/x11docker/wiki/How-to-provide-Wayland-socket-to-docker-container)
  - [How to improve security of docker containers.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
+   - [How to bypass SELinux restrictions.](https://github.com/mviereck/x11docker/wiki/SELinux)
  - [How to set up ALSA or Pulseaudio sound for docker containers.](https://github.com/mviereck/x11docker/wiki/Container-sound:-ALSA-or-Pulseaudio)
  - [How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
  - [How to share webcam with docker containers.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
