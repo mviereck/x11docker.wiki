@@ -18,7 +18,7 @@ docker run --rm \
             IMAGENAME IMAGECOMMAND
 ```
 
-# Providing X server Xephyr
+# Providing nested X server Xephyr
 This is similar to x11docker option `--xephyr`:
  - Run Xephyr with disabled shared memory (X extension `MIT-SHM`) and disabled X extension `XTEST`.
  - Set `DISPLAY` and share access to new unix socket `/tmp/.X11-unix/X1`.
