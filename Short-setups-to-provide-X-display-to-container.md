@@ -20,7 +20,7 @@ docker run --rm \
 
 # Providing X server Xephyr
 This is similar to x11docker option `--xephyr`:
- - Run Xephyr with disabled shared memory (X extension `MIT-SHM`) and disabled extension `XTEST`.
+ - Run Xephyr with disabled shared memory (X extension `MIT-SHM`) and disabled X extension `XTEST`.
  - Set `DISPLAY` and share access to new unix socket `/tmp/.X11-unix/X1`.
  - Create unprivileged container user to avoid root in container.
  - Drop all capabilities with `--cap-drop=ALL --security-opt=no-new-privileges` to improve container security.
