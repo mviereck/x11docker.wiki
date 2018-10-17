@@ -17,10 +17,11 @@ Optional features:
   * Pulseaudio and ALSA sound
   * Clipboard sharing
   * Printer access
+  * Webcam access
   * Persistent home folders
   * Wayland support
   * Language locale creation
-  * Init system support (systemd, SysVinit, OpenRC, runit, tini)
+  * Init system in container (systemd, SysVinit, OpenRC, runit, tini)
   * DBus in container
 Focus on security:
   * Avoids X security leaks using additional X servers.
@@ -164,7 +165,7 @@ Wayland without X:
  -W, --wayland         Automatically set up a Wayland environment.
                        Chooses one of following options and regards --desktop.
                        Sets some Wayland environment variables and runs
-                       dbus system daemon (--dbus-system) in container.
+                       DBus system daemon (--dbus-system) in container.
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X or from console. (Needs package weston.)
  -K, --kwin            KWin without X for pure Wayland applications.
@@ -193,18 +194,12 @@ X authentication:
                        (Use with care. '--xhost +' allows access for everyone).
  -o, --no-xhost        Disable any access to host X server granted by xhost.
      --no-auth         Allow access to X for everyone. Security risk!
-     --trusted         Use trusted cookies for --hostdisplay
-     --untrusted       Create untrusted cookies. Restricts X access.
-                       Default for --hostdisplay to avoid keylogging and
-                       MIT-SHM errors. If --gpu is set, --trusted is used.
 
 X and Wayland configuration:
      --display N       Use display number N for new X server.
      --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
-     --xtest           Enable XTEST. Default for --xvfb, --xdummy, --xpra.
-     --no-xtest        Disable XTEST. Default for most options.
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
 
 User settings:
@@ -215,7 +210,7 @@ User settings:
                        result of $(logname). (x11docker must run as root).
      --group-add GROUP Additional group GROUP for container user.
 
-Init system and dbus daemon:
+Init system and DBus daemon:
      --tini            Default: init system tini (built-in of docker).
      --no-init         No init system in container. Image command is PID 1.
      --runit           Init system runit. Degrades container isolation.
@@ -232,8 +227,8 @@ Init system and dbus daemon:
                        Old systemd versions in image need --sys-admin, too.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
                        used with --dbus-system or init options.
- -b, --dbus            Run dbus user session daemon for image command.
-     --dbus-system     Run dbus system daemon in container (includes --dbus).
+ -b, --dbus            Run DBus user session daemon for image command.
+     --dbus-system     Run DBus system daemon in container (includes --dbus).
                        Default for --wayland and for init options except --tini.
      --hostdbus        Connect to DBus session from host.
 
@@ -244,17 +239,17 @@ Container capabilities:
                        Allows MIT-SHM extension of X servers.
      --hostnet         Set docker run option --net=host, disables network
                        namespacing. Severe reduction of container isolation!
-                       Shares host network stack, allows dbus communication.
+                       Shares host network stack.
      --cap-default     Allow default docker container capabilities and
                        disable container security hardening of x11docker.
      --sys-admin       Add capability SYS_ADMIN. Please avoid that.
        Custom capabilities can be added with --cap-add=CAP after  --
 
 Miscellaneous:
-     --starter         Create starter on desktop and exit. You can move the
-                       created .desktop file to ~/.local/share/applications
-                       to get a menu entry.
-     --cachebasedir DIR  Custom base folder for cache files.
+     --launcher        Create application launcher on desktop and exit. 
+                       You can move the created .desktop file to 
+                       ~/.local/share/applications to get a menu entry.
+     --cachebasedir DIR   Custom base folder for cache files.
      --license         Show license of x11docker (MIT) and exit.
      --ps              Preserve container and cache files on exit.
      --cleanup         Clean up orphaned containers and cache files.
@@ -275,6 +270,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.2.0
+x11docker version: 5.3.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
