@@ -13,7 +13,7 @@ Additionally it can make sense to share `/dev/vga_arbiter`, too, as it may be ne
 
 ### Install open source drivers in image
  - Debian and Ubuntu images: `mesa-utils mesa-utils-extra`
- - CentOS and fedora images: `glx-utils mesa-dri-drivers`
+ - CentOS and Fedora images: `glx-utils mesa-dri-drivers`
  - Alpine and NixOS images: `mesa-demos mesa-dri-ati mesa-dri-intel mesa-dri-nouveau mesa-dri-swrast`
  - Arch Linux images: `mesa-demos`
 
