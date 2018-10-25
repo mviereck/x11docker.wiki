@@ -74,7 +74,7 @@ for ((Newdisplaynumber=1 ; Newdisplaynumber <= 100 ; Newdisplaynumber++)) ; do
 done
 Newxsocket=/tmp/.X11-unix/X$Newdisplaynumber
 
-# cache folder and files
+# Cache folder and files
 Cachefolder=/tmp/Xephyrdocker_X$Newdisplaynumber
 [ -e "$Cachefolder" ] && rm -R "$Cachefolder"
 mkdir -p $Cachefolder
@@ -83,17 +83,18 @@ Xservercookie=$Cachefolder/Xcookie.server
 Xinitrc=$Cachefolder/xinitrc
 Etcpasswd=$Cachefolder/passwd
 
-# command to run docker
-# --rm                               created container will be discarded.
-# -e DISPLAY=$Newdisplay             set environment variable to new display
-# -e XAUTHORITY=/Xcookie             set environment variable XAUTHORITY to provided cookie
-# -v $Xclientcookie:/Xcookie:ro      provide cookie file to container
-# -v $NewXsocket:$NewXsocket:ro      Share new X socket of Xephyr
-# --user $Useruid:$Usergid           Security: avoid root in container
-# -v $Etcpasswd:/etc/passwd:ro       /etc/passwd file with user entry
-# --group-add audio                  Allow access to /dev/snd if shared with '--device /dev/snd' 
-# --cap-drop ALL                     Security: disable needless capabilities
-# --security-opt no-new-privileges   Security: forbid new privileges
+# Command to run docker
+# --rm                               Created container will be discarded.
+# -e DISPLAY=$Newdisplay             Set environment variable to new display.
+# -e XAUTHORITY=/Xcookie             Set environment variable XAUTHORITY to provided cookie.
+# -v $Xclientcookie:/Xcookie:ro      Provide cookie file to container.
+# -v $NewXsocket:$NewXsocket:ro      Share new X socket of Xephyr.
+# --user $Useruid:$Usergid           Security: avoid root in container.
+# -v $Etcpasswd:/etc/passwd:ro       Share custom /etc/passwd file with user entry.
+# --group-add audio                  Allow ALSA access to /dev/snd if shared with '--device /dev/snd' .
+# --cap-drop ALL                     Security: disable needless capabilities.
+# --security-opt no-new-privileges   Security: forbid new privileges.
+# --init                             Run with init system tini if available.
 Dockercommand="docker run --rm \
   -e DISPLAY=:$Newdisplaynumber \
   -e XAUTHORITY=/Xcookie \
@@ -112,13 +113,13 @@ echo "docker command:
 $Dockercommand
 "
 
-# command to run Xorg or Xephyr
-# /usr/bin/Xephyr                an absolute path to X server executable must be given for xinit
-# :$Newdisplaynumber             first argument has to be new display
-# -auth $Xservercookie           path to cookie file for X server. Must be different from cookie file of client, not sure why
-# -extension MIT-SHM             disable MIT-SHM to avoid rendering glitches and bad RAM access (+ instead of - enables it)
-# -nolisten tcp                  disable tcp connections for security reasons
-# -retro                         nice retro look
+# Command to run Xorg or Xephyr
+#  /usr/bin/Xephyr                An absolute path to X server executable must be given for xinit.
+#  :$Newdisplaynumber             First argument has to be new display.
+#  -auth $Xservercookie           Path to cookie file for X server.
+#  -extension MIT-SHM             Disable MIT-SHM to avoid rendering glitches and bad RAM access.
+#  -nolisten tcp                  Disable TCP connections, local access only.
+#  -retro                         Nice retro look.
 Xcommand="/usr/bin/Xephyr :$Newdisplaynumber \
   -auth $Xservercookie \
   -extension MIT-SHM \
@@ -130,11 +131,11 @@ echo "X server command:
 $Xcommand
 "
 
-# create /etc/passwd with unprivileged user
+# Create /etc/passwd with unprivileged user
 echo "root:x:0:0:root:/root:/bin/sh" >$Etcpasswd
 echo "$Username:x:$Useruid:$Usergid:$Username,,,:/tmp:/bin/sh" >> $Etcpasswd
 
-# create xinitrc
+# Create xinitrc
 { echo "#! /bin/bash"
 
   echo "# set environment variables to new display and new cookie"
