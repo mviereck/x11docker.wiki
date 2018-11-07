@@ -18,6 +18,7 @@ x11docker --nothing \
           --env GDK_BACKEND=broadway \
           -- \
           --publish=8085:8085 \
+          -- \
           x11docker/xfce "broadwayd :5 & sleep 2 && xfce4-terminal"
 ```
 Now you can access the dockered web application at http://localhost:8085. 
