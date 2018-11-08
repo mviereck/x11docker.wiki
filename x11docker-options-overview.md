@@ -49,7 +49,7 @@ Dependencies in image:
    --gpu:  OpenGL packages, often already installed as package dependencies.
    --pulseaudio: sound with pulseaudio needs pulseaudio on host and in image.
    --lang: localedef to create missing language locales.
-   --dbus, --dbus-system: needs dbus in image.
+   --dbus, --dbus-system, --hostdbus: needs dbus in image.
    --systemd, --runit,--openrc, --sysvinit: init systems need to be installed.
 
 Options:
@@ -189,13 +189,11 @@ X and Wayland appearance options:
      --output-count N  Multiple outputs for Weston, KWin or Xephyr.
      --xfishtank       Show fish tank on new X server (needs 'xfishtank').
 
-X authentication:
+X and Wayland configuration:
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
                        (Use with care. '--xhost +' allows access for everyone).
  -o, --no-xhost        Disable any access to host X server granted by xhost.
      --no-auth         Allow access to X for everyone. Security risk!
-
-X and Wayland configuration:
      --display N       Use display number N for new X server.
      --vt N            Use vt / tty N (affects --xorg, --xdummy, --xpra).
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
@@ -206,6 +204,7 @@ User settings:
      --user N          Create container user N (N=name or N=uid). Default:
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
+                       Special case: --user=RETAIN keeps image user settings.
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
      --group-add GROUP Additional group GROUP for container user.
@@ -270,6 +269,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.3.1
+x11docker version: 5.3.2
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
