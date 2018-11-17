@@ -33,7 +33,7 @@ x11docker sets up the init system to run desired command. No special setup is ne
    - Tested with [devuan](https://devuan.org/) images from [gitlab/paddy-hack](https://gitlab.com/paddy-hack/devuan/container_registry).
 
 ## elogind
-x11docker automatically supports `elogind` in container with init system options `--dbus-system`, `--sysvinit`, `--runit` and `--openrc`. Set option `--sharecgroup` to allow `elogind` in container.
+x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--dbus-system`, `--sysvinit`, `--runit` and `--openrc`. Set option `--sharecgroup` to allow `elogind` in container.
  - If your host does not run with `elogind` (but e.g. with `systemd`), x11docker needs an elogind cgroup mountpoint at `/sys/fs/cgroup/elogind`. Run x11docker with root privileges to automatically create it.
  - Same goes for `elogind` on host and `systemd` in container; a cgroup mountpoint for `systemd` must be created. x11docker does this automatically if it runs as root.
  - If you want to manually set up cgroup:
