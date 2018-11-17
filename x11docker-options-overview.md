@@ -97,6 +97,7 @@ Clipboard, sound, printer, language:
 Special options:
      --env VAR=value   Set custom environment variable VAR=value
                        Special use case for user shell: '--env SHELL=/bin/sh'
+ -i, --interactive     Run with an interactive tty to allow shell commands.
      --name NAME       Specify container name NAME.
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
@@ -112,9 +113,6 @@ Special options:
      --showid          Echo container ID on stdout.
      --showpid1        Echo host PID of container PID 1 on stdout.
      --stdin           Forward stdin of x11docker to image command.
-     --sudouser        Allow su and sudo for container user. Use with care,
-                       severe reduction of default x11docker security!
-                         Password:  x11docker
      --workdir DIR     Set working directory DIR.
 
 X server options:
@@ -146,7 +144,8 @@ X server options:
                                             needs_root_rights=yes
                        Debian 9 and Ubuntu 16.04: Install xserver-xorg-legacy.
 
-Special X servers:
+Special X server options:
+ -t, --tty             TTY only. Do not provide any X or Wayland server.
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
                        (Needs 'kwin_wayland' and 'Xwayland').
  -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
@@ -157,9 +156,8 @@ Special X servers:
                        Output of environment variables on stdout. (--showenv)
                        Along with option --gpu an invisible setup with Weston,
                        Xwayland and xdotool is used (instead of Xdummy or Xvfb).
-     --xwin            X server for Windows to run on Cygwin/X.
-     --vcxsrv          X server for Windows to run on MSYS2, Cygwin or WSL.
- -N, --nothing         Do not provide any X or Wayland server.
+     --xwin            X server for Windows to run with Cygwin/X.
+     --vcxsrv          X server for Windows to run with MSYS2, Cygwin or WSL.
 
 Wayland without X:
  -W, --wayland         Automatically set up a Wayland environment.
@@ -201,6 +199,9 @@ X and Wayland configuration:
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
 
 User settings:
+     --sudouser        Allow su and sudo for container user. Use with care,
+                       severe reduction of default x11docker security!
+                         Password:  x11docker
      --user N          Create container user N (N=name or N=uid). Default:
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
@@ -257,11 +258,7 @@ Verbosity options:
  -v, --verbose [=c]    Be verbose. Output of logfile on stderr.
                        Optional argument '=c' generates colored output. 
  -D, --debug           Debug mode: Show some debug output,
-     --silent          Do not show x11docker terminal messages.
-     --stdout          Show stdout of container applications.
-     --stderr          Show stderr of container applications.
- -Q                    Shortcut for: --stdout --stderr
- -q                    Shortcut for: --stdout --stderr --silent
+ -q, --quiet           Suppress x11docker terminal messages.
 
 Installation options (need root permissions):
      --install         Install x11docker and x11docker-gui from current folder.
@@ -269,6 +266,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.3.2
+x11docker version: 5.3.3
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
