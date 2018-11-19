@@ -40,6 +40,7 @@
 | `--kwin-xwayland` | Like `--weston-xwayland`, but uses KWin instead of Weston. <br> Runs in X, in Wayland and from console. |
 | `--xwayland` | Core Xwayland needs a Wayland environment to run in. <br> Fullscreen display can be moved around with `[META][LMB]`. |
 | `--xdummy` `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). <br> Output of environment variables on stdout (`--showenv`). <br>With `--gpu` a setup with Weston, Xwayland and xdotool is used (instead of Xdummy or Xvfb). |
+| `--tty` | Run without X or Wayland. |
 
 # Description of Wayland options
 
