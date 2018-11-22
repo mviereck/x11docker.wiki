@@ -7,7 +7,7 @@ Both ways need Pulseaudio server on host and Pulseaudio client library (debian: 
 
 ## ALSA
 For ALSA sound just share sound devices with `--device /dev/snd`. You would not need the more advanced Pulseaudio setup, but will have trouble if more than one application tries to access the sound hardware.
- - If you can't hear sound, you may need to set environment variable `--env ALSA_CARD=Generic` or another card name that shows up in `aplay -l`.
+ - If you can't hear sound, you might need to set environment variable `--env ALSA_CARD=Generic` or another card name that shows up in `aplay -l`.
  - To check ALSA sound in container, install `alsa-utils` in image and run `speaker-test`:
 ```
 docker run --rm --device /dev/snd alsaimage speaker-test
@@ -45,7 +45,7 @@ The cookie will be created by pulseaudio itself.
 
 Get IP address from host:
 ```
-# either an arbitrary IPv4 address
+# either an arbitrary IPv4 address from host
 Hostip="$(ip -4 -o a | awk '{print $4}' | cut -d/ -f1 | grep -v 127.0.0.1 | head -n1)"
 
 # or especially IP from docker daemon
@@ -67,4 +67,4 @@ Load pulseaudio TCP module authenticated with container IP:
 ```
 pactl load-module module-native-protocol-tcp  port=34567 auth-ip-acl=$Containerip
 ```
-Be aware that the TCP module is loaded after container is up and running. It takes a moment until pulseaudio server is available for container applications. If TCP connection fails, check `iptables` and `ufw` settings.
+Be aware that the TCP module is loaded *after* container is up and running. It takes a moment until pulseaudio server is available for container applications. If TCP connection fails, check for possible `iptables` and `ufw` settings that might prohibit the connection.
