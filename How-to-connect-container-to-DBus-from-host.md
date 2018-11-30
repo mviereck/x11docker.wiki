@@ -11,6 +11,7 @@ The DBus user session daemon can have a real or an [abstract unix socket](https:
  - Example: `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus`
  - Set this variable as it is given: `--env DBUS_SESSION_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS"`
  - Share the given socket file: `--volume /run/user/1000/bus:/run/user/1000/bus`
+ - Run image with same user as on host: `--user $(id -u):$(id -g)`
  - Test: Run `notify-send "hello host"` in container.
 
 ### DBus with abstract unix socket
