@@ -3,6 +3,7 @@ This is similar to x11docker option `--hostdisplay`:
  - Share access to host X server with environment variable `DISPLAY` and X unix socket in `/tmp/.X11-unix`. 
  - Allow access with `xhost` for current local user and create a similar container user.
  - Allow shared memory with `--ipc=host` to avoid RAM access failures and rendering glitches due to X extension `MIT-SHM`.
+ - Create container user similar to host user to avoid root in container with `--user $(id -u):$(id -g)`.
  - Drop all capabilities with `--cap-drop=ALL --security-opt=no-new-privileges` to improve container security.
  - **Warning:** This nice short solution has the disadvantage of breaking container isolation. X security leaks like keylogging and remote host control can be abused by container applications.
 
@@ -11,8 +12,8 @@ xhost +SI:localuser:$(id -un)
 docker run --rm \
             -e DISPLAY=$DISPLAY \
             -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
-            --user $(id -u):$(id -g) \
             --ipc=host \
+            --user $(id -u):$(id -g) \
             --cap-drop=ALL \
             --security-opt=no-new-privileges \
             IMAGENAME IMAGECOMMAND
@@ -22,7 +23,7 @@ docker run --rm \
 This is similar to x11docker option `--xephyr`:
  - Run Xephyr with disabled shared memory (X extension `MIT-SHM`) and disabled X extension `XTEST`.
  - Set `DISPLAY` and share access to new unix socket `/tmp/.X11-unix/X1`.
- - Create unprivileged container user to avoid root in container.
+ - Create container user similar to host user to avoid root in container with `--user $(id -u):$(id -g)`.
  - Drop all capabilities with `--cap-drop=ALL --security-opt=no-new-privileges` to improve container security.
 ```
 Displaynumber=1
