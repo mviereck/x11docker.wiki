@@ -1,5 +1,5 @@
 # HTML5 with xpra
-To provide dockered applications as HTML5 web applications, you need `xpra` and `websockify`. Example:
+To provide containerized applications as HTML5 web applications, you need `xpra` and `websockify`. Example:
 ```
 read Xenv < <(x11docker --xvfb x11docker/lxde pcmanfm)
 echo $Xenv && export $Xenv
@@ -13,7 +13,7 @@ Now you can access your application at http://localhost:14501. Option settings a
 # HTML5 with GTK3 broadway
 [Broadway](https://developer.gnome.org/gtk3/stable/gtk-broadway.html) is a GTK3 specific feature to allow HTML5 web applications. The image needs `libgtk-3-bin` (debian) or `gtk3` (Arch Linux) to be installed. A possible setup with x11docker:
 ```
-x11docker --nothing \
+x11docker --tty \
           --env BROADWAY_DISPLAY=:5 \
           --env GDK_BACKEND=broadway \
           -- \
@@ -21,6 +21,6 @@ x11docker --nothing \
           -- \
           x11docker/xfce "broadwayd :5 & sleep 2 && xfce4-terminal"
 ```
-Now you can access the dockered web application at http://localhost:8085. 
+Now you can access the containerized web application at http://localhost:8085. 
 
  - A sample setup without x11docker is [moondev/gtk3-docker](https://github.com/moondev/gtk3-docker). 
