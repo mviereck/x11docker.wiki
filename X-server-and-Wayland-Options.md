@@ -1,5 +1,5 @@
 # Recommended base
-| | Dependencies | Available options |
+| | Dependencies on host | Available options |
 | --- | --- | --- |
 | Minimal base | `Xorg` (probably already installed) | `--hostdisplay` <br> `--xorg` |
 | Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
