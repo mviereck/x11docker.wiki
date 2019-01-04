@@ -3,7 +3,7 @@ Normally there are two DBus daemons running on host system. One is the system da
  - x11docker provides access to DBus user session daemon with option `--hostdbus`.
 
 ## DBus user session daemon
-The DBus user session daemon can have a real or an [abstract unix socket](https://unix.stackexchange.com/questions/206386/what-does-the-symbol-denote-in-the-beginning-of-a-unix-domain-socket-path-in-l). Check the output of `echo DBUS_SESSION_BUS_ADDRESS`. 
+The DBus user session daemon can have a real or an [abstract unix socket](https://unix.stackexchange.com/questions/206386/what-does-the-symbol-denote-in-the-beginning-of-a-unix-domain-socket-path-in-l). Check the output of `echo $DBUS_SESSION_BUS_ADDRESS`. 
  - If it contains `unix:path`, it is a real unix socket within file system. 
  - If it contains `unix:abstract`, it is an abstract unix socket.
 
