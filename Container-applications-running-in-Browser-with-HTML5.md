@@ -11,7 +11,7 @@ xpra start $DISPLAY --use-display \
 Now you can access your application at http://localhost:14501. Option settings are possible at http://localhost:14501/connect.html. Further infos at [xpra wiki: HTML5 clients](https://xpra.org/trac/wiki/Clients/HTML5).
 
 # HTML5 with GTK3 broadway
-[Broadway](https://developer.gnome.org/gtk3/stable/gtk-broadway.html) is a GTK3 specific feature to allow HTML5 web applications. The image needs `libgtk-3-bin` (debian) or `gtk3` (Arch Linux) to be installed. A possible setup with x11docker:
+[Broadway](https://developer.gnome.org/gtk3/stable/gtk-broadway.html) is a GTK3 feature to allow HTML5 web applications. Note that it works for GTK3 applications only. The image needs `libgtk-3-bin` (debian) or `gtk3` (Arch Linux) to be installed. A possible setup with x11docker:
 ```
 x11docker --tty \
           --env BROADWAY_DISPLAY=:5 \
@@ -19,7 +19,7 @@ x11docker --tty \
           -- \
           --publish=8085:8085 \
           -- \
-          x11docker/xfce "broadwayd :5 & sleep 2 && xfce4-terminal"
+          x11docker/xfce bash -c "broadwayd :5 & sleep 2 && xfce4-terminal"
 ```
 Now you can access the containerized web application at http://localhost:8085. 
 
