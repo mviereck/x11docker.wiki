@@ -19,7 +19,7 @@ x11docker --tty \
           -- \
           --publish=8085:8085 \
           -- \
-          x11docker/xfce bash -c "broadwayd :5 & sleep 2 && xfce4-terminal"
+          x11docker/xfce bash -c "broadwayd :5 & xfce4-terminal"
 ```
 Now you can access the containerized web application at http://localhost:8085. 
 
