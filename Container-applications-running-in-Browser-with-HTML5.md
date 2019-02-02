@@ -24,3 +24,4 @@ x11docker --tty \
 Now you can access the containerized web application at http://localhost:8085. 
 
  - A sample setup without x11docker is [moondev/gtk3-docker](https://github.com/moondev/gtk3-docker). 
+ - Note that [Broadway support in GTK4 might be dropped in future](https://mail.gnome.org/archives/gtk-devel-list/2016-December/msg00012.html).
