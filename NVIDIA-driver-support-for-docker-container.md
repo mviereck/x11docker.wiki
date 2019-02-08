@@ -3,6 +3,8 @@ Proprietary closed source drivers from NVIDIA corporation need some manual setup
 
 The image needs the very same NVIDIA driver version in image as on host. You can install a driver version matching your host setup in image yourself. Note that this image will not be portable anymore. Alternatively x11docker can install NVIDIA driver during container startup.
 
+For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
+
 ## Automated install of NVIDIA driver during container startup
 x11docker can automatically install closed source nvidia drivers in container at every container startup. It gives some setup instructions in terminal output.
  - The image should contain `modprobe` (package `kmod`) and `xz`. (x11docker installs them if they are missing, but that slows down container startup.)
