@@ -15,6 +15,12 @@ x11docker can automatically install closed source nvidia drivers in container at
    - `/usr/local/share/x11docker` (system wide)
  - Look at [NVIDIA driver download page](https://http.download.nvidia.com/) or try the direct download link provided in x11docker terminal output.
 
+## NVIDIA/nvidia-docker images
+If you configured your system for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker adding docker run option `--runtime=nvidia`. Example:
+```
+x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
+```
+
 ## Pitfalls
  - Closed source driver installation fails on image systems that are not based on `glibc`. This affects especially [Alpine](https://alpinelinux.org/) based images. NVIDIA corporation does not provide the source code that would allow you to use your hardware with different systems.
  - Hardware acceleration with `--gpu` will only work for insecure option `--hostdisplay` and for option `--xorg`.
