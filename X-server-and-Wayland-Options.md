@@ -27,7 +27,6 @@
 | `--vcxsrv` | [VcXsrv](https://sourceforge.net/projects/vcxsrv/) (MS Windows only) | - | - | - |
 | `--xwin` | `xinit` in Cygwin (MS Windows only) | - | - | - |
 
-Note that [proprietary NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) do not support Wayland. Following options are not available if your system runs with proprietary NVIDIA driver: `--weston-xwayland`, `--xpra-xwayland`, `--kwin-xwayland`, `--xwayland`, `--hostwayland`, `--kwin`, `--weston`. 
 
 # Description of X server options
 
@@ -60,7 +59,7 @@ Note that [proprietary NVIDIA drivers](https://github.com/mviereck/x11docker/wik
 # Attributes of X server and Wayland options
 
 | Option | Seamless mode | `--desktop` mode | Supports `--gpu` | Supported by proprietary NVIDIA driver |
-| --- | :---: | :---: | :---: | --- |
+| --- | :---: | :---: | :---: | :---: |
 | `--xpra` | X | X | - | X |
 | `--xephyr` | - | X | - | X |
 | `--nxagent` | X | X | - | X |
