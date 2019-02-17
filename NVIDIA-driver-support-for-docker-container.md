@@ -3,6 +3,8 @@ Proprietary closed source drivers from NVIDIA corporation need some manual setup
 
 The image needs the very same NVIDIA driver version in image as on host. You can install a driver version matching your host setup in image yourself. Note that this image will not be portable anymore. Alternatively x11docker can install NVIDIA driver during container startup.
 
+Note that hardware acceleration with `--gpu` will only work for insecure option `--hostdisplay` and for option `--xorg`. NVIDIA does not support Wayland that ist needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options).
+
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
 
 ## Automated install of NVIDIA driver during container startup
@@ -23,5 +25,4 @@ x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
 
 ## Pitfalls
  - Closed source driver installation fails on image systems that are not based on `glibc`. This affects especially [Alpine](https://alpinelinux.org/) based images. NVIDIA corporation does not provide the source code that would allow you to use your hardware with different systems.
- - Hardware acceleration with `--gpu` will only work for insecure option `--hostdisplay` and for option `--xorg`.
  
