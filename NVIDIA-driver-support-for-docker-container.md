@@ -5,7 +5,7 @@ The image needs the very same NVIDIA driver version in image as on host. You can
 
 Basically there a two ways that make sense.
  - End users can create a base image with NVIDIA driver. Other images base upon that. That is probably the best choice in performance and disk space usage for end users that want to set up several containerized applications for own use. 
-   - Drawback of common base image: Every update of the NVIDIA driver needs a rebuild of all images.
+   - Drawback of common base image: Every update of the NVIDIA driver needs a rebuild of all images. The automated installation by x11docker can avoid this drawback.
  - Developers who want to deploy images with OpenGL applications cannot provide images for all NVIDIA driver versions. But they can document the possibility to provide a matching NVIDIA driver in `~/.local/share/x11docker`. This is flexible and portable and does not need specific image setups (beside the dependencies on `xz` and `modprobe` in image).
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
 
@@ -28,5 +28,5 @@ x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
 
 ## Constraints
- - Hardware acceleration with `--gpu` will only work for insecure option `--hostdisplay` and for option `--xorg`. NVIDIA does not support Wayland that ist needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options#attributes-of-x-server-and-wayland-options).
+ - Hardware acceleration (option `--gpu`) with proprietary NVIDIA drivers will only work for insecure option `--hostdisplay` and for option `--xorg`. NVIDIA does not support Wayland that ist needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options#attributes-of-x-server-and-wayland-options).
  - Closed source driver installation fails on image systems that are not based on `glibc`. This affects especially [Alpine](https://alpinelinux.org/) based images. NVIDIA corporation does not provide the source code that would allow you to use your hardware with different systems.
