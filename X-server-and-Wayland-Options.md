@@ -59,21 +59,21 @@ Note that [proprietary NVIDIA drivers](https://github.com/mviereck/x11docker/wik
 
 # Attributes of X server and Wayland options
 
-| Option | Supports `--gpu` | Seamless mode | `--desktop` mode | 
-| --- | :---: | :---: | :---: |
-| `--xpra` | - | X | X |
-| `--xephyr` | - | - | X |
-| `--nxagent` | - | X | X |
-| `--hostdisplay` | X | X | - |
-| `--xorg` | X | - | X |
-| `--xpra-xwayland` | X | X | X |
-| `--weston-xwayland` | X | - | X |
-| `--kwin-xwayland` | X | - | X |
-| `--xwayland` | X | - | X |
-| `--xvfb` | (X) | - | X |
-| `--xdummy` | (X) | - | X |
-| `--weston` | X | - | X |
-| `--kwin` | X | - | X |
-| `--hostwayland` | X | X | - |
-| `--vcxsrv` | X | X | X |
-| `--xwin` | X | X | X |
+| Option | Seamless mode | `--desktop` mode | Supports `--gpu` | Supported by proprietary NVIDIA driver |
+| --- | :---: | :---: | :---: | --- |
+| `--xpra` | X | X | - | X |
+| `--xephyr` | - | X | - | X |
+| `--nxagent` | X | X | - | X |
+| `--hostdisplay` | X | - | X | X |
+| `--xorg` | - | X | X | X |
+| `--xpra-xwayland` | X | X | X | - |
+| `--weston-xwayland` | - | X | X | - |
+| `--kwin-xwayland` | - | X | X | - |
+| `--xwayland` | - | X | X | - |
+| `--xvfb` | - | X | (X) | X |
+| `--xdummy` | - | X | (X) | X |
+| `--weston` | - | X | X | - |
+| `--kwin` | - | X | X | - |
+| `--hostwayland` | X | - | X | - |
+| `--vcxsrv` | X | X | X | X |
+| `--xwin` | X | X | X | X |
