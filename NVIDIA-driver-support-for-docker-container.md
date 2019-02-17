@@ -4,8 +4,8 @@ Proprietary closed source drivers from NVIDIA corporation need some manual setup
 The image needs the very same NVIDIA driver version in image as on host. You can install a driver version matching your host setup in image yourself. Note that this image will not be portable anymore. Alternatively x11docker can install NVIDIA driver during container startup.
 
 Basically there a two ways that make sense.
- - End users can create a base image with NVIDIA driver. Other images base upon that. That is probably the best choice in performance and disk space usage for end users that want to set up several containerized applications for own use. 
-   - Drawback of common base image: Every update of the NVIDIA driver needs a rebuild of all images. The automated installation by x11docker can avoid this drawback.
+ - End users can create a base image with an NVIDIA driver that matches their host setup. Other images base upon that. That is probably the best choice in performance and disk space usage for end users that want to set up several containerized applications for own use. 
+   - Drawback of common base image: Every update of the NVIDIA driver on host needs a rebuild of all images. 
  - Developers who want to deploy images with OpenGL applications cannot provide images for all NVIDIA driver versions. But they can document the possibility to provide a matching NVIDIA driver in `~/.local/share/x11docker`. This is flexible and portable and does not need specific image setups (beside the dependencies on `xz` and `modprobe` in image).
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
 
@@ -22,7 +22,7 @@ x11docker can automatically install closed source nvidia drivers in container at
  - Look at [NVIDIA driver download page](https://http.download.nvidia.com/) or try the direct download link provided in x11docker terminal output.
 
 ## NVIDIA/nvidia-docker images
-If your system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker adding docker run option `--runtime=nvidia`. Example:
+If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker adding docker run option `--runtime=nvidia`. Example:
 ```
 x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
