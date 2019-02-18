@@ -21,6 +21,56 @@ x11docker can automatically install closed source nvidia drivers in container at
    - `/usr/local/share/x11docker` (system wide)
  - Look at [NVIDIA driver download page](https://http.download.nvidia.com/) or try the direct download link provided in x11docker terminal output.
 
+## NVIDIA base image
+Skript to build a base image with NVIDIA driver matching the version on host:
+```
+#! /bin/bash
+
+# Skript to build image x11docker/nvidia-base
+# containing NVIDIA driver version matching the one on host.
+
+Imagename="x11docker/nvidia-base"
+
+Nvidiaversion="$(head -n1 </proc/driver/nvidia/version | awk '{ print $8 }')"
+[ "$Nvidiaversion" ] || {
+  echo "Error: No NVIDIA driver detected on host" >&2
+  exit 1
+}
+echo "Detected NVIDIA driver version: $Nvidiaversion"
+
+Driverurl="https://http.download.nvidia.com/XFree86/Linux-x86_64/$Nvidiaversion/NVIDIA-Linux-x86_64-$Nvidiaversion.run"
+echo "Driver download URL: $Driverurl"
+
+Tmpdir="/tmp/x11docker-nvidia-base"
+mkdir -p "$Tmpdir"
+
+echo "# Dockerfile to create NVIDIA driver base image $Imagename
+FROM debian:stable
+RUN apt-get update && \
+    apt-get install --no-install-recommends -y kmod xz-utils wget ca-certificates && \
+    wget $Driverurl -O /tmp/NVIDIA-installer.run && \
+    sh /tmp/NVIDIA-installer.run \
+        --accept-license --no-runlevel-check --no-questions --no-backup --ui=none \
+        --no-kernel-module --no-kernel-module-source --no-nouveau-check --no-nvidia-modprobe && \
+    rm /tmp/NVIDIA-installer.run && \
+    apt-get remove -y kmod xz-utils wget ca-certificates && \
+    apt-get autoremove -y
+" >"$Tmpdir/Dockerfile"
+
+echo "Creating docker image $Imagename"
+docker build -t x11docker/nvidia-base $Tmpdir || {
+  echo "Error: Failed to build image $Imagename.
+  Make sure that you have permission to start docker.
+  Make sure docker daemon is running." >&2
+  rm -R "$Tmpdir"
+  exit 1
+}
+
+echo "Successfully created $Imagename"
+rm -R "$Tmpdir"
+exit 0
+```
+
 ## NVIDIA/nvidia-docker images
 If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker adding docker run option `--runtime=nvidia`. Example:
 ```
