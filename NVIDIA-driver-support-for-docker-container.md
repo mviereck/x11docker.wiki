@@ -2,12 +2,12 @@
 Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some constraints. Consider to use free `nouveau` driver instead.
 
 The image needs the very same NVIDIA driver version in image as on host. Basically there a two ways that make sense:
- - Creating a base image with an NVIDIA driver that matches the NVIDIA driver on host. Other images base upon that. 
-   - Advantage: Best performance and disk space usage for end users that want to set up several containerized applications for own use.
-   - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a single host system and is not portable.
- - Providing an NVIDIA installer for automated installation in container by x11docker. Useful e.g. for developers who want to deploy images with OpenGL applications.
+ - [Providing an NVIDIA installer for automated installation](#automated-install-of-nvidia-driver-during-container-startup) in container by x11docker. Useful e.g. for developers who want to deploy images with OpenGL applications.
    - Advantage: This is flexible and portable and does not need specific image setups (beside the dependencies on `xz` and `modprobe` in image).
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
+ - [Creating a base image with an NVIDIA driver](#nvidia-base-image) that matches the NVIDIA driver on host. Other images base upon that. 
+   - Advantage: Best performance and disk space usage for end users that want to set up several containerized applications for own use.
+   - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a single host system and is not portable.
 
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
 
