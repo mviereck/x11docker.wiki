@@ -47,11 +47,13 @@ mkdir -p "$Tmpdir"
 echo "# Dockerfile to create NVIDIA driver base image $Imagename
 FROM debian:stable
 RUN apt-get update && \
-    apt-get install --no-install-recommends -y kmod xz-utils wget ca-certificates && \
+    apt-get install --no-install-recommends -y \
+                    kmod xz-utils wget ca-certificates && \
     wget $Driverurl -O /tmp/NVIDIA-installer.run && \
     sh /tmp/NVIDIA-installer.run \
-        --accept-license --no-runlevel-check --no-questions --no-backup --ui=none \
-        --no-kernel-module --no-kernel-module-source --no-nouveau-check --no-nvidia-modprobe && \
+        --accept-license --ui=none --no-questions --no-backup \
+        ---no-runlevel-check --no-kernel-module --no-kernel-module-source \
+        --no-nouveau-check --no-nvidia-modprobe && \
     rm /tmp/NVIDIA-installer.run && \
     apt-get remove -y kmod xz-utils wget ca-certificates && \
     apt-get autoremove -y
