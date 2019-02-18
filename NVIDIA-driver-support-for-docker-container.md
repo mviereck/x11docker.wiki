@@ -4,9 +4,11 @@ Proprietary closed source drivers from NVIDIA corporation need some manual setup
 The image needs the very same NVIDIA driver version in image as on host. You can install a driver version matching your host setup in image yourself. Note that this image will not be portable anymore. Alternatively x11docker can install NVIDIA driver during container startup.
 
 Basically there a two ways that make sense.
- - End users can create a base image with an NVIDIA driver that matches their host setup. Other images base upon that. That is probably the best choice in performance and disk space usage for end users that want to set up several containerized applications for own use. 
-   - Drawback of common base image: Every update of the NVIDIA driver on host needs a rebuild of all images. 
- - Developers who want to deploy images with OpenGL applications cannot provide images for all NVIDIA driver versions. But they can document the possibility to provide a matching NVIDIA driver in `~/.local/share/x11docker`. This is flexible and portable and does not need specific image setups (beside the dependencies on `xz` and `modprobe` in image).
+ - Creating a base image with an NVIDIA driver that matches the NVIDIA driver on host. Other images base upon that. 
+   - Advantage: Best choice in performance and disk space usage for end users that want to set up several containerized applications for own use.
+   - Drawback: Every update of the NVIDIA driver on host needs a rebuild of all images. 
+ - Providing an NVIDIA installer for automated installation in container by x11docker. Useful e.g. for developers who want to deploy images with OpenGL applications.
+   - Advantage: This is flexible and portable and does not need specific image setups (beside the dependencies on `xz` and `modprobe` in image).
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
 
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
