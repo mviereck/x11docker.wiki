@@ -1,5 +1,5 @@
 # NVIDIA driver
-Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some restrictions. Consider to use free `nouveau` driver instead.
+Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some constraints. Consider to use free `nouveau` driver instead.
 
 The image needs the very same NVIDIA driver version in image as on host. Basically there a two ways that make sense:
  - Creating a base image with an NVIDIA driver that matches the NVIDIA driver on host. Other images base upon that. 
