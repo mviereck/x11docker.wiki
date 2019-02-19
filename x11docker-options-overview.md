@@ -2,7 +2,7 @@
 x11docker: Run GUI applications and desktop environments in docker.
 
 Usage:
-To run a docker image with new X server (auto-choosing X server):
+To run a docker image with new X server:
   x11docker [OPTIONS] IMAGE [COMMAND]
   x11docker [OPTIONS] -- IMAGE [COMMAND [ARG1 ARG2 ...]]
   x11docker [OPTIONS] -- DOCKER_RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
@@ -10,7 +10,7 @@ To run a host application on a new X server:
   x11docker [OPTIONS] --exe COMMAND
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
 To run only a new empty X server:
-  x11docker [OPTIONS]
+  x11docker [OPTIONS] --xonly
 
 Optional features:
   * Hardware acceleration for OpenGL
@@ -27,6 +27,10 @@ Focus on security:
   * Avoids X security leaks using additional X servers.
   * Container user is same as host user to avoid root in container.
   * Restricts container capabilities to bare minimum.
+  
+Note that some applications might behave different than with a regular
+docker run command due to security restrictions set by x11docker.
+Unrestricted container setup is possible with: --user=root --cap-default
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed.
@@ -71,8 +75,9 @@ Basic settings: (especially influencing auto choosing X server)
                            update-alternatives --config x-window-manager
 
 Shared folders:
- -m, --home            Share a host folder ~/x11docker/imagename as home folder
-                       in container (to store persistent data).
+ -m, --home            Share a host folder ~/.local/share/x11docker/imagename
+                       as home folder in container to store persistent data.
+                       ~/.local/share/x11docker has a softlink to ~/x11docker
      --homedir DIR     Specify custom host folder DIR for option --home.
      --homebasedir DIR Custom base folder for option --home.
                        (Compare --cachebasedir below).
@@ -84,9 +89,10 @@ Clipboard, sound, printer, language:
  -p, --pulseaudio [=MODE]  Sound with pulseaudio. Degrades isolation.
                        Needs 'pulseaudio' on host and in image.
                        Optional arg MODE can be 'socket' (default) or 'tcp'.
-     --alsa            Sound with ALSA. Shares devices in /dev/snd. You can
-                       define desired sound card with: --env ALSA_CARD=cardname
-                       Degrades isolation. Container access to sound hardware.
+     --alsa [=CARDNAME]   Sound with ALSA. Shares devices in /dev/snd. You can
+                       define a desired sound card with CARDNAME.
+                       Get a list of available sound cards with: aplay -l
+                       Degrades isolation, container access to sound hardware.
      --lang LOCALE     Language setting: search for utf8 LOCALE in image and
                        create it if missing. Needs package 'locale' im image.
                        LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
@@ -101,6 +107,12 @@ Special options:
      --name NAME       Specify container name NAME.
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
+                       ask: Ask in terminal, timeout after 60s (default).
+                       yes: Allow docker pull (default for --pull).
+                       no: Do not run 'docker pull'
+                       always: Always run 'docker pull'. Download only if
+                       newer image is available. Allows sort of auto-update.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
@@ -173,9 +185,12 @@ Wayland without X:
                        (Can be combined with --hostdisplay.)
 
 X and Wayland appearance options:
+     --border[=COLOR]  Draw a colored border in windows from --xpra[-xwayland].
+                       Optional COLOR can be e.g. 'orange' or '#F00'. Thickness
+                       can be specified, too, e.g. 'red,3'. Default: 'blue,1'
  -f, --fullscreen      Run Xephyr, nxagent or Weston in fullscreen mode.
      --size XxY        Screen size of new X server (e.g. 800x600).
- -l, --scale N         Scale/zoom factor N for xpra, Xorg or Weston.
+     --scale N         Scale/zoom factor N for xpra, Xorg or Weston.
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
@@ -233,6 +248,9 @@ Init system and DBus daemon:
      --hostdbus        Connect to DBus session from host.
 
 Container capabilities:
+  Custom capabilities can be added with --cap-add=CAP after  --
+     --cap-default     Allow default docker container capabilities and
+                       disable container security hardening of x11docker.
      --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
                        Severe reduction of container isolation! Shares
                        host interprocess communication and shared memory.
@@ -240,10 +258,11 @@ Container capabilities:
      --hostnet         Set docker run option --net=host, disables network
                        namespacing. Severe reduction of container isolation!
                        Shares host network stack.
-     --cap-default     Allow default docker container capabilities and
-                       disable container security hardening of x11docker.
+     --limit[=FACTOR]  Limit CPU and RAM usage of container to 
+                       currently free RAM x FACTOR and available CPUs x FACTOR.
+                       Allowed range is 0 < FACTOR <= 1. 
+                       Default without argument FACTOR is 0.5
      --sys-admin       Add capability SYS_ADMIN. Please avoid that.
-       Custom capabilities can be added with --cap-add=CAP after  --
 
 Miscellaneous:
      --launcher        Create application launcher on desktop and exit. 
@@ -266,6 +285,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.3.3
+x11docker version: 5.4.3
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
