@@ -60,7 +60,7 @@ RUN apt-get update && \
 " >"$Tmpdir/Dockerfile"
 
 echo "Creating docker image $Imagename"
-docker build -t x11docker/nvidia-base $Tmpdir || {
+docker build -t $Imagename $Tmpdir || {
   echo "Error: Failed to build image $Imagename.
   Make sure that you have permission to start docker.
   Make sure docker daemon is running." >&2
