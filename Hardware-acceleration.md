@@ -28,7 +28,7 @@ For a setup without automated install by x11docker, you need to install the driv
 
 ### Install NVIDIA driver in image
  - Find out installed driver version in `/proc/driver/nvidia/version`. 
- - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `modprobe` (package `kmod`) and `xz`.
+ - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `kmod`.
    - Alternatively try with NVIDIA driver package from image base system if it provides one.
  - [Script to automatically build an NVIDIA base image matching the driver on host](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#nvidia-base-image).
 ### Share `/dev/nvidia*` with container
