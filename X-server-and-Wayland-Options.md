@@ -58,7 +58,7 @@
 
 # Attributes of X server and Wayland options
 
-| Option | Seamless mode | `--desktop` mode | Supports `--gpu` | Supported by proprietary NVIDIA driver |
+| Option | Supports seamless mode | Supports `--desktop` mode | Supports `--gpu` | Supported by proprietary NVIDIA driver |
 | --- | :---: | :---: | :---: | :---: |
 | `--xpra` | X | X | - | X |
 | `--xephyr` | - | X | - | X |
