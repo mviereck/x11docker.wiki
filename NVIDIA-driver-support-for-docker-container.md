@@ -7,7 +7,7 @@ The image needs the very same NVIDIA driver version in image as on host. Basical
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
  - [Creating a base image with an NVIDIA driver](#nvidia-base-image) that matches the NVIDIA driver on host. Other images base upon that. 
    - Advantage: Best performance and disk space usage for end users that want to set up several containerized applications for own use.
-   - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a single host system and is not portable.
+   - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a few host systems only and is not portable.
 
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
 
