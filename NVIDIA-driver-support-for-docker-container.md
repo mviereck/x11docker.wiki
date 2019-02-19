@@ -32,7 +32,7 @@ Imagename="x11docker/nvidia-base"
 
 Nvidiaversion="$(head -n1 </proc/driver/nvidia/version | awk '{ print $8 }')"
 [ "$Nvidiaversion" ] || {
-  echo "Error: No NVIDIA driver detected on host" >&2
+  echo "Error: No NVIDIA driver detected on host." >&2
   exit 1
 }
 echo "Detected NVIDIA driver version: $Nvidiaversion"
@@ -61,6 +61,7 @@ RUN apt-get update && \
 echo "Creating docker image $Imagename"
 docker build -t $Imagename $Tmpdir || {
   echo "Error: Failed to build image $Imagename.
+  Check for possible build error messages above.
   Make sure that you have permission to start docker.
   Make sure docker daemon is running." >&2
   rm -R "$Tmpdir"
