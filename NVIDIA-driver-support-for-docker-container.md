@@ -1,5 +1,5 @@
 # NVIDIA driver
-Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some constraints. Consider to use free `nouveau` driver instead.
+Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some [constraints](#constraints). Consider to use free `nouveau` driver instead.
 
 The image needs the very same NVIDIA driver version in image as on host. Basically there a two ways that make sense:
  - [Providing an NVIDIA installer for automated installation](#automated-install-of-nvidia-driver-during-container-startup) in container by x11docker. Useful e.g. for developers who want to deploy images with OpenGL applications.
