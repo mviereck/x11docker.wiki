@@ -26,7 +26,7 @@ Script to build a base image with NVIDIA driver matching the version on host:
 ```
 #! /bin/bash
 
-# Skript to build image x11docker/nvidia-base
+# Script to build image x11docker/nvidia-base
 # containing NVIDIA driver version matching the one on host.
 
 Imagename="x11docker/nvidia-base"
