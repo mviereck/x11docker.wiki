@@ -21,7 +21,7 @@ x11docker can automatically install closed source NVIDIA drivers in container at
  - Look at [NVIDIA driver download page](https://http.download.nvidia.com/) or try the direct download link provided in x11docker terminal output.
 
 ## NVIDIA base image
-Script to build a base image with NVIDIA driver matching the version on host:
+Script to build a base image with NVIDIA driver matching the version on host. (Not needed if using automated installation as described above).
 ```
 #! /bin/bash
 
