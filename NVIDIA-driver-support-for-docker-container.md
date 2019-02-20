@@ -32,7 +32,7 @@ Imagename="x11docker/nvidia-base"
 
 Nvidiaversion="$(head -n1 </proc/driver/nvidia/version | awk '{ print $8 }')"
 [ "$Nvidiaversion" ] || {
-  echo "Error: No NVIDIA driver detected on host." >&2
+  echo "Error: No NVIDIA driver detected on host" >&2
   exit 1
 }
 echo "Detected NVIDIA driver version: $Nvidiaversion"
@@ -42,26 +42,26 @@ echo "Driver download URL: $Driverurl"
 
 Tmpdir="/tmp/x11docker-nvidia-base"
 mkdir -p "$Tmpdir"
-
+# binutils ld
 echo "# Dockerfile to create NVIDIA driver base image $Imagename
 FROM debian:stable
 RUN apt-get update && \
-    apt-get install --no-install-recommends -y \
-                    kmod xz-utils wget ca-certificates && \
+    apt-get install --no-install-recommends -y kmod xz-utils wget ca-certificates binutils && \
     wget $Driverurl -O /tmp/NVIDIA-installer.run && \
+    sh /tmp/NVIDIA-installer.run -A | grep -q 'install-libglvnd'   && Libglvnd='--install-libglvnd' ; \
+    sh /tmp/NVIDIA-installer.run -A | grep -q 'no-nvidia-modprobe' && Nvidiamodprobe='--no-nvidia-modprobe' ; \
     sh /tmp/NVIDIA-installer.run \
-        --accept-license --ui=none --no-questions --no-backup \
-        --no-runlevel-check --no-kernel-module --no-kernel-module-source \
-        --no-nouveau-check --no-nvidia-modprobe && \
+        --accept-license --no-runlevel-check --no-questions --no-backup --ui=none \$Libglvnd \
+        --no-kernel-module --no-kernel-module-source --no-nouveau-check \$Nvidiamodprobe || echo 'Error while installing NVIDIA driver' ; \
     rm /tmp/NVIDIA-installer.run && \
-    apt-get remove -y kmod xz-utils wget ca-certificates && \
+    apt-get remove -y kmod xz-utils wget ca-certificates binutils && \
     apt-get autoremove -y
 " >"$Tmpdir/Dockerfile"
 
 echo "Creating docker image $Imagename"
 docker build -t $Imagename $Tmpdir || {
   echo "Error: Failed to build image $Imagename.
-  Check for possible build error messages above.
+  Check possible build error messages above.
   Make sure that you have permission to start docker.
   Make sure docker daemon is running." >&2
   rm -R "$Tmpdir"
