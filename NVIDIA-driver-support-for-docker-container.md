@@ -42,7 +42,7 @@ echo "Driver download URL: $Driverurl"
 
 Tmpdir="/tmp/x11docker-nvidia-base"
 mkdir -p "$Tmpdir"
-# binutils ld
+
 echo "# Dockerfile to create NVIDIA driver base image $Imagename
 FROM debian:stable
 RUN apt-get update && \
