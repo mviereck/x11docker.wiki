@@ -13,11 +13,11 @@ For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardw
 
 ## Automated install of NVIDIA driver during container startup
 x11docker can automatically install closed source NVIDIA drivers in container at every container startup. It gives some setup instructions and a probably matching download link in terminal output.
- - Find out installed NVIDIA driver version on host with:
-   - `head -n1 </proc/driver/nvidia/version | awk '{ print $8 }'`
  - x11docker needs an installer file that matches the version on host. It must not be a `deb` or `rpm` package but an `NVIDIA_[...].run` file. Store it at one of the following locations:
    - `~/.local/share/x11docker` (current user only)
    - `/usr/local/share/x11docker` (system wide)
+ - Find out installed NVIDIA driver version on host with:
+   - `head -n1 </proc/driver/nvidia/version | awk '{ print $8 }'`
  - Look at [NVIDIA driver download page](https://http.download.nvidia.com/) or try the direct download link provided in x11docker terminal output.
 
 ## NVIDIA base image
