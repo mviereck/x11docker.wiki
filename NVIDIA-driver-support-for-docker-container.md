@@ -55,7 +55,7 @@ RUN apt-get update && \
         --no-kernel-module --no-kernel-module-source --no-nouveau-check \$Nvidiamodprobe || echo 'Error while installing NVIDIA driver' ; \
     rm /tmp/NVIDIA-installer.run && \
     apt-get remove -y kmod xz-utils wget ca-certificates binutils && \
-    apt-get autoremove -y
+    apt-get autoremove -y && apt-get clean -y
 " >"$Tmpdir/Dockerfile"
 
 echo "Creating docker image $Imagename"
