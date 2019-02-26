@@ -47,16 +47,16 @@ mkdir -p "$Tmpdir"
 echo "# Dockerfile to create NVIDIA driver base image $Imagename
 FROM debian:stable
 RUN apt-get update && \
-    apt-get install --no-install-recommends -y kmod xz-utils wget ca-certificates binutils && \
-    wget $Driverurl -O /tmp/NVIDIA-installer.run && \
-    sh /tmp/NVIDIA-installer.run -A | grep -q 'install-libglvnd'   && Libglvnd='--install-libglvnd' ; \
-    sh /tmp/NVIDIA-installer.run -A | grep -q 'no-nvidia-modprobe' && Nvidiamodprobe='--no-nvidia-modprobe' ; \
-    sh /tmp/NVIDIA-installer.run \
-        --accept-license --no-runlevel-check --no-questions --no-backup --ui=none \$Libglvnd \
-        --no-kernel-module --no-kernel-module-source --no-nouveau-check \$Nvidiamodprobe || echo 'Error while installing NVIDIA driver' ; \
-    rm /tmp/NVIDIA-installer.run && \
-    apt-get remove -y kmod xz-utils wget ca-certificates binutils && \
-    apt-get autoremove -y && apt-get clean -y
+    apt-get install --no-install-recommends -y kmod xz-utils wget ca-certificates binutils || exit 1 ; \
+    wget $Driverurl -O /tmp/NVIDIA-installer.run || exit 1 ; \
+    Nvidiaoptions='--accept-license --no-runlevel-check --no-questions --no-backup --ui=none --no-kernel-module --no-nouveau-check' ; \
+    sh /tmp/NVIDIA-installer.run -A | grep -q -- '--install-libglvnd'        && Nvidiaoptions=\"\$Nvidiaoptions --install-libglvnd\" ; \
+    sh /tmp/NVIDIA-installer.run -A | grep -q -- '--no-nvidia-modprobe'      && Nvidiaoptions=\"\$Nvidiaoptions --no-nvidia-modprobe\" ; \
+    sh /tmp/NVIDIA-installer.run -A | grep -q -- '--no-kernel-module-source' && Nvidiaoptions=\"\$Nvidiaoptions --no-kernel-module-source\" ; \
+    sh /tmp/NVIDIA-installer.run \$Nvidiaoptions || { echo 'ERROR: Installation of NVIDIA driver failed.' >&2 ; exit 1 ; } ; \
+    rm /tmp/NVIDIA-installer.run ; \
+    apt-get remove -y kmod xz-utils wget ca-certificates binutils ; \
+    apt-get autoremove -y ; apt-get clean -y
 " >"$Tmpdir/Dockerfile"
 
 echo "Creating docker image $Imagename"
