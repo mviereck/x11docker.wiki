@@ -1,7 +1,7 @@
 # NVIDIA driver
 Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some [constraints](#constraints). Consider to use free `nouveau` driver instead.
 
-The image needs the very same NVIDIA driver version in image as on host. Basically there a two ways that make sense:
+The container needs the very same NVIDIA driver version as the host. Basically there a two ways that make sense:
  - [Providing an NVIDIA installer for automated installation](#automated-install-of-nvidia-driver-during-container-startup) in container by x11docker. Useful e.g. for developers who want to deploy images with OpenGL applications.
    - Advantage: This is flexible and portable and does not need specific image setups.
    - Drawback: Automated install of NVIDIA driver slows down every container startup a bit.
