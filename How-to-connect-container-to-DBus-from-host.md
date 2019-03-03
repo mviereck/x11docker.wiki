@@ -16,6 +16,7 @@ The DBus user session daemon can have a real or an [abstract unix socket](https:
 
 ### DBus with abstract unix socket
  - Example: `DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-KDKGRIL7QX,guid=221d2f667e843d50fd1dc6a05babf8ae`
+ - Set this variable as it is given: `--env DBUS_SESSION_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS"`
  - Allow access with `--network=host`. This is an unfortunate insecure solution that shares host network stack with container.
 
 ## DBus system daemon
