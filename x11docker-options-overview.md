@@ -29,8 +29,8 @@ Focus on security:
   * Restricts container capabilities to bare minimum.
   
 Note that some applications might behave different than with a regular
-docker run command due to security restrictions set by x11docker.
-Unrestricted container setup is possible with: --user=root --cap-default
+'docker run' command due to security restrictions set by x11docker.
+Unrestricted container setup is possible with: --cap-default --user=root
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed.
@@ -54,8 +54,8 @@ Dependencies in image:
    --pulseaudio: sound with pulseaudio needs pulseaudio on host and in image.
    --lang: localedef to create missing language locales.
    --dbus, --dbus-system, --hostdbus: needs dbus in image.
-   --systemd, --runit,--openrc, --sysvinit: init systems need to be installed.
-
+   --init=systemd|openrc|runit|sysvinit: needs according init system in image.
+   
 Options:
      --help            display this message and exit.
  -e, --exe             execute host application on new X server (no docker).
@@ -68,9 +68,9 @@ Basic settings: (especially influencing auto choosing X server)
                        on host and OpenGL/Mesa in image.
                        For closed source nvidia drivers regard terminal output.
                        Degrades container isolation. Container access to GPU.
- -w, --wm COMMAND      Host window manager to use for single applications in
-                       nested X server options like --xephyr.
-                       To autodetect a host wm, use --wm=auto or short: -wm
+ -w, --wm [=COMMAND]   Use host window manager COMMAND for single applications
+                       in nested X server options like --xephyr.
+                       Without COMMAND autodetect a window manager.
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
 
@@ -226,25 +226,26 @@ User settings:
      --group-add GROUP Additional group GROUP for container user.
 
 Init system and DBus daemon:
-     --tini            Default: init system tini (built-in of docker).
-     --no-init         No init system in container. Image command is PID 1.
-     --runit           Init system runit. Degrades container isolation.
-                       Needs 'runit' installed in image. 'dbus' is recommended.
-     --openrc          Init system OpenRC. Degrades container isolation a bit,
-                       but needs less capabilities than --runit and --systemd.
-                       Needs 'openrc' installed in image. 'dbus' recommended.
-     --sysvinit        Init system SysVinit. Degrades container isolation a bit,
-                       but needs less capabilities than  others.
-                       Needs 'sysvinit' installed in image. 'dbus' recommended.
-     --systemd         Init system systemd. Degrades container isolation.
-                       For faster startup mask services that fail in container.
-                       Needs 'systemd' installed in image.
-                       Old systemd versions in image need --sys-admin, too.
+     --init[=INITSYSTEM]  Run an init system as PID 1 in container. Solves the
+                       zombie reaping issue. Allows some more complex setups.
+                       Without '--init' x11docker uses tini from 'docker-init'.
+                       INITSYSTEM can be:
+                         tini: Default. Mostly present as docker-init on host.
+                         systemd:  Needs 'systemd' installed in image.
+                         sysvinit: Needs 'sysvinit' installed in image.
+                           Old systemd versions in image need --sys-admin, too.
+                         runit:    Needs 'runit' installed in image.
+                         openrc:   Needs 'openrc' installed in image.
+                         none:     No init system, image command will be PID 1.
+                       Init systems systemd, openrc, runit and sysvinit degrade
+                       container isolation a bit, at most the case with systemd.
+                       With init systems systemd, openrc, runit and sysvinit
+                       DBus in image is started, too, if available.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
                        used with --dbus-system or init options.
  -b, --dbus            Run DBus user session daemon for image command.
      --dbus-system     Run DBus system daemon in container (includes --dbus).
-                       Default for --wayland and for init options except --tini.
+                       Rather use one of --init=systemd|openrc|sysvinit|runit
      --hostdbus        Connect to DBus session from host.
 
 Container capabilities:
@@ -285,6 +286,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.4.3
+x11docker version: 5.5.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
