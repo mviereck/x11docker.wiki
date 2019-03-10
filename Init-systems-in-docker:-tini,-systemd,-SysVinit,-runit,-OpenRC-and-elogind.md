@@ -15,7 +15,7 @@ Init systems `runit`, `openrc` and `sysvinit` degrade container isolation a bit.
    - `~/local/share/x11docker`
    - `/usr/local/share/x11docker`
 
-Example installation code:
+Example installation steps:
 ```
 mkdir -p ~/.local/share/x11docker
 cd ~/.local/share/x11docker
@@ -45,19 +45,19 @@ chmod +x tini-static
 A few application depend on DBus and/or a specific init system. It is possible to run DBus system daemon in container directly with option `--dbus-system`. Due to some issues it is preferred to use one of the init systems `systemd`, `runit`, `openrc` or `sysvinit` instead to start DBus automatically. Compare [README.md: DBus](https://github.com/mviereck/x11docker#dbus).
 
 ## elogind
-x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit`. Set also option `--sharecgroup` to allow `elogind` in container.
+`elogind` is not an init system, but allows to run applications without `systemd`that otherwise would depend on `systemd-logind`. x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit`. Set also option `--sharecgroup` to allow `elogind` in container. 
  - If your host does not run with `elogind` (but e.g. with `systemd`), x11docker needs an elogind cgroup mountpoint at `/sys/fs/cgroup/elogind`. Run x11docker with root privileges to automatically create it.
  - Same goes for `elogind` on host and `systemd` in container; a cgroup mountpoint for `systemd` must be created. x11docker does this automatically if it runs as root.
- - If you want to manually set up cgroup:
+ - If you want to manually set up the cgroup:
    - Create elogind cgroup mountpoint on a systemd host:
-```
-mount -o remount,rw cgroup /sys/fs/cgroup  # remove write protection
-mkdir -p /sys/fs/cgroup/elogind
-mount -t cgroup cgroup /sys/fs/cgroup/elogind -o none,name=elogind
-mount -o remount,ro cgroup /sys/fs/cgroup  # restore write protection
-```
+   ```
+   mount -o remount,rw cgroup /sys/fs/cgroup  # remove write protection
+   mkdir -p /sys/fs/cgroup/elogind
+   mount -t cgroup cgroup /sys/fs/cgroup/elogind -o none,name=elogind
+   mount -o remount,ro cgroup /sys/fs/cgroup  # restore write protection
+   ```
    - Create a systemd cgroup mountpoint on an elogind host:
-```
-mkdir -p /sys/fs/cgroup/systemd
-mount -t cgroup cgroup /sys/fs/cgroup/systemd -o none,name=systemd
-```
+   ```
+   mkdir -p /sys/fs/cgroup/systemd
+   mount -t cgroup cgroup /sys/fs/cgroup/systemd -o none,name=systemd
+   ```
