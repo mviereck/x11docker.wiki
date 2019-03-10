@@ -11,6 +11,7 @@ If no X server option is specified, x11docker will automatically choose the best
 | Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
 | Recommended tools<br>(used in background) | `xauth` `xclip` `xrandr` `xdpyinfo` | |
 
+
 ## Dependencies of all X server and Wayland options
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
