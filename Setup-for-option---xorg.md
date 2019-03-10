@@ -11,5 +11,5 @@ with lines:
 allowed_users=anybody
 needs_root_rights=yes
 ```
-On debian 9 and Ubuntu 16.04 you need to install package `xserver-xorg-legacy`. 
-(Depending on your hardware and system setup, you may not need line `needs_root_rights=yes`).
+On Debian and its derivates like Ubuntu and Mint you need to install package `xserver-xorg-legacy`. 
+Depending on your hardware and system setup, you may not need line `needs_root_rights=yes`.
