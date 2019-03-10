@@ -8,7 +8,7 @@ If no X server option is specified, x11docker will automatically choose the best
 | --- | --- | --- |
 | Minimal base | `Xorg` (probably already installed) | `--hostdisplay` <br> `--xorg` |
 | Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
-| Recommended base for `--gpu` (except for proprietary nvidia driver)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
+| Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
 | Recommended tools | `xauth` `xclip` `xrandr` `xdpyinfo` | |
 
 ## Dependencies of all X server and Wayland options
