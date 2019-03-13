@@ -5,10 +5,11 @@ You can run x11docker on remote servers with `ssh -X` like a regular X applicati
 
 ssh -X localhost -- x11docker x11docker/lxde lxterminal
 ```
-If your server has `Xephyr` installed, you can run desktop environments like a VNC session:
+If your server has e.g. `Xephyr` or `nxagent` installed, you can run desktop environments like a VNC session:
 ```
 ssh -X localhost -- x11docker --desktop x11docker/lxde
 ```
+It is recommended to provide a nested X server like `nxagent` on the remote machine to allow x11docker circumventing X security leaks.
 
 # SSH with xpra
 SSH setup with xpra allows detaching and reattaching to a remote session. 
