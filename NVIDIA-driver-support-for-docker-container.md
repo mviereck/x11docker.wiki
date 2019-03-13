@@ -1,4 +1,4 @@
-# NVIDIA driver
+# NVIDIA driver support by x11docker
 Proprietary closed source drivers from NVIDIA corporation need some manual setup and have some [constraints](#constraints). Consider to use free `nouveau` driver instead.
 
 The container needs the very same NVIDIA driver version as the host. Basically there a two ways that make sense:
