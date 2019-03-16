@@ -27,3 +27,9 @@ This wiki provides some additional information.
  - [How to share webcam with docker containers.](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
  - [How to access CUPS printer in docker containers.](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
  - [How to connect docker container to DBus from host.](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
+
+### Publications related to x11docker
+ - [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
+ - [Desktop Docker (2/3): Secure Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-2-secure-linux-graphical-containers/)
+ - Desktop Docker (3/3): GPU-enabled Linux Graphical Containers. (Will be published soon.)
+ - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
