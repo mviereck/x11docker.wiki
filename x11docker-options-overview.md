@@ -30,7 +30,7 @@ Focus on security:
   
 Note that some applications might behave different than with a regular
 'docker run' command due to security restrictions set by x11docker.
-Unrestricted container setup is possible with: --cap-default --user=root
+Unrestricted container setup is possible with --cap-default and/or --user=root
 
 Dependencies on host:
   Depending on chosen options, x11docker needs some packages to be installed.
@@ -70,7 +70,7 @@ Basic settings: (especially influencing auto choosing X server)
                        Degrades container isolation. Container access to GPU.
  -w, --wm [=COMMAND]   Use host window manager COMMAND for single applications
                        in nested X server options like --xephyr.
-                       Without COMMAND autodetect a window manager.
+                       Without COMMAND autodetect a host window manager.
                        To set default autodetected window manager:
                            update-alternatives --config x-window-manager
 
@@ -93,10 +93,11 @@ Clipboard, sound, printer, language:
                        define a desired sound card with CARDNAME.
                        Get a list of available sound cards with: aplay -l
                        Degrades isolation, container access to sound hardware.
-     --lang LOCALE     Language setting: search for utf8 LOCALE in image and
-                       create it if missing. Needs package 'locale' im image.
+     --lang [=LOCALE]  Set language variable LANG=LOCALE in container.
+                       Without LOCALE host variable --lang=$LANG is used.
+                       If LOCALE is missing in image, x11docker generates it
+                       with 'localedef' in container (needs 'locale' package).
                        LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
-                       Same as host: --lang=$LANG.
      --printer         Share host printers through CUPS server.
      --webcam          Share host webcam device files.
 
@@ -110,7 +111,7 @@ Special options:
      --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
                        ask: Ask in terminal, timeout after 60s (default).
                        yes: Allow docker pull (default for --pull).
-                       no: Do not run 'docker pull'
+                       no: Do not run or ask for 'docker pull'
                        always: Always run 'docker pull'. Download only if
                        newer image is available. Allows sort of auto-update.
      --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
@@ -271,7 +272,6 @@ Miscellaneous:
                        ~/.local/share/applications to get a menu entry.
      --cachebasedir DIR   Custom base folder for cache files.
      --license         Show license of x11docker (MIT) and exit.
-     --ps              Preserve container and cache files on exit.
      --cleanup         Clean up orphaned containers and cache files.
 
 Verbosity options:
@@ -286,6 +286,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.5.0
+x11docker version: 5.5.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
