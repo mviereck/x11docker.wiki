@@ -83,7 +83,7 @@ x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
 
 ## Constraints
- - NVIDIA does not support Wayland that is needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options#attributes-of-x-server-and-wayland-options). Hardware acceleration (option `--gpu`) with proprietary NVIDIA drivers will only work for insecure option `--hostdisplay` and for option `--xorg`. 
+ - NVIDIA does not support Wayland and Xwayland that are needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options#attributes-of-x-server-and-wayland-options). Hardware acceleration (option `--gpu`) with proprietary NVIDIA drivers will only work for insecure option `--hostdisplay` and for option `--xorg`. 
  - Closed source NVIDIA driver installation fails in container systems that are not based on `glibc`. This affects especially [Alpine](https://alpinelinux.org/) based images. NVIDIA corporation does not provide the source code that would allow you to use your hardware with different systems.
  - Free `nouveau` driver for NVIDIA cards works quite well with x11docker and does not need a special setup. However, NVIDIA corporation does not even publish the API of your NVIDIA card. The developers of `nouveau` are forced to spend their power in a lot of [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering). Due to this secretive policy of NVIDIA corporation the free and open source `nouveau` driver cannot support all features of NVIDIA cards.
  - [To be honest.](https://user-images.githubusercontent.com/28860670/39299778-39e3d2b2-4952-11e8-8c4c-d9fc39711025.gif)
