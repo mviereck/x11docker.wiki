@@ -61,8 +61,8 @@ If no X server option is specified, x11docker will automatically choose the best
 | X server options | Description |
 | --- | --- |
 | `--auto` (default) | Automatically chooses an X server depending on installed dependencies and on given or missing options `--desktop`, `--gpu` and `--wayland`. |
-| `--xpra` | Seamless integration of application windows on host display. <br> Best `--clipboard` support, picture clips are possible. <br> Seamless scaling (0,5x, 1.5x, 3x ...) with option `--scale`. <br> Supports option `--desktop`, too, but `--xephyr` is more performant in desktop mode. |
-| `--xephyr` | Nested X server for `--desktop`  mode. <br> Desktop appears in a window on host display. |
+| `--xpra` | Seamless integration of application windows on host display. <br> Best `--clipboard` support, picture clips are possible. <br> Seamless scaling (0,5x, 1.5x, 3x ...) with option `--scale`. <br> (Supports option `--desktop`, too, but `--xephyr` is more performant in desktop mode.) <br> With option `--gpu` x11docker will use `--xpra-xwayland`. |
+| `--xephyr` | Nested X server for `--desktop`  mode. <br> Desktop appears in a window on host display. <br> Quite fast and stable, but not resizeable. |
 | `--nxagent` | Fast and resizeable alternative to `--xpra` and `--xephyr`, but some compositing applications may fail. |
 | `--hostdisplay` | Shares host display `:0` instead of running second X server. <br> ***Attention: Low security, quite bad container isolation!*** <br> Some x11docker security restrictions to avoid keylogging and remote host control may cause some applications to fail. <br> Options `--clipboard` and `--gpu` remove these restrictions. <br> If security is not a concern, get a quite fast setup with `--hostdisplay --gpu`. |
 | `--xorg` | Core Xorg server. <br> Switch between displays with keys `[CTRL][ALT][F1]...[F12]`. <br> To run `--xorg` within X look at [setup for option `--xorg`](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg). |
