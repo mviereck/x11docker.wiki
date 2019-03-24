@@ -10,7 +10,7 @@ The container needs the very same NVIDIA driver version as the host. Basically t
    - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a few host systems only and is not portable.
  - [NVIDIA/nvidia-docker images](#nvidianvidia-docker-images) somehow use driver files from host. 
    - Advantage: No need for a driver installation in image or container.
-   - Drawbacks: Needs configuration changes of systemd and docker daemon on host. Bound to provided base images.
+   - Drawbacks: Needs configuration changes of systemd and docker daemon on host. Bound to provided base images. Does not run on systems with open source drivers.
 
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
 
@@ -81,6 +81,7 @@ If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/
 ```
 x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
+Be aware that these images do not support systems with open source drivers.
 
 ## Constraints
  - NVIDIA does not support Wayland and Xwayland that are needed for some more advanced [x11docker X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options#attributes-of-x-server-and-wayland-options). Hardware acceleration (option `--gpu`) with proprietary NVIDIA drivers will only work for insecure option `--hostdisplay` and for option `--xorg`. 
