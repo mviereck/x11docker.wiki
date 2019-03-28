@@ -68,7 +68,7 @@ Images don't have obliging dependencies except for some x11docker options.
 |Option|Debian<br>Ubuntu|Arch|Fedora|Alpine|
 |---|---|---|---|---|
 |`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
-|`--lang`|`locales`|||-|
+|`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
 |`--printer`|`libcups2`|`libcups`|`cups-client`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
 |`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
@@ -78,3 +78,4 @@ Images don't have obliging dependencies except for some x11docker options.
 |`--init=runit`|`runit`|-|-|`runit`|
 
  - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
+ - Missing entries `-` indicate that the distribution does not provide an appropriate package.
