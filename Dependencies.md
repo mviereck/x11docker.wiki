@@ -16,6 +16,8 @@
    - As a rule of thumb: If you have a desktop and can move your mouse, you already have an `X` server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
 
 ## Recommended base
+Installing this recommended base allows advanced usage of x11docker and an improved X security setup.
+
 Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`
 
 |System|Package names|
@@ -38,13 +40,15 @@ Desired commands: `weston` `Xwayland` `xdotool`
 Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
 
 ## Extended dependency description
+Don't worry, you probably rarely need the following bunch of information.
 
-### Option dependencies
+### Dependencies of X and Wayland options
+See [description of X server and Wayland options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options).
+
+### Dependencies of feature options
 Some feature options have additional dependencies on host and/or in image. 
- - For package names on host see [Table of all packages](#table-of-all-packages).
- - For package names in image see [Dependencies in image](#dependencies-in-image).
 
-|Option|Dependencies on host|Dependencies in image|
+|Option|Dependencies on host|[Dependencies in image](#dependencies-in-image)|
 |---|---|---|
 |`--clipboard`|`xclip` or `xsel` | - |
 |`--dbus`<br>`--hostdbus`<br>`--dbus-system` | - | `dbus` |
@@ -57,9 +61,6 @@ Some feature options have additional dependencies on host and/or in image.
 |`--printer` | `cups` | CUPS client library. |
 |`--pulseaudio` | `pulseaudio` | `pulseaudio` client library.|
 |`--xfishtank` | `xfishtank` | - |
-
-### X and Wayland options
-See [description of X server and Wayland Options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options).
 
 ### Dependencies in image
 Images don't have obliging dependencies except for some x11docker options.
