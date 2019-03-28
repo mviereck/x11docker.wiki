@@ -43,7 +43,7 @@ Note: This additional base is not useful with [proprietary NVIDIA driver](https:
 Don't worry, you probably rarely need the following bunch of information.
 
 ### Dependencies of X and Wayland options
-See [description of X server and Wayland options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options).
+See [description of X server and Wayland options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options). You are already served well if you install the [recommended base](#recommended-base).
 
 ### Dependencies of feature options
 Some feature options have additional dependencies on host and/or in image. 
