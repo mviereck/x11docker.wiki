@@ -1,0 +1,81 @@
+# Dependencies
+`x11docker` can run with a few common linux tools and `docker`. See [core dependencies](#core-dependencies).
+ - For advanced usage of x11docker please install the [recommended base](#recommended-base).
+ - No obliging [dependencies in images](#dependencies-in-image) except for a few options.
+## Core dependencies
+ - `bash`: Shell interpreter `bash`.
+   - Already installed on most common linux distributions.
+ - `docker`: Has to be installed. 
+   - Look at your distributions package management or at [Docker website](https://www.docker.com/). 
+   - Common package names are `docker-ce`, `docker.io` or just `docker`.
+ - An `X` server. 
+   - Probably already installed. 
+   - As a rule of thumb: If you have a desktop and can move your mouse, you already have an X server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
+
+## Recommended base
+Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`
+
+|System|Package names|
+|---|---|
+|Debian|`xpra` `xserver-xephyr` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
+|Arch|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xrandr` `xorg-xdpyinfo`|
+|Fedora|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Alpine|`xpra` `xorg-server-xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`|
+
+#### Recommended additional base for `--gpu`
+Desired commands: `weston` `Xwayland` `xdotool`
+
+|System|Package names|
+|---|---|
+|Debian|`weston` `xwayland` `xdotool`|
+|Arch|`weston` `xorg-server-xwayland` `xdotool`|
+|Fedora|`weston` `xorg-x11-server-xwayland` `xdotool`|
+|Alpine|`weston` `xorg-server-xwayland` `xdotool`|
+
+Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
+
+## Table of all possible host packages
+Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
+
+|command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
+|---|---|---|---|---|
+|`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
+|`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
+|`lpstat`|`cups`|`cups`|`cups`|`cups`|
+|`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
+|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
+|`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
+|`weston`|`weston`|`weston`|`weston`|`weston`|
+|`wget`|`wget`|`wget`|`wget`|`wget`|
+|`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
+|`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
+|`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
+|`xdpyinfo`|`xdpyinfo`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
+|`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
+|`xfishtank`|`xfishtank`|-|-|-|
+|`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
+|`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
+|`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
+|`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
+|`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
+|(dummy video driver)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
+|(Icon/launcher tools)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
+|(Debian X wrapper)|`xserver-xorg-legacy`|-|-|-|
+
+## Dependencies in image
+Images don't have obliging dependencies except for some x11docker options.
+
+|Option|Debian<br>Ubuntu|Arch|Fedora|Alpine|
+|---|---|---|---|---|
+|`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
+|`--lang`|`locales`|||-|
+|`--printer`|`libcups2`|`libcups`||`cups-libs`|
+|`--pulseaudio`|`libpulse0`|`libpulse`|||`pulseaudio-libs`|
+|`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
+|`--init=systemd`|`systemd`|||||
+|`--init=sysvinit`||||||
+|`--init=openrc`||||||
+|`--init=runit`||||||
+|`--init=s6-overlay`||||||
+
+ - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
