@@ -3,6 +3,8 @@
 
 [Output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview).
 
+[Dependencies](https://github.com/mviereck/x11docker/wiki/dependencies)
+
 ### Option details
 
 [X server options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options)
