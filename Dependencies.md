@@ -37,9 +37,9 @@ Note: This additional base is not useful with [proprietary NVIDIA driver](https:
 ## Table of all possible host packages
 Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
 
-|command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
-|---|---|---|---|---|
-|`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
+|command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|void|
+|---|---|---|---|---|---|
+|`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|somelongpackagename|
 |`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
