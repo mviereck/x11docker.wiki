@@ -67,7 +67,7 @@ Images don't have obliging dependencies except for some x11docker options.
 
 |Option|Debian<br>Ubuntu|Arch|Fedora|Alpine|
 |---|---|---|---|---|
-|`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
+|`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv1`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
 |`--printer`|`libcups2`|`libcups`|`cups-client`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
