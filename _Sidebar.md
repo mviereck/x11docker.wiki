@@ -11,7 +11,7 @@
 
 [Setup for `--xorg`](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg)
 
-[Init systems](https://github.com/mviereck/x11docker/wiki/Init-systems-in-docker:-tini,-systemd,-SysVinit,-runit,-OpenRC-and-elogind)
+[Init systems](https://github.com/mviereck/x11docker/wiki/Init-systems)
 
 ### Special setups with x11docker
 [Access new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
