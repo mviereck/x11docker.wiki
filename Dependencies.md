@@ -69,14 +69,12 @@ Images don't have obliging dependencies except for some x11docker options.
 |---|---|---|---|---|
 |`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
 |`--lang`|`locales`|||-|
-|`--printer`|`libcups2`|`libcups`||`cups-libs`|
-|`--pulseaudio`|`libpulse0`|`libpulse`|||`pulseaudio-libs`|
+|`--printer`|`libcups2`|`libcups`|`cups-client`|`cups-libs`|
+|`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
 |`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
-|`--init=systemd` **|`systemd-sysv`|`systemd`|`systemd`|-|
-|`--init=sysvinit` **|`sysvinit-core`|-||-|
-|`--init=openrc` **||||`openrc`|
-|`--init=runit`**||||`runit`|
-|`--init=s6-overlay` **|||||
+|`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
+|`--init=sysvinit`|`sysvinit-core`|-|-|-|
+|`--init=openrc`|`openrc`|-|-|`openrc`|
+|`--init=runit`|`runit`|-|-|`runit`|
 
  - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
- - `**` Option `--init`: The different init systems are currently in [review](https://github.com/mviereck/x11docker/issues/143) for several container systems.
