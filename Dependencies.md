@@ -22,9 +22,9 @@ Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`
 
 |System|Package names|
 |---|---|
-|Debian|`xpra` `xserver-xephyr` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
-|Arch|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
+|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xrandr` `xorg-xdpyinfo`|
+|Fedora<br>CentOS|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
 |Alpine|`xpra` `xorg-server-xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
@@ -32,9 +32,9 @@ Desired commands: `weston` `Xwayland` `xdotool`
 
 |System|Package names|
 |---|---|
-|Debian|`weston` `xwayland` `xdotool`|
-|Arch|`weston` `xorg-server-xwayland` `xdotool`|
-|Fedora|`weston` `xorg-x11-server-xwayland` `xdotool`|
+|Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool`|
+|Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool`|
+|Fedora<br>CentOS|`weston` `xorg-x11-server-xwayland` `xdotool`|
 |Alpine|`weston` `xorg-server-xwayland` `xdotool`|
 
 Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
