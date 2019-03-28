@@ -3,6 +3,8 @@ x11docker provides option `--init` to specify the init system (PID 1) in contain
 
 As default x11docker uses [tini](#tini) that is mostly shipped with docker as `/usr/bin/docker-init`. `tini` already serves the most important purposes. 
 
+Note: The different init systems are currently in [review](https://github.com/mviereck/x11docker/issues/143) for several container systems.
+
 Init systems `runit`, `openrc` and `sysvinit` degrade container isolation a bit. `systemd` degrades container isolation a lot. Especially user switching in container will be allowed in container.
 
  - A few applications depend on [DBus](#dbus) in container.
