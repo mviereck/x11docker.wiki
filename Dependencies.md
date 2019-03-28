@@ -10,7 +10,7 @@
    - Common package names are `docker-ce`, `docker.io` or just `docker`.
  - An `X` server. 
    - Probably already installed. 
-   - As a rule of thumb: If you have a desktop and can move your mouse, you already have an X server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
+   - As a rule of thumb: If you have a desktop and can move your mouse, you already have an `X` server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
 
 ## Recommended base
 Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`
