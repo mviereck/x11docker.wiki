@@ -58,9 +58,11 @@ Table of all possibly needed commands and their package names for all possible x
 |`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
-|(dummy video driver)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
-|(Icon/launcher tools)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
-|(Debian X wrapper)|`xserver-xorg-legacy`|-|-|-|
+|(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
+|(Icon/launcher tools for `--install` and `--launcher`)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
+|(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
+
+ - Missing entries `-` indicate that the distribution does not provide an appropriate package.
 
 ## Dependencies in image
 Images don't have obliging dependencies except for some x11docker options.
@@ -69,7 +71,7 @@ Images don't have obliging dependencies except for some x11docker options.
 |---|---|---|---|---|
 |`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv1`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
-|`--printer`|`libcups2`|`libcups`|`cups-client`|`cups-libs`|
+|`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
 |`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
 |`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
