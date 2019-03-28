@@ -34,7 +34,45 @@ Desired commands: `weston` `Xwayland` `xdotool`
 
 Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
 
-## Table of all possible host packages
+## Option dependencies
+Some feature options have additional dependencies on host and/or in image. 
+ - For package names on host see [Table of all packages](#table-of-all-packages).
+ - For package names in image see [Dependencies in image](#dependencies-in-image).
+
+|Option|Dependencies on host|Dependencies in image|
+|---|---|---|
+|`--clipboard`|`xclip` or `xsel` | - |
+|`--dbus`<br>`--hostdbus`<br>`--dbus-system` | - | `dbus` |
+|`--gpu` | - | MESA OpenGL drivers |
+|`--gpu` with NVIDIA | - |look at [wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) |
+|`--install`<br>`--update`<br>`--update-master` | `wget` or `curl` <br> `unzip` | - |
+|`--lang` | - | locale sources |
+|`--launcher` | `xdg-utils` | - |
+|`--printer` | `cups` | CUPS client library. |
+|`--pulseaudio` | `pulseaudio` | `pulseaudio` client library.|
+|`--xfishtank` | `xfishtank` | - |
+
+For X server and Wayland options see [description of X server and Wayland Options](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options).
+
+## Dependencies in image
+Images don't have obliging dependencies except for some x11docker options.
+
+|Option|Debian<br>Ubuntu|Arch|Fedora|Alpine|
+|---|---|---|---|---|
+|`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv1`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
+|`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
+|`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
+|`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
+|`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
+|`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
+|`--init=sysvinit`|`sysvinit-core`|-|-|-|
+|`--init=openrc`|`openrc`|-|-|`openrc`|
+|`--init=runit`|`runit`|-|-|`runit`|
+
+ - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
+ - Missing entries `-` indicate that the distribution does not provide an appropriate package.
+
+## Table of all packages
 Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
 
 |command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
@@ -56,28 +94,11 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
 |`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
 |`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
+|`xsel`|`xsel`|||
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
 |(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
 |(Icon/launcher tools for `--install` and `--launcher`)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
 
- - Missing entries `-` indicate that the distribution does not provide an appropriate package.
-
-## Dependencies in image
-Images don't have obliging dependencies except for some x11docker options.
-
-|Option|Debian<br>Ubuntu|Arch|Fedora|Alpine|
-|---|---|---|---|---|
-|`--gpu` *|`mesa-utils` `mesa-utils-extra` `libxv1`|`mesa-demos`|`glx-utils` `mesa-dri-drivers`|`mesa-demos` `mesa-dri-ati` `mesa-dri-intel` `mesa-dri-nouveau` `mesa-dri-swrast`|
-|`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
-|`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
-|`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
-|`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
-|`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
-|`--init=sysvinit`|`sysvinit-core`|-|-|-|
-|`--init=openrc`|`openrc`|-|-|`openrc`|
-|`--init=runit`|`runit`|-|-|`runit`|
-
- - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
