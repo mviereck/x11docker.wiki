@@ -72,10 +72,10 @@ Images don't have obliging dependencies except for some x11docker options.
 |`--printer`|`libcups2`|`libcups`||`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|||`pulseaudio-libs`|
 |`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
-|`--init=systemd`|`systemd`|||||
-|`--init=sysvinit`||||||
-|`--init=openrc`||||||
-|`--init=runit`||||||
-|`--init=s6-overlay`||||||
+|`--init=systemd`|`systemd-sysv`|||-|
+|`--init=sysvinit`|`sysvinit-core`|||-|
+|`--init=openrc`||||`openrc`|
+|`--init=runit`||||`runit`|
+|`--init=s6-overlay`|||||
 
  - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
