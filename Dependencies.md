@@ -55,15 +55,16 @@ Some feature options have additional dependencies on host and/or in image.
 |`--gpu` | - | MESA OpenGL drivers |
 |`--gpu` with NVIDIA | - |look at [wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) |
 |`--init=INITSYSTEM`| - | Chosen init system |
-|`--install`<br>`--update`<br>`--update-master` | `wget` or `curl` <br> `unzip` | - |
+|`--install` | `xdg-utils` | - |
 |`--lang` | - | locale sources |
 |`--launcher` | `xdg-utils` | - |
 |`--printer` | `cups` | CUPS client library. |
 |`--pulseaudio` | `pulseaudio` | `pulseaudio` client library.|
+|`--update`<br>`--update-master` | `wget` or `curl`<br>`unzip`<br>`xdg-utils` | - |
 |`--xfishtank` | `xfishtank` | - |
 
 ### Dependencies in image
-Images don't have obliging dependencies except for some x11docker options.
+Images don't have obliging dependencies except for some x11docker feature options.
 
 |Option|Debian and<br>Ubuntu<br>images|Arch<br>images|Fedora<br>images|Alpine<br>images|
 |---|---|---|---|---|
@@ -83,7 +84,7 @@ Images don't have obliging dependencies except for some x11docker options.
 ### Table of all packages
 Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
 
-|command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
+|command (alphabetic order)|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
 |---|---|---|---|---|
 |`curl`|`curl`|`curl`|`curl`|`curl`|
 |`dbus-launch`|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
@@ -99,6 +100,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`wmctrl`|
 |`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
+|`xdg-desktop-icon`<br>`xdg-icon-resource`|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
 |`xdpyinfo`|`xdpyinfo`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
 |`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
@@ -114,7 +116,6 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
 |`xwininfo`|
 |(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
-|(Icon and launcher tools for `--install` and `--launcher`)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
 
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
