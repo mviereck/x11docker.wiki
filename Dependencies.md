@@ -96,6 +96,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
 |`weston`|`weston`|`weston`|`weston`|`weston`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
+|`wmctrl`|
 |`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
 |`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
