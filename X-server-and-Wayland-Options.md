@@ -3,6 +3,8 @@
 If no X server option is specified, x11docker will automatically choose the best matching one depending on given or missing options `--desktop`, `--gpu` and `--wayland`. As default it assumes you want to run a single seamless application. The automatically chosen option will be shown in terminal output.
 
 # Dependencies
+For a base of recommended dependencies and their package names see [Dependencies - Recommended base](https://github.com/mviereck/x11docker/wiki/dependencies#recommended-base).
+
 ## Recommended base
 | | Dependencies on host | Available options |
 | --- | --- | --- |
@@ -13,6 +15,7 @@ If no X server option is specified, x11docker will automatically choose the best
 
 
 ## Dependencies of all X server and Wayland options
+For package names in several distributions look at [Dependencies - Table of all packages](https://github.com/mviereck/x11docker/wiki/dependencies#table-of-all-packages).
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
 | --- | --- | :---: | :---: | :---: |
@@ -26,7 +29,7 @@ If no X server option is specified, x11docker will automatically choose the best
 | `--kwin-xwayland` | `kwin_wayland` `Xwayland` | X | X | X |
 | `--xwayland` | `Xwayland` | - | X | - |
 | `--xvfb` | `Xvfb` | X | X | X |
-| `--xdummy` | dummy video driver. Debian: `xserver-xorg-video-dummy`, Fedora: `xorg-x11-drv-dummy`, Arch: `xf86-video-dummy` | X | X | X |
+| `--xdummy` | dummy video driver | X | X | X |
 | `--weston` | `weston` | X | X | X |
 | `--kwin` | `kwin_wayland` | X | X | X |
 | `--hostwayland` | - | - | X | - |
