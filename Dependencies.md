@@ -86,11 +86,14 @@ Table of all possibly needed commands and their package names for all possible x
 |command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
 |---|---|---|---|---|
 |`curl`|`curl`|`curl`|`curl`|`curl`|
+|`dbus`|
+|`dbus-launch`|
 |`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
+|`setxkbmap`|
 |`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
 |`weston`|`weston`|`weston`|`weston`|`weston`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
@@ -100,12 +103,16 @@ Table of all possibly needed commands and their package names for all possible x
 |`xdpyinfo`|`xdpyinfo`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
 |`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
 |`xfishtank`|`xfishtank`|-|-|-|
+|`xhost`|
+|`xkbcomp`|
+|`Xnest`|
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
 |`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
 |`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
 |`xsel`|`xsel`|`xsel`|`xsel`|`xsel`|
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
+|`xwininfo`|
 |(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
 |(Icon and launcher tools for `--install` and `--launcher`)|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
