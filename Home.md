@@ -10,6 +10,7 @@ This wiki provides some additional information.
  - [Init in container: tini, systemd, SysVinit, runit, OpenRC and elogind](https://github.com/mviereck/x11docker/wiki/Init-systems-in-docker:-tini,-systemd,-SysVinit,-runit,-OpenRC-and-elogind)
 
 ### Special setups with x11docker
+ - [Installation on MS Windows](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows).
  - [NVIDIA driver in docker container.](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
  - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
  - Remote access:
