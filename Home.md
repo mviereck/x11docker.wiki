@@ -4,6 +4,7 @@ Most documentation is already given in [README.md](https://github.com/mviereck/x
 This wiki provides some additional information.
 
 ### Details of some x11docker options
+ - [Dependencies](https://github.com/mviereck/x11docker/wiki/dependencies)
  - [Detailed description of X server and Wayland options.](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options)
  - [Setup for option `--xorg` to run within X.](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg)
  - [Init in container: tini, systemd, SysVinit, runit, OpenRC and elogind](https://github.com/mviereck/x11docker/wiki/Init-systems-in-docker:-tini,-systemd,-SysVinit,-runit,-OpenRC-and-elogind)
