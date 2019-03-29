@@ -18,7 +18,7 @@
 ## Recommended base
 Installing this recommended base allows advanced usage of x11docker and an improved X security setup.
 
-Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`
+Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
 |System|Package names|
 |---|---|
