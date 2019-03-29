@@ -14,6 +14,8 @@
 [Init systems](https://github.com/mviereck/x11docker/wiki/Init-systems)
 
 ### Special setups with x11docker
+[Installation on MS Windows](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows)
+
 [Access new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
 
 [SSH access](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH)
