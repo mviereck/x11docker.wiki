@@ -25,7 +25,7 @@ Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpy
 |---|---|
 |Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
 |Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
 |Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
@@ -35,7 +35,7 @@ Desired commands: `weston` `Xwayland` `xdotool`
 |---|---|
 |Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool`|
 |Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool`|
-|Fedora<br>CentOS|`weston` `xorg-x11-server-xwayland` `xdotool`|
+|Fedora<br>CentOS<br>openSUSE|`weston` `xorg-x11-server-xwayland` `xdotool`|
 |Alpine|`weston` `xorg-server-xwayland` `xdotool`|
 
 Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
@@ -94,11 +94,11 @@ Table of all possibly needed commands and their package names for all possible x
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
-|`setxkbmap`|
+|`setxkbmap`|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
 |`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
 |`weston`|`weston`|`weston`|`weston`|`weston`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
-|`wmctrl`|
+|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
 |`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
 |`xdg-desktop-icon`<br>`xdg-icon-resource`|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
@@ -107,16 +107,16 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
 |`xfishtank`|`xfishtank`|-|-|-|
 |`xhost`|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
-|`xkbcomp`|
+|`xkbcomp`|`x11-xkb-utils`|`xorg-xkbcomp`|`xorg-x11-xkb-utils`|`xkbcomp`|
 |`xinit`|`xinit`|`xorg-xinit`|`xorg-x11-xinit`|`xinit`|
-|`Xnest`|
+|`Xnest`|`xnest`|`xorg-server-xnest`|`xorg-x11-server-Xnest`|`xorg-server-xnest`|
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
 |`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
 |`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
 |`xsel`|`xsel`|`xsel`|`xsel`|`xsel`|
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
-|`xwininfo`|
+|`xwininfo`|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
 |(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
 |(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
 
