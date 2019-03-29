@@ -17,15 +17,16 @@
 
 ## Recommended base
 Installing this recommended base allows advanced usage of x11docker and an improved X security setup.
+Some of them are probably already installed on your system.
 
-Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
+Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
-|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`xpra` `xorg-server-xephyr` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
+|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
+|Fedora<br>CentOS|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool`
@@ -107,6 +108,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`xfishtank`|`xfishtank`|-|-|-|
 |`xhost`|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
 |`xkbcomp`|
+|`xinit`|`xinit`|`xorg-xinit`|`xorg-x11-xinit`|`xinit`|
 |`Xnest`|
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
 |`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
