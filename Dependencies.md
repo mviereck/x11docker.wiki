@@ -86,8 +86,7 @@ Table of all possibly needed commands and their package names for all possible x
 |command (alphabetic order)|apt<br>(.deb)<br>(Debian,<br>Ubuntu,<br>Mint)|pacman<br>(.pkg)<br>(Arch,<br>Manjaro)|dnf/yum<br>(.rpm)<br>(Fedora,<br>CentOS<br>openSUSE)|apk<br>(.apk)<br>(Alpine)|
 |---|---|---|---|---|
 |`curl`|`curl`|`curl`|`curl`|`curl`|
-|`dbus`|
-|`dbus-launch`|
+|`dbus-launch`|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
 |`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
