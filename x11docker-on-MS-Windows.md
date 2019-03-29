@@ -1,5 +1,5 @@
-## MSYS2, Cygwin and WSL on MS Windows
-x11docker runs on MS Windows in [MSYS2](https://www.msys2.org/), [Cygwin](https://www.cygwin.com/) 
+## x11docker on MS Windows
+x11docker can run natively on MS Windows in [MSYS2](https://www.msys2.org/), [Cygwin](https://www.cygwin.com/) 
 and [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about).
 Although it basically works, it misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux.
 However, running in a Linux VM instead of running natively on Windows is fully supported.
