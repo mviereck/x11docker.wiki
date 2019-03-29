@@ -23,9 +23,9 @@ Desired commands: `xpra` `Xephyr` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 |System|Package names|
 |---|---|
 |Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
-|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xrandr` `xorg-xdpyinfo`|
+|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
 |Fedora<br>CentOS|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`xpra` `xorg-server-xephyr` `xauth` `xclip` `xrandr` `xdpyinfo`|
+|Alpine|`xpra` `xorg-server-xephyr` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool`
@@ -103,7 +103,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`xdpyinfo`|`xdpyinfo`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
 |`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
 |`xfishtank`|`xfishtank`|-|-|-|
-|`xhost`|
+|`xhost`|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
 |`xkbcomp`|
 |`Xnest`|
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
