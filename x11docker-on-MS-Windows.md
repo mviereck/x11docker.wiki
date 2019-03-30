@@ -16,7 +16,7 @@ x11docker needs an X server on MS Windows.
    - Allows x11docker option `--xwin`. x11docker will autodetect it.
 
 ## Sound
-For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker uses it for MSYS2 and WSL, too.
+For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker will use it for sound in MSYS2 and WSL, too.
 
 ## Troubleshooting
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
