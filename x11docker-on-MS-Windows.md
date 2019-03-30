@@ -22,7 +22,7 @@ For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with packag
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
    If everything starts up without an obvious error, but no application window appears, have a look at issue ticket [#108](https://github.com/mviereck/x11docker/issues/108).
  - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at issue ticket [#104](https://github.com/mviereck/x11docker/issues/104).
- - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker`.
+ - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
 
 ## Constraints
 Not all x11docker options are implemented on MS Windows. E.g. `--webcam` and `--printer` do not work.
