@@ -6,10 +6,14 @@ x11docker can run natively on MS Windows electively in one of:
 
 Although it basically works, it misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux. However, running in a Linux VM instead of running natively on Windows is fully supported.
 
+ - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation).
+
 ## X server
-x11docker needs an X server on MS Windows. Recommended: `VcXsrv.exe` (option `--vcxsrv`).
- - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.
- - Alternative for Cygwin users: X server `Xwin` (option `--xwin`). Install `xinit` package in Cygwin.
+x11docker needs an X server on MS Windows.
+ - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.   
+   - Allows x11docker option `--vcxsrv`. x11docker will autodetect it.
+ - Alternative for Cygwin users: X server `Xwin`. Install `xinit` package in Cygwin. 
+   - Allows x11docker option `--xwin`. x11docker will autodetect it.
 
 ## Sound
 For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker uses it for MSYS2 and WSL, too.
