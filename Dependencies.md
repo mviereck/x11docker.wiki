@@ -77,7 +77,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 |`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
 |`--init=sysvinit`|`sysvinit-core`|-|-|-|
 |`--init=openrc`|`openrc`|-|-|`openrc`|
-|`--init=runit`|`runit`|-|-|`runit`|
+|`--init=runit`|`runit-sysv`|-|-|`runit`|
 
  - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
