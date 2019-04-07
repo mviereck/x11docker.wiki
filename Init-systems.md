@@ -38,7 +38,7 @@ chmod +x tini-static
  - Example: ` x11docker --init=runit --desktop x11docker/enlightenment`
 ### SysVinit
 `--init=sysvinit`: Runs init system SysVinit in container.
- - Tested with [devuan](https://devuan.org/) images from [gitlab/paddy-hack](https://gitlab.com/paddy-hack/devuan/container_registry) and with debian buster.
+ - Tested with [devuan](https://devuan.org/) images from [gitlab/paddy-hack](https://gitlab.com/paddy-hack/devuan/container_registry) and with `debian:buster` images.
 ### No init system
 `--init=none`: Does not run any init system in container. Image command will be PID 1.
 
