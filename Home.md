@@ -7,7 +7,7 @@ This wiki provides some additional information.
  - [Dependencies](https://github.com/mviereck/x11docker/wiki/dependencies)
  - [Detailed description of X server and Wayland options.](https://github.com/mviereck/x11docker/wiki/X-server-and-Wayland-Options)
    - [Setup for option `--xorg` to run within X.](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg)
- - [Option `--init`: Init system in container.](https://github.com/mviereck/x11docker/wiki/Init-systems-in-docker) (tini, systemd, SysVinit, runit, OpenRC, s6-overlay and elogind)
+ - [Option `--init`: Init system in container.](https://github.com/mviereck/x11docker/wiki/Init-systems) (tini, systemd, SysVinit, runit, OpenRC, s6-overlay and elogind)
 
 ### Special setups with x11docker
  - [Installation on MS Windows](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows).
