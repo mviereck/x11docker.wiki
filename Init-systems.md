@@ -3,21 +3,21 @@ x11docker provides option `--init` to specify the init system (PID 1) in contain
 
 As default x11docker uses [tini](#tini) that is mostly shipped with docker as `/usr/bin/docker-init`. `tini` already serves the most important purposes. 
 
-Note: The different init systems are currently in [review](https://github.com/mviereck/x11docker/issues/143) for several container systems.
-
-Init systems `runit`, `openrc` and `sysvinit` degrade container isolation a bit. `systemd` degrades container isolation a lot. Especially user switching in container will be allowed in container.
+Init systems `runit`, `openrc` and `sysvinit` degrade container isolation a bit. `systemd` degrades container isolation a lot. Especially user switching in container will be allowed.
+ - Look at [Dependencies in image](https://github.com/mviereck/x11docker/wiki/dependencies#dependencies-in-image) for `--init=systemd|sysvinit|openrc|runit`.
 
  - A few applications depend on [DBus](#dbus) in container.
- - A few applications depend on `systemd-logind` that is only available with [systemd](#systemd). A possible replacement is [elogind](#elogind) started with one of `--init=openrc|runit|sysvinit`.
+ - A few applications depend on `systemd-logind` that is only available with [systemd](#systemd). A possible replacement is [elogind](#elogind) started with one of `--init=openrc|runit|sysvinit` or `--dbus-system`.
 
 ### tini
-`--init`, `--init=tini`: Default of x11docker. Uses `/usr/bin/docker-init` from host.  In fact it is [`tini`](https://github.com/krallin/tini).
+`--init`, `--init=tini`: Default of x11docker. 
+ - Uses `/usr/bin/docker-init` from host.  In fact it is [tini](https://github.com/krallin/tini).
  - On some distributions `/usr/bin/docker-init` is missing in docker package. Compare [#23](https://github.com/mviereck/x11docker/issues/23#issuecomment-386817295). 
    To provide a replacement, download `tini-static` from https://github.com/krallin/tini and store it at one of following locations:
    - `~/local/share/x11docker`
    - `/usr/local/share/x11docker`
 
-Example installation steps:
+These steps as shell commands:
 ```
 mkdir -p ~/.local/share/x11docker
 cd ~/.local/share/x11docker
@@ -25,20 +25,20 @@ wget https://github.com/krallin/tini/releases/download/v0.18.0/tini-static
 chmod +x tini-static
 ```
 ### systemd
-`--init=systemd`: Runs init system systemd in container. `systemd` needs to be installed in image. 
+`--init=systemd`: Runs init system systemd in container.
  - This includes option `--sharecgroup` that shares `/sys/fs/cgroup` with container.
  - Old systemd versions also need quite insecure and discouraged option `--sys-admin`.
  - Example: ` x11docker --init=systemd --desktop x11docker/lxde`
 ### OpenRC
-`--init=openrc`: Runs init system OpenRC in container. `openrc` needs to be installed in image. Optionally `--sharecgroup` can be provided.
+`--init=openrc`: Runs init system OpenRC in container. 
  - cgroup usage is possible with option `--sharecgroup`.
  - Example: ` x11docker --init=openrc --desktop x11docker/fvwm`
 ### runit
-`--init=runit`: Runs init system runit in container. `runit` needs to be installed in image.
- - Example: ` x11docker --init=openrc --desktop x11docker/enlightenment`
+`--init=runit`: Runs init system runit in container.
+ - Example: ` x11docker --init=runit --desktop x11docker/enlightenment`
 ### SysVinit
-`--init=sysvinit`: Runs init system SysVinit in container. `sysvinit` needs to be installed in image.
- - Tested with [devuan](https://devuan.org/) images from [gitlab/paddy-hack](https://gitlab.com/paddy-hack/devuan/container_registry).
+`--init=sysvinit`: Runs init system SysVinit in container.
+ - Tested with [devuan](https://devuan.org/) images from [gitlab/paddy-hack](https://gitlab.com/paddy-hack/devuan/container_registry) and with debian buster.
 ### No init system
 `--init=none`: Does not run any init system in container. Image command will be PID 1.
 
@@ -47,7 +47,9 @@ chmod +x tini-static
 A few application depend on DBus and/or a specific init system. It is possible to run DBus system daemon in container directly with option `--dbus-system`. Due to some issues it is preferred to use one of the init systems `systemd`, `runit`, `openrc` or `sysvinit` instead to start DBus automatically. Compare [README.md: DBus](https://github.com/mviereck/x11docker#dbus).
 
 ## elogind
-`elogind` is not an init system, but allows to run applications without `systemd`that otherwise would depend on `systemd-logind`. x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit`. Set also option `--sharecgroup` to allow `elogind` in container. 
+`elogind` is not an init system, but allows to run applications without `systemd`that otherwise would depend on `systemd-logind`. 
+ - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit`. 
+   - `elogind` also needs option `--sharecgroup`. 
  - If your host does not run with `elogind` (but e.g. with `systemd`), x11docker needs an elogind cgroup mountpoint at `/sys/fs/cgroup/elogind`. Run x11docker with root privileges to automatically create it.
  - Same goes for `elogind` on host and `systemd` in container; a cgroup mountpoint for `systemd` must be created. x11docker does this automatically if it runs as root.
  - If you want to manually set up the cgroup:
