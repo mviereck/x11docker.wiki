@@ -69,7 +69,8 @@ Images don't have obliging dependencies except for some x11docker feature option
 
 |Option|Debian and<br>Ubuntu<br>images|Arch<br>images|Fedora<br>images|Alpine<br>images|
 |---|---|---|---|---|
-|`--gpu` *|`mesa-utils`<br>`mesa-utils-extra`<br>Video decoding:<br>`libxv1`<br>`va-driver-all`|`mesa-demos`<br>Video decoding:<br>`libxv`<br>`libva`<br>`libva-intel-driver `<br>`libva-vdpau-driver`|`glx-utils`<br>`mesa-dri-drivers`<br>Video decoding:<br>`libXv`<br>`libva`<br>`libva-intel-hybrid-driver`<br>`libva-vdpau-driver`|`mesa-demos`<br>`mesa-dri-ati`<br>`mesa-dri-intel`<br>`mesa-dri-nouveau`<br>`mesa-dri-swrast`|
+|`--gpu` *|`mesa-utils`<br>`mesa-utils-extra`|`mesa-demos`|`glx-utils`<br>`mesa-dri-drivers`|`mesa-demos`<br>`mesa-dri-ati`<br>`mesa-dri-intel`<br>`mesa-dri-nouveau`<br>`mesa-dri-swrast`|
+|`--gpu` Video decoding support |`libxv1`<br>`va-driver-all`|`libxv`<br>`libva`<br>`libva-intel-driver `<br>`libva-vdpau-driver`|`libXv`<br>`libva`<br>`libva-intel-hybrid-driver`<br>`libva-vdpau-driver`|`libxv`<br>`libva`<br>`libva-glx`<br>`libva-intel-driver`<br>`libva-vdpau-driver`|
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
 |`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
