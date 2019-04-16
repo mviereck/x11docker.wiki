@@ -1,7 +1,7 @@
 # Dependencies
 `x11docker` can run with a few common linux tools and `docker`. See [core dependencies](#core-dependencies).
  - For advanced usage of x11docker please install the [recommended base](#recommended-base).
- - No obliging [dependencies in images](#dependencies-in-image) except for a few options.
+ - No obliging [dependencies in images](#dependencies-in-image) except for some feature options.
  - x11docker will show terminal messages if dependencies for chosen options are missing.
 
 ## Core dependencies
