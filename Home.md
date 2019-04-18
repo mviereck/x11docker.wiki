@@ -1,6 +1,5 @@
 # Welcome to x11docker wiki!
 Most documentation is already given in [README.md](https://github.com/mviereck/x11docker/blob/master/README.md) and in [output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview).
-
 This wiki provides some additional information.
 
 ### Details of some x11docker options
