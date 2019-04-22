@@ -47,9 +47,14 @@ chmod +x tini-static
 A few application depend on DBus and/or a specific init system. It is possible to run DBus system daemon in container directly with option `--dbus-system`. Due to some issues it is preferred to use one of the init systems `systemd`, `runit`, `openrc` or `sysvinit` instead to start DBus automatically. Compare [README.md: DBus](https://github.com/mviereck/x11docker#dbus).
 
 ## elogind
-`elogind` is not an init system, but allows to run applications without `systemd`that otherwise would depend on `systemd-logind`. 
- - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit`. 
+`elogind` is not an init system, but allows to run applications without `systemd` that otherwise would depend on `systemd-logind`. 
+ - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit` and with option `--dbus-system`. 
    - `elogind` also needs option `--sharecgroup`. 
+ - Dependencies in image: `elogind` and `libpam-elogind`.
+
+### elogind cgroup setup
+**tl;dr**: Run x11docker as root to not worry about anything.
+
  - If your host does not run with `elogind` (but e.g. with `systemd`), x11docker needs an elogind cgroup mountpoint at `/sys/fs/cgroup/elogind`. Run x11docker with root privileges to automatically create it.
  - Same goes for `elogind` on host and `systemd` in container; a cgroup mountpoint for `systemd` must be created. x11docker does this automatically if it runs as root.
  - If you want to manually set up the cgroup:
