@@ -50,7 +50,7 @@ A few application depend on DBus and/or a specific init system. It is possible t
 `elogind` is not an init system, but allows to run applications without `systemd` that otherwise would depend on `systemd-logind`. 
  - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit` and with option `--dbus-system`. 
    - `elogind` also needs option `--sharecgroup`. 
- - Dependencies in image: `elogind` and `libpam-elogind`. At least available in devuan and in debian:buster.
+ - Dependencies in image: `elogind` and either `libpam-elogind` or `consolekit2`.
 
 ### elogind cgroup setup
 **tl;dr**: Run x11docker as root to not worry about anything.
