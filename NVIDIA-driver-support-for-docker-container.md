@@ -79,7 +79,7 @@ exit 0
 ## NVIDIA/nvidia-docker images
 If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker adding docker run option `--runtime=nvidia`. Example:
 ```
-x11docker --gpu -- --runtime=nvidia -- nvidia/cuda nvidia-smi
+x11docker --gpu --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
 Be aware that these images do not support systems with open source drivers.
 
