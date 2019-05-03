@@ -30,7 +30,11 @@ This wiki provides some additional information.
  - [How to connect docker container to DBus from host.](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
 
 ### Publications related to x11docker
- - [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
- - [Desktop Docker (2/3): Secure Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-2-secure-linux-graphical-containers/)
- - [Desktop Docker (3/3): GPU-enabled Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-3-gpu-enabled-linux-graphical-containers/)
- - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
+#### Blog posts
+ - Steve Jordahl: [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
+ - Steve Jordahl: [Desktop Docker (2/3): Secure Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-2-secure-linux-graphical-containers/)
+ - Steve Jordahl: [Desktop Docker (3/3): GPU-enabled Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-3-gpu-enabled-linux-graphical-containers/)
+ - Sandro Keil: [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
+ - TechUpBusiness: [Running GUI apps securely in docker](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
+#### Citeable paper
+[![DOI](http://joss.theoj.org/papers/10.21105/joss.01349/status.svg)](https://doi.org/10.21105/joss.01349)
