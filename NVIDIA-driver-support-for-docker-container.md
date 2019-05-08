@@ -10,7 +10,7 @@ The container needs the very same NVIDIA driver version as the host. Basically t
    - Drawbacks: Every update of the NVIDIA driver on host needs a rebuild of all images. The base image matches a few host systems only and is not portable.
  - [NVIDIA/nvidia-docker images](#nvidianvidia-docker-images) somehow use driver files from host. 
    - Advantage: No need for a driver installation in image or container.
-   - Drawbacks: Needs configuration changes of systemd and docker daemon on host. Bound to provided base images. Does not run on systems with open source drivers.
+   - Drawbacks: Needs configuration changes of systemd and docker daemon on host. Bound to provided base images. Images do not run on systems with open source drivers.
 
 For usage of NVIDIA GPU without x11docker look at [wiki: How to set up GPU hardware acceleration for docker containers.](https://github.com/mviereck/x11docker/wiki/Hardware-acceleration)
 
