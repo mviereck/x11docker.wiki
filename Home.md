@@ -35,6 +35,7 @@ This wiki provides some additional information.
    - [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
    - [Desktop Docker (2/3): Secure Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-2-secure-linux-graphical-containers/)
    - [Desktop Docker (3/3): GPU-enabled Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-3-gpu-enabled-linux-graphical-containers/)
+   - [Headless VirtualBox in a Docker Container.](https://www.cbtechinc.com/headless-virtualbox-docker/)
  - Sandro Keil:
    - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
  - TechUpBusiness: 
