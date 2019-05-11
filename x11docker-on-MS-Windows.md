@@ -7,7 +7,7 @@ x11docker can run natively on MS Windows electively in one of:
 Although it basically works, x11docker misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux. However, running in a Linux VM instead of running natively on Windows is fully supported.
 
  - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation).
-   - NOTE: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) in latest release in WSL with `sudo`. Try instead:
+   - NOTE: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) with latest x11docker release for WSL with `sudo`. Try instead:
 ```
 curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker | sudo bash -s -- --update-master
 ```
