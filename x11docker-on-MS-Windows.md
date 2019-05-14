@@ -23,9 +23,12 @@ x11docker needs an X server on MS Windows.
 For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker will use it for sound in MSYS2 and WSL, too.
 
 ## GPU
-Hardware acceleration with option `--gpu` is basically possible. However, some OpenGL application crash, e.g. `glxgears`. With GPU's from NVIDIA the X server freezes entirely. Compare [bug ticket #148](https://github.com/mviereck/x11docker/issues/148). If you need hardware accelerated graphics, try out if it works for you. You can run some GPU checks with image `x11docker/check`. 
+Hardware acceleration with option `--gpu` is basically possible. 
+ - GPU support works best with Xwin in Cygwin (option --xwin). NVIDIA cards are supported, too.
+ - GPU supports works with VcXsrv (option `--vcxsrv`) for Intel and AMD GPUs, but not for NVIDIA GPUs. ([VcXsrv bug ticket](https://sourceforge.net/p/vcxsrv/bugs/94/))
+ - You can run some GPU checks with `x11docker --gpu x11docker/check`. 
 
-Run e.g. `x11docker --gpu x11docker/check` and try out the checkboxes in the GPU tab.
+Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/issues/148#issuecomment-491607833) for current experience.
 
 ## Troubleshooting
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
