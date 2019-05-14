@@ -1,7 +1,7 @@
 # x11docker on MS Windows
 x11docker can run natively on MS Windows electively in one of:
- - [MSYS2](https://www.msys2.org/)
  - [Cygwin](https://www.cygwin.com/) 
+ - [MSYS2](https://www.msys2.org/)
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
 
 Although it basically works, x11docker misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux. However, running in a Linux VM instead of running natively on Windows is fully supported.
@@ -18,13 +18,14 @@ x11docker needs an X server on MS Windows.
    - Allows x11docker option `--vcxsrv`. x11docker will autodetect it.
  - Alternative for Cygwin users: X server `Xwin`. Install `xinit` package in Cygwin. 
    - Allows x11docker option `--xwin`. x11docker will autodetect it.
+   - Note that Xwin provides a better GPU support with option `--gpu` than VcXsrv.
 
 ## Sound
 For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker will use it for sound in MSYS2 and WSL, too.
 
 ## GPU
 Hardware acceleration with option `--gpu` is basically possible. 
- - GPU support works best with Xwin in Cygwin (option --xwin). NVIDIA cards are supported, too.
+ - GPU support works best with Xwin in Cygwin (option `--xwin`). NVIDIA cards are supported, too.
  - GPU supports works with VcXsrv (option `--vcxsrv`) for Intel and AMD GPUs, but not for NVIDIA GPUs. ([VcXsrv bug ticket](https://sourceforge.net/p/vcxsrv/bugs/94/))
  - You can run some GPU checks with `x11docker --gpu x11docker/check`. 
 
