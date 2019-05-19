@@ -3,7 +3,7 @@ x11docker can run natively on MS Windows electively in one of:
  - [Cygwin](https://www.cygwin.com/) 
  - [MSYS2](https://www.msys2.org/)
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
-   - If you have a working WSL, you can use Windows Powershell as well to run x11docker. `cd` into the directory containing the x11docker script and run e.g. `bash x11docker --desktop x11docker/lxde`.
+   - PowerShell: If you have a working WSL, you can run x11docker in PowerShell. `cd` into the directory containing the x11docker script and run e.g. `bash x11docker --desktop x11docker/lxde`.
 
 Although it basically works, x11docker misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux. However, running in a Linux VM instead of running natively on Windows is fully supported.
 
