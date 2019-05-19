@@ -36,6 +36,7 @@ Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/is
    If everything starts up without an obvious error, but no application window appears, have a look at issue ticket [#108](https://github.com/mviereck/x11docker/issues/108).
  - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at issue ticket [#104](https://github.com/mviereck/x11docker/issues/104).
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
+ - Error message `Cannot establish any listening sockets - Make sure an X server isn't already running` indicate an issue with X cookie authentication. Compare [ticket #155](https://github.com/mviereck/x11docker/issues/155). As a workaround you can run with disabled authentication using option `--no-auth`. However, that is less secure and is not a solution. Please report in the bug ticket if your system is affected, too.
 
 ## Constraints
 Not all x11docker options are implemented on MS Windows. E. g. `--webcam` and `--printer` do not work.
