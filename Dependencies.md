@@ -61,7 +61,7 @@ Some feature options have additional dependencies on host and/or in image.
 |`--launcher` | `xdg-utils` | - |
 |`--printer` | `cups` | CUPS client library. |
 |`--pulseaudio` | `pulseaudio` | `pulseaudio` client library.|
-|`--update`<br>`--update-master` | `wget` or `curl`<br>`unzip`<br>`xdg-utils` | - |
+|`--update`<br>`--update-master` | `wget` or `curl`<br>`tar` or `unzip`<br>`xdg-utils` | - |
 |`--xfishtank` | `xfishtank` | - |
 
 ### Dependencies in image
@@ -96,6 +96,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
 |`setxkbmap`|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
+|`tar`|`tar`|`tar`|`tar`|`tar`|
 |`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
 |`weston`|`weston`|`weston`|`weston`|`weston`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
