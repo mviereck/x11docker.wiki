@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker
 x11docker needs an X server on MS Windows.
  - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.   
    - Allows x11docker option `--vcxsrv`. x11docker will autodetect it.
- - Alternative for Cygwin users: X server `Xwin`. Install `xinit` package in Cygwin. 
+ - Alternative for Cygwin users: X server `Xwin`. Install packages `xinit` and `xwininfo` in Cygwin. 
    - Allows x11docker option `--xwin`. x11docker will autodetect it.
    - Note that Xwin provides a better GPU support with option `--gpu` than VcXsrv.
 
