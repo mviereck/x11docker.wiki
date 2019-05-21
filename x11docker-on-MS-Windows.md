@@ -35,6 +35,7 @@ Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/is
 ## Troubleshooting
  - There seems to be an issue with X cookie authentication with VcXsrv. Compare [#160](https://github.com/mviereck/x11docker/issues/160). As a workaround you can run with disabled authentication using option `--no-auth`. However, that is less secure and is not a solution. Please report in the bug ticket if your system is affected, too.
  - There seems to be an issue with `--pulseaudio`. Compare [#161](https://github.com/mviereck/x11docker/issues/161).
+ - If running in Powershell fails, compare [#157](https://github.com/mviereck/x11docker/issues/157).
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
    If everything starts up without an obvious error, but no application window appears, have a look at issue ticket [#108](https://github.com/mviereck/x11docker/issues/108).
  - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at issue ticket [#104](https://github.com/mviereck/x11docker/issues/104).
