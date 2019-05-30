@@ -16,7 +16,6 @@ This wiki provides some additional information.
    - [SSH access to GUI containers.](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) Detachable setup possible with `xpra`.
    - [HTML5 web applications in browser.](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5)
    - [VNC access to x11docker sessions.](https://github.com/mviereck/x11docker/wiki/VNC)
- - [Wayland on MS Windows.](https://github.com/mviereck/x11docker/wiki/Wayland-on-MS-Windows)
 
 ### Howto's for custom setups without x11docker
  - [How to provide X display to docker containers.](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
