@@ -26,7 +26,6 @@
 
 [VNC access](https://github.com/mviereck/x11docker/wiki/VNC)
 
-[Wayland on MS Windows.](https://github.com/mviereck/x11docker/wiki/Wayland-on-MS-Windows)
 
 ### Setups without x11docker
 [How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
