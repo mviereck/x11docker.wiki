@@ -21,9 +21,6 @@ x11docker needs an X server on MS Windows.
    - Allows x11docker option `--xwin`. x11docker will autodetect it.
    - Note that Xwin provides a better GPU support with option `--gpu` than VcXsrv.
 
-## Sound
-For sound with option `--pulseaudio` install Cygwin in `C:/cygwin64` with package `pulseaudio`. x11docker will use it for sound in MSYS2 and WSL, too.
-
 ## GPU
 Hardware acceleration with option `--gpu` is basically possible. 
  - GPU support works best with Xwin in Cygwin (option `--xwin`). NVIDIA cards are supported, too.
@@ -42,4 +39,4 @@ Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/is
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
 
 ## Constraints
-Not all x11docker options are implemented on MS Windows. E. g. `--webcam` and `--printer` do not work.
+Not all x11docker options are implemented on MS Windows. E. g. `--webcam` and `--printer` do not work. Also there is no sound support.
