@@ -13,6 +13,8 @@ Although it basically works, x11docker misses some features available on Linux a
 curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker | sudo bash -s -- --update-master
 ```
 
+**Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2.
+
 ## X server
 x11docker needs an X server on MS Windows.
  - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.   
@@ -39,4 +41,4 @@ Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/is
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
 
 ## Constraints
-Not all x11docker options are implemented on MS Windows. E. g. `--webcam` and `--printer` do not work. Also there is no sound support.
+Not all x11docker options are implemented on MS Windows. E. g. `--webcam`, `--pulseaudio` and `--printer` do not work. 
