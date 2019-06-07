@@ -14,7 +14,10 @@ To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installa
  ```
 
 **Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2. Compare [ticket #165](https://github.com/mviereck/x11docker/issues/165).
-Run e.g. `runx x11docker x11docker/check`
+Run e.g. 
+```
+runx -- x11docker x11docker/check
+```
 ## X server
 x11docker needs an X server on MS Windows.
  - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.   
