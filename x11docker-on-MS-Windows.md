@@ -38,9 +38,7 @@ Compare [this X server/GPU check table](https://github.com/mviereck/x11docker/is
 Not all x11docker options are implemented on MS Windows. E. g. `--webcam`, `--pulseaudio` and `--printer` do not work. 
 
 ## Troubleshooting
- - There seems to be an issue with X cookie authentication with VcXsrv. Compare [#160](https://github.com/mviereck/x11docker/issues/160). As a workaround you can run with disabled authentication using option `--no-auth`. However, that is less secure and is not a solution. Please report in the bug ticket if your system is affected, too.
- - There seems to be an issue with `--pulseaudio`. Compare [#161](https://github.com/mviereck/x11docker/issues/161).
- - If running in Powershell fails, compare [#157](https://github.com/mviereck/x11docker/issues/157).
+ - x11docker on Windows is currently under review and got several changes and fixes in the unreleased master branch. Please use the latest master version along with [`runx`](https://github.com/mviereck/x11docker/issues/165) for now until a new release is published.
  - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at issue ticket [#104](https://github.com/mviereck/x11docker/issues/104).
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
