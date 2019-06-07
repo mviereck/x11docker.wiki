@@ -1,20 +1,20 @@
 # x11docker on MS Windows
 x11docker can run natively on MS Windows electively in one of:
+ - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
  - [Cygwin](https://www.cygwin.com/) 
  - [MSYS2](https://www.msys2.org/)
- - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
-   - PowerShell: If you have a working WSL, you can run x11docker in PowerShell. `cd` into the directory containing the x11docker script and run e.g. `bash x11docker --desktop x11docker/lxde`.
 
 Although it basically works, x11docker misses some features available on Linux and cannot be guaranteed to be as reliable as on Linux. However, running in a Linux VM instead of running natively on Windows is fully supported.
 
- - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation).
-   - NOTE: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) with latest x11docker release for WSL with `sudo`. Try instead:
-```
-curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker | sudo bash -s -- --update-master
-```
+## Installation
+To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation).
+ - **Note**: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) with latest x11docker release for WSL with `sudo`. Try instead:
+ ```
+ curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker | sudo bash -s -- --update-master
+ ```
 
-**Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2.
-
+**Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2. Compare [ticket #165](https://github.com/mviereck/x11docker/issues/165).
+Run e.g. `runx x11docker x11docker/check`
 ## X server
 x11docker needs an X server on MS Windows.
  - Install X server [`VcXsrv`](https://sourceforge.net/projects/vcxsrv/) on Windows into `C:/Program Files/VcXsrv`.   
