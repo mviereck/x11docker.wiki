@@ -1,7 +1,7 @@
 # How to connect container to DBus from host
-Normally there are two DBus daemons running on host system. One is the system daemon, the other one is the user session daemon. For most use cases you will need the user session daemon, but not the system daemon.
+Normally there are two DBus daemons running on the host system. One is the system daemon, the other one is the user session daemon. For most use cases you will need the user session daemon, but not the system daemon.
  - x11docker provides access to host DBus user session daemon with option `--hostdbus`. For security reasons, rather use options `--dbus` or `--dbus-system` to run DBus inside of container without being conneced to the host. 
- - To just run a DBus user daemon in container without x11docker use `dbus-launch` or `dbus-run-session` to run the image command.
+ - To just run a DBus user daemon in container without x11docker and without being connected to the host, use `dbus-launch` or `dbus-run-session` to run the image command.
 
 ## DBus user session daemon
 The DBus user session daemon can have a real or an [abstract unix socket](https://unix.stackexchange.com/questions/206386/what-does-the-symbol-denote-in-the-beginning-of-a-unix-domain-socket-path-in-l). Check the output of `echo $DBUS_SESSION_BUS_ADDRESS`. 
