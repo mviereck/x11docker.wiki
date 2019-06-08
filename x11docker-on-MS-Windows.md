@@ -8,12 +8,12 @@ Although it basically works, x11docker misses some features available on Linux a
 
 ## Installation
 To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation).
- - **Note**: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) with latest x11docker release for WSL with `sudo`. Try instead:
+ - **Note**: The described "shortest way" [fails](https://github.com/mviereck/x11docker/issues/153) with latest x11docker release for WSL with `sudo`. Install the master version instead:
  ```
  curl -fsSL https://raw.githubusercontent.com/mviereck/x11docker/master/x11docker | sudo bash -s -- --update-master
  ```
 
-**Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2. Compare [ticket #165](https://github.com/mviereck/x11docker/issues/165).
+ - **Note**: Upcoming x11docker release v6.0.0 (currently in master branch) will depend on [runx](https://github.com/mviereck/runx) to run in WSL or MSYS2. Compare [ticket #165](https://github.com/mviereck/x11docker/issues/165).
 Run e.g. 
 ```
 runx -- x11docker x11docker/check
