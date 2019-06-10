@@ -29,6 +29,8 @@ This wiki provides some additional information.
  - [How to connect docker container to DBus from host.](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
 
 ### Publications related to x11docker
+#### Citeable paper at JOSS
+[![DOI](http://joss.theoj.org/papers/10.21105/joss.01349/status.svg)](https://doi.org/10.21105/joss.01349)
 #### Blog posts
  - Steve Jordahl: 
    - [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
@@ -38,6 +40,4 @@ This wiki provides some additional information.
  - Sandro Keil:
    - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
  - TechUpBusiness: 
-   - [Running GUI apps securely in docker](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
-#### Citeable paper at JOSS
-[![DOI](http://joss.theoj.org/papers/10.21105/joss.01349/status.svg)](https://doi.org/10.21105/joss.01349)
+   - [Running GUI apps securely in docker.](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
