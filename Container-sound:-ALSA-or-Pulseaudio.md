@@ -1,17 +1,17 @@
 # ALSA or Pulseaudio sound in docker container
 This page describes three possible ways how to set up sound for docker containers without x11docker.
-Most common is the easy ALSA setup. A bit more advanced, but better integrating in most desktop environments is a setup with Pulseaudio.
+Most common is the easy ALSA setup. A bit more advanced, but with better integration in most desktop environments is a setup with Pulseaudio.
 
 Pulseaudio can be provided with shared unix sockets or with a TCP connection.
-Both ways need Pulseaudio server on host and Pulseaudio client library (debian: `libpulse0`) in image. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`.
+Both ways need Pulseaudio server on host and Pulseaudio client library (Debian: `libpulse0`) in image. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`.
 
 ## ALSA
 For ALSA sound just share sound devices with `--device /dev/snd`. You would not need the more advanced Pulseaudio setup, but will have trouble if more than one application tries to access the sound hardware. x11docker provides this setup with option `--alsa`.
  - If you can't hear sound, you might need to set environment variable `--env ALSA_CARD=Generic` or another card name that shows up in `aplay -l`.
  - To check ALSA sound in container, install `alsa-utils` in image and run `speaker-test`:
-```
-docker run --rm --device /dev/snd alsaimage speaker-test
-```
+   ```
+   docker run --rm --device /dev/snd ALSAIMAGE speaker-test
+   ```
  - Applications that only support Pulseaudio can be fooled with [apulse](https://github.com/i-rinat/apulse). Example: `apulse firefox` sets up a fake Pulseaudio environment, but forwards the sound signals to ALSA.
 
 ## Pulseaudio with shared socket
