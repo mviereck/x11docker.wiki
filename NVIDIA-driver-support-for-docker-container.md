@@ -79,7 +79,8 @@ exit 0
 ```
 
 ## NVIDIA/nvidia-docker images
-If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker option `--runtime=nvidia`. Example:
+If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker option `--runtime=nvidia`. Compare [README.md: Container runtime](https://github.com/mviereck/x11docker#container-runtime).
+Example:
 ```
 x11docker --gpu --runtime=nvidia -- nvidia/cuda nvidia-smi
 ```
