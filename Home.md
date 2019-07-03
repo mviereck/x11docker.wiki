@@ -11,6 +11,7 @@ This wiki provides some additional information.
 ### Special setups with x11docker
  - [Installation on MS Windows](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows).
  - [NVIDIA driver in docker container.](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
+ - [Display manager entry for x11docker](https://github.com/mviereck/x11docker/wiki/Display-manager-entry-for-x11docker)
  - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
  - Remote access:
    - [SSH access to GUI containers.](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) Detachable setup possible with `xpra`.
