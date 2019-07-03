@@ -24,6 +24,7 @@ This is the recommended setup.
    #! /bin/bash
    x11docker --xorg --desktop --gpu --vt=7 x11docker/xfce
    ```
+   Note: It makes sense to specify the desired tty/vt with `--vt=7` or another vt number. You can switch between different ttys with `CTRL+SHIFT+F1..F12`.
  - [Allow unprivileged users to run `Xorg`](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg).
 
 ## Setup with option `--hostdisplay`
