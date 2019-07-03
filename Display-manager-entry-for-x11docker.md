@@ -28,7 +28,7 @@ This is the recommended setup.
 
 ## Setup with option `--hostdisplay`
 This setup is discouraged because it degrades container isolation due to limitations of option `--hostdisplay`.
-This is the recommended setup.
+
  - Create a file in `/usr/share/xsessions`, e.g. `/usr/share/xsessions/x11docker-xfce` with this content:
    ```
    [Desktop Entry]
