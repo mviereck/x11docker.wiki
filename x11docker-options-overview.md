@@ -39,8 +39,9 @@ Dependencies on host:
   It will check for them on startup and show messages if some are missing.
   Core list of recommended packages:
    * Recommended to allow security and convenience:
-       X servers: Xephyr xpra nxagent (on Windows: VcXsrv or Xwin)
+       X servers: Xephyr xpra nxagent
        X tools:   xauth xclip xrandr xhost xinit
+       On MS Windows also install runx:  https://github.com/mviereck/runx
    * Advanced GPU support: weston Xwayland xpra xdotool
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
 
@@ -63,11 +64,15 @@ Basic settings: (especially influencing auto choosing X server)
                        on host and OpenGL/Mesa in image.
                        For closed source nvidia drivers regard terminal output.
                        Degrades container isolation. Container access to GPU.
- -w, --wm [=COMMAND]   Use host window manager COMMAND for single applications
-                       in nested X server options like --xephyr.
-                       Without COMMAND autodetect a host window manager.
-                       To set default autodetected window manager:
-                           update-alternatives --config x-window-manager
+ -w, --wm [=ARG]       Provide a window manager for container applications
+                       for nested X server options like --xephyr.
+                       If available, image x11docker/openbox will be used,
+                       otherwise x11docker looks for a host window manager.
+                       Possible ARG:
+                         host: Enforce autodetection of a host window manager.
+                         COMMAND: COMMAND can be a desired host window manager.
+                         IMAGE: IMAGE can be a local docker image with a WM.
+                         none: Run without a window manager. Same as --desktop.
 
 Shared folders:
  -m, --home            Share a host folder ~/.local/share/x11docker/imagename
@@ -157,8 +162,7 @@ Special X server options:
                        Output of environment variables on stdout. (--showenv)
                        Along with option --gpu an invisible setup with Weston,
                        Xwayland and xdotool is used (instead of Xdummy or Xvfb).
-     --xwin            X server for Windows to run with Cygwin/X.
-     --vcxsrv          X server for Windows to run with MSYS2, Cygwin or WSL.
+     --xwin            X server to run in Cygwin/X on MS Windows.
 
 Wayland without X:
  -W, --wayland         Automatically set up a Wayland environment.
@@ -174,29 +178,29 @@ X and Wayland appearance options:
      --border[=COLOR]  Draw a colored border in windows from --xpra[-xwayland].
                        Optional COLOR can be e.g. 'orange' or '#F00'. Thickness
                        can be specified, too, e.g. 'red,3'. Default: 'blue,1'
+     --dpi N           dpi value (dots per inch) to submit to clients.
+                       Influences font size of some applications.
  -f, --fullscreen      Run in fullscreen mode.
-     --size XxY        Screen size of new X server (e.g. 800x600).
      --scale N         Scale/zoom factor N for xpra, Xorg or Weston.
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
+     --size XxY        Screen size of new X server (e.g. 800x600).
+     --output-count N  Multiple virtual monitors for Weston, KWin or Xephyr.
      --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270.  (flipped means mirrored)
-     --dpi N           dpi value (dots per inch) to submit to clients.
-                       Influences font size of some applications.
-     --output-count N  Multiple virtual monitors for Weston, KWin or Xephyr.
      --xfishtank       Show fish tank on new X server.
 
-X and Wayland configuration:
-     --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
-                       (Use with care. '--xhost +' allows access for everyone).
-     --no-auth         Allow access to X for everyone. Security risk!
+X and Wayland special configuration:
      --display N       Use display number N for new X server.
-     --vt N            Use vt / tty N (regarded by --xorg only).
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
+     --no-auth         Allow access to X for everyone. Security risk!
+     --vt N            Use vt / tty N (regarded by --xorg only).
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
+     --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
+                       (Use with care. '--xhost +' allows access for everyone).
 
 User settings:
      --sudouser        Allow su and sudo for container user. Use with care,
@@ -208,7 +212,7 @@ User settings:
                        Special case: --user=RETAIN keeps image user settings.
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
-     --group-add GROUP Additional group GROUP for container user.
+     --group-add GROUP Add container user to group GROUP.
 
 Init system and DBus daemon:
      --init[=INITSYSTEM]  Run an init system as PID 1 in container. Solves the
@@ -218,11 +222,11 @@ Init system and DBus daemon:
                        Special: systemd, sysvinit, runit, openrc, s6-overlay.
                        The special init systems include option --dbus-system.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
-                       used with --dbus-system or init options.
- -b, --dbus            Run DBus user session daemon for image command.
+                       used with --dbus-system or special --init options.
+     --dbus            Run DBus user session daemon for image command.
      --dbus-system     Run DBus system daemon in container (includes --dbus).
                        Rather use one of --init=systemd|openrc|sysvinit|runit
-     --hostdbus        Connect to DBus session from host.
+     --hostdbus        Connect to DBus user session from host.
 
 Container capabilities:
   Custom capabilities can be added with --cap-add=CAP after  --
@@ -261,6 +265,6 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
 
-x11docker version: 5.6.0
+x11docker version: 6.0.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
