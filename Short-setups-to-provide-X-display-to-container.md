@@ -174,4 +174,4 @@ rm -Rf $Cachefolder
 ## MS Windows
 x11docker uses [VcXsrv](https://sourceforge.net/projects/vcxsrv/) to provide an X display. Some day I'll write a short how-to on how to connect to VcXsrv with X over IP without x11docker.
 ## macOS
-A [blogpost](https://cntnr.io/running-guis-with-docker-on-mac-os-x-a14df6a76efc) about providing [XQuartz](https://www.xquartz.org/) to docker containers. I did not test it, just proving this link as a pointer to a possible solution.
+A [blogpost](https://cntnr.io/running-guis-with-docker-on-mac-os-x-a14df6a76efc) about providing [XQuartz](https://www.xquartz.org/) to docker containers. I did not test it, just providing this link as a pointer to a possible solution.
