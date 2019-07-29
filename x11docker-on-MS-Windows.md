@@ -9,20 +9,24 @@ x11docker on MS Windows provides basic functionality, but misses some features a
 ## Installation
  - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation). 
    - For the [shortest way](https://github.com/mviereck/x11docker#shortest-way-for-first-installation) you might need to install `curl` first.
+ - Provide an X server to allow graphical Linux applications.
 
-## X server
+### X server
 x11docker needs an X server on MS Windows.
  - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer.
+   Run x11docker with e.g.
+   ```
+   x11docker x11docker/check
+   ```
  - In WSL and MSYS2 you need [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv or XWin.
-
-Run x11docker with e.g.
-```
-runx -- x11docker x11docker/check
-```
+   Run x11docker with e.g.
+   ```
+   runx -- x11docker x11docker/check
+   ```
 
 ## Troubleshooting
- - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at issue ticket [#104](https://github.com/mviereck/x11docker/issues/104).
- - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` one time to fix it.
+ - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at ticket [#104](https://github.com/mviereck/x11docker/issues/104).
+ - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` once to fix it.
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
-   If everything starts up without an obvious error, but no application window appears, have a look at issue ticket [#108](https://github.com/mviereck/x11docker/issues/108).
+   If everything starts up without an obvious error, but no application window appears, have a look at ticket [#108](https://github.com/mviereck/x11docker/issues/108).
    ![Firewall](https://user-images.githubusercontent.com/6628437/52170408-c86a0d00-2749-11e9-8b73-ebc8801c3353.png)
