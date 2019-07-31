@@ -1,6 +1,12 @@
 # Hardware accelerated graphics with GPU access for docker container
 x11docker allows hardware acceleration for docker containers with option `--gpu`. This wiki page gives some insights to allow custom setups without x11docker.
 
+## Groups `video` and `render`
+If you run with an unprivileged user in container, add him to groups `video` and `render` to allow access to the files in `/dev/dri`:
+```
+--group-add video --group-add render
+```
+
 ## Hardware acceleration with open source drivers (MESA)
 ### Share `/dev/dri`
 GPU devices on linux are stored in `/dev/dri`.
