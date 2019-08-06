@@ -2,7 +2,7 @@
 This is similar to x11docker option `--hostdisplay`:
  - Share access to host X server with environment variable `DISPLAY` and X unix socket in `/tmp/.X11-unix`. 
  - Allow access with `xhost` for current local user and create a similar container user.
- - Allow shared memory with `--ipc=host` to avoid RAM access failures and rendering glitches due to X extension `MIT-SHM`.
+ - Allow shared memory with `--ipc=host` to avoid RAM access failures and rendering glitches due to X extension `MIT-SHM`. (If you configure your host X server to run without extension `MIT-SHM`, you can drop `--ipc=host`.)
  - Create container user similar to host user to avoid root in container with `--user $(id -u):$(id -g)`.
  - Drop all capabilities with `--cap-drop=ALL --security-opt=no-new-privileges` to improve container security.
  - **Warning:** This nice short solution has the disadvantage of breaking container isolation. X security leaks like keylogging and remote host control can be abused by container applications.
