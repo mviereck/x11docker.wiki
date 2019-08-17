@@ -7,7 +7,7 @@ Init systems `runit`, `openrc` and `sysvinit` degrade container isolation a bit.
  - Look at [Dependencies in image](https://github.com/mviereck/x11docker/wiki/dependencies#dependencies-in-image) for `--init=systemd|sysvinit|openrc|runit`.
 
  - A few applications depend on DBus in container. A user session daemon only can be started with `--dbus` independend from `--init`. A DBus system daemon is started along with `--init=systemd|openrc|runit|sysvinit`.
- - A few applications depend on `systemd-logind` that is only available with [systemd](#systemd). A possible replacement is [elogind](#elogind) started with one of `--init=openrc|runit|sysvinit` or `--dbus-system`.
+ - A few applications depend on `systemd-logind` that is only available with [systemd](#systemd). A possible replacement is [elogind](#elogind) started with one of `--init=openrc|runit|sysvinit`.
 
 ### tini
 `--init`, `--init=tini`: Default of x11docker. 
