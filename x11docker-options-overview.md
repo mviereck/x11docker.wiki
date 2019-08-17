@@ -1,29 +1,32 @@
 ```
-x11docker: Run GUI applications and desktop environments in docker.
+x11docker: Run GUI applications and desktop environments in Docker containers.
 
 Usage:
-To run a docker image on a new X server:
+To run a Docker container on a new X server:
+  x11docker IMAGE
   x11docker [OPTIONS] IMAGE [COMMAND]
   x11docker [OPTIONS] -- IMAGE [COMMAND [ARG1 ARG2 ...]]
   x11docker [OPTIONS] -- DOCKER_RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
 To run a host application on a new X server:
   x11docker [OPTIONS] --exe COMMAND
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
-To run only a new empty X server:
+To run only an empty new X server:
   x11docker [OPTIONS] --xonly
+  
+x11docker always runs a fresh container from image and discards it afterwards.
 
 Optional features:
   * GPU hardware accelerated graphics
-  * Sound with pulseaudio r ALSA
+  * Sound with pulseaudio or ALSA
   * Clipboard sharing
   * Printer access
   * Webcam access
-  * Persistent home folders
+  * Persistent home folder
   * Wayland support
   * Language locale creation
   * Several init systems in container
   * DBus in container
-  * Supports a set of different container runtimes
+  * Support of different container runtimes
 Focus on security:
   * Avoids X security leaks using additional X servers.
   * Container user is same as host user to avoid root in container.
@@ -35,39 +38,36 @@ Unrestricted container setup is possible with --cap-default and/or --user=root
 
 Dependencies on host:
   For core functionality x11docker only needs bash, docker and an X server.
-  Depending on chosen options x11docker needs some packages to be installed.
-  It will check for them on startup and show messages if some are missing.
-  Core list of recommended packages:
+  Depending on chosen options x11docker might need some additional tools.
+  It checks for them on startup and shows messages if some are missing.
+  Core list of recommended tools:
    * Recommended to allow security and convenience:
        X servers: Xephyr xpra nxagent
        X tools:   xauth xclip xrandr xhost xinit
-       On MS Windows also install runx:  https://github.com/mviereck/runx
    * Advanced GPU support: weston Xwayland xpra xdotool
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
 
 Dependencies in image:
   No dependencies in image except for a few feature options. Most important:
-   --gpu:  OpenGL packages, often already installed as package dependencies.
+   --gpu:  OpenGL/MESA packages, collected often in 'mesa-utils' package.
    --pulseaudio: Needs pulseaudio on host and pulseaudio client libs in image.
    --printer: Needs cups on host and cups client libs in image.
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
+  
    
-Options:
-     --help            display this message and exit.
- -e, --exe             execute host application on new X server (no docker).
-     --xonly           only create empty X server.
+Options: (short options do not accept arguments)
+     --help            Display this message and exit.
+ -e, --exe             Execute host application instead of docker command.
+     --xonly           Only create empty X server.
 
-Basic settings: (especially influencing auto choosing X server)
+Basic settings: (especially influencing automatical choice of X server)
  -d, --desktop         Indicate desktop environment in image.
- -g, --gpu             Hardware accelerated OpenGL rendering. Shares files in
-                       /dev/dri. Works best with open source drivers installed
-                       on host and OpenGL/Mesa in image.
+ -g, --gpu             GPU access for hardware accelerated OpenGL rendering. 
+                       Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
-                       Degrades container isolation. Container access to GPU.
- -w, --wm [=ARG]       Provide a window manager for container applications
-                       for nested X server options like --xephyr.
-                       If available, image x11docker/openbox will be used,
-                       otherwise x11docker looks for a host window manager.
+ -w, --wm [=ARG]       Provide a window manager to container applications.
+                       If available, image x11docker/openbox will be used.
+                       Otherwise x11docker looks for a host window manager.
                        Possible ARG:
                          host: Enforce autodetection of a host window manager.
                          COMMAND: COMMAND can be a desired host window manager.
@@ -75,30 +75,29 @@ Basic settings: (especially influencing auto choosing X server)
                          none: Run without a window manager. Same as --desktop.
 
 Shared folders:
- -m, --home            Share a host folder ~/.local/share/x11docker/imagename
+ -m, --home [=DIR]     Share a host folder ~/.local/share/x11docker/IMAGENAME
                        as home folder in container to store persistent data.
-                       ~/.local/share/x11docker has a softlink to ~/x11docker
-     --homedir DIR     Specify custom host folder DIR for option --home.
+                       ~/.local/share/x11docker has a softlink to ~/x11docker.
+                       Optionally specify another host folder DIR.
      --homebasedir DIR Custom base folder for option --home.
-                       (Compare --cachebasedir below).
+                       (Compare --cachebasedir below.)
      --share PATH      Share host file or folder PATH. Read-only with PATH:ro
                        Device files in /dev can be shared, too.
 
-Clipboard, sound, printer, language:
- -c, --clipboard       Share clipboard between X servers.
- -p, --pulseaudio [=MODE]  Sound with pulseaudio. Degrades isolation.
-                       Needs 'pulseaudio' on host and in image.
-                       Optional arg MODE can be 'socket' (default) or 'tcp'.
-     --alsa [=CARDNAME]   Sound with ALSA. Shares devices in /dev/snd. You can
-                       define a desired sound card with CARDNAME.
-                       Get a list of available sound cards with: aplay -l
-                       Degrades isolation, container access to sound hardware.
-     --lang [=LOCALE]  Set language variable LANG=LOCALE in container.
+Host integration:
+ -c, --clipboard       Share clipboard. Graphical clips with --xpra only.
+ -p, --pulseaudio [=MODE]  Sound with pulseaudio. Needs 'pulseaudio' on host
+                       and in image. Optional arg MODE can be 'socket' or 'tcp'.
+     --alsa [=CARDNAME]   Sound with ALSA. You can define a desired sound card
+                       with CARDNAME. List of available sound cards: aplay -l
+ -l, --lang [=LOCALE]  Set language variable LANG=LOCALE in container.
                        Without LOCALE host variable --lang=$LANG is used.
                        If LOCALE is missing in image, x11docker generates it
-                       with 'localedef' in container (needs 'locale' package).
+                       with 'localedef' in container (needs 'locales' package).
                        LOCALE can be e.g. ru, en, de, zh_CN, cz, fr, fr_BE.
-     --printer         Share host printers through CUPS server.
+ -P, --printer [=MODE] Share host printers through CUPS server.
+                       Optional MODE can be 'socket' or 'tcp'. Default: socket
+     --sharessh        Share SSH agent authentication socket from host.
      --webcam          Share host webcam device files.
 
 Special options:
@@ -108,6 +107,8 @@ Special options:
      --name NAME       Specify container name NAME.
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --enforce-i       Run x11docker in interactive bash mode to allow tty 
+                       access. Can help to run weston-launch on special systems.
      --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
                        ask: Ask in terminal, timeout after 60s (default).
                        yes: Allow docker pull (default for --pull).
@@ -124,7 +125,6 @@ Special options:
                          crun:         Fast replacement for runc written in C.
                          nvidia:       Runtime for nvidia/nvidia-docker images.
                          kata-runtime: Runtime using a qemu VM.
-     --sharessh        Share SSH agent authentication socket from host.
      --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
                        For custom access to new X server. Get environment with:
                          read xenv < <(x11docker --showenv [...])
@@ -148,7 +148,7 @@ X server options:
  -h, --hostdisplay     Share host display :0. Quite bad container isolation!
                        Least overhead of all X server options.
                        Some apps may fail due to restricted untrusted cookies.
-                       Remove restrictions by the way with option --clipboard.
+                       Remove restrictions with option --clipboard.
  -x, --xorg            Core Xorg server. Runs ootb from console.
                        Switch tty with <CTRL><ALT><F1>....<F12>.
 
@@ -175,7 +175,7 @@ Wayland without X:
  -H, --hostwayland     Share host Wayland without X for pure Wayland apps.
 
 X and Wayland appearance options:
-     --border[=COLOR]  Draw a colored border in windows from --xpra[-xwayland].
+     --border [=COLOR] Draw a colored border in windows from --xpra[-xwayland].
                        Optional COLOR can be e.g. 'orange' or '#F00'. Thickness
                        can be specified, too, e.g. 'red,3'. Default: 'blue,1'
      --dpi N           dpi value (dots per inch) to submit to clients.
@@ -190,9 +190,10 @@ X and Wayland appearance options:
      --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270.  (flipped means mirrored)
-     --xfishtank       Show fish tank on new X server.
+ -F, --xfishtank       Show fish tank on new X server.
 
 X and Wayland special configuration:
+     --clean-xhost     Disable xhost access policies on host display.
      --display N       Use display number N for new X server.
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
@@ -214,18 +215,17 @@ User settings:
                        result of $(logname). (x11docker must run as root).
      --group-add GROUP Add container user to group GROUP.
 
-Init system and DBus daemon:
-     --init[=INITSYSTEM]  Run an init system as PID 1 in container. Solves the
+Init system, elogind and DBus daemon:
+     --init [=INITSYSTEM] Run an init system as PID 1 in container. Solves the
                        zombie reaping issue. INITSYSTEM can be:
                          tini: Default. Mostly present as docker-init on host.
                          none: No init system, image command will be PID 1.
-                       Special: systemd, sysvinit, runit, openrc, s6-overlay.
-                       The special init systems include option --dbus-system.
+                       Others: systemd, sysvinit, runit, openrc, s6-overlay.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
-                       used with --dbus-system or special --init options.
+                       used with one of --init=openrc|runit|sysvinit
      --dbus            Run DBus user session daemon for image command.
-     --dbus-system     Run DBus system daemon in container (includes --dbus).
-                       Rather use one of --init=systemd|openrc|sysvinit|runit
+                       To also run a DBus system daemon in container, 
+                       use one of --init=systemd|openrc|runit|sysvinit
      --hostdbus        Connect to DBus user session from host.
 
 Container capabilities:
@@ -236,13 +236,12 @@ Container capabilities:
                        Severe reduction of container isolation! Shares
                        host interprocess communication and shared memory.
                        Allows MIT-SHM extension of X servers.
-     --hostnet         Set docker run option --net=host, disables network
+     --hostnet         Set docker run option --network=host. Disables network
                        namespacing. Severe reduction of container isolation!
-                       Shares host network stack.
-     --limit[=FACTOR]  Limit CPU and RAM usage of container to 
+     --limit [=FACTOR] Limit CPU and RAM usage of container to 
                        currently free RAM x FACTOR and available CPUs x FACTOR.
                        Allowed range is 0 < FACTOR <= 1. 
-                       Default without argument FACTOR is 0.5
+                       Default for --limit without argument FACTOR: 0.5
 
 Miscellaneous:
      --launcher        Create application launcher on desktop and exit. 
@@ -251,11 +250,12 @@ Miscellaneous:
      --cachebasedir DIR   Custom base folder for cache files.
      --license         Show license of x11docker (MIT) and exit.
      --cleanup         Clean up orphaned containers and cache files.
+                       Terminates currently running x11docker containers, too.
 
 Verbosity options:
- -v, --verbose [=c]    Be verbose. Output of logfile on stderr.
-                       Optional argument '=c' generates colored output. 
- -D, --debug           Debug mode: Show some debug output.
+ -v, --verbose         Be verbose. Output of x11docker.log on stderr.
+ -V                    Be verbose with colored output. 
+ -D, --debug           Debug mode: Show some less verbose debug output.
  -q, --quiet           Suppress x11docker terminal messages.
 
 Installation options (need root permissions):
@@ -264,7 +264,8 @@ Installation options (need root permissions):
      --update          Download and install latest release from github.
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
+                       Preserves ~/.local/share/x11docker from option --home.
 
-x11docker version: 6.0.0
+x11docker version: 6.2.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
