@@ -42,10 +42,6 @@ chmod +x tini-static
 ### No init system
 `--init=none`: Does not run any init system in container. Image command will be PID 1.
 
-## DBus
-
-A few application depend on DBus and/or a specific init system. It is possible to run DBus system daemon in container directly with option `--dbus-system`. Due to some issues it is preferred to use one of the init systems `systemd`, `runit`, `openrc` or `sysvinit` instead to start DBus automatically. Compare [README.md: DBus](https://github.com/mviereck/x11docker#dbus).
-
 ## elogind
 `elogind` is not an init system, but allows to run applications without `systemd` that otherwise would depend on `systemd-logind`. 
  - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit` and with option `--dbus-system`. 
