@@ -30,6 +30,11 @@ x11docker needs an X server on MS Windows.
    ```
 
 ## Troubleshooting
+ - Docker might be configured not to allow sharing files from drive `C:` or other Windows partitions.
+   - Change docker settings to [allow access to drive `C:`](https://rominirani.com/docker-on-windows-mounting-host-directories-d96f3f056a2c) (or another partition specified with `--cachebasedir` or `--homebasedir`). 
+     - x11docker creates cache files on drive `C:` that it shares with the container. You can specify another cache path with e.g. `--cachebasedir=D:/x11docker/cache`.
+     - Same issue might occur with option `--home`. You can specify another home base folder with e.g. `--homebasedir=D:/x11docker/home`.
+ ![image](https://miro.medium.com/max/700/1*8z5yjgdt6QynG8dR-Y9DpA.png)
  - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at ticket [#104](https://github.com/mviereck/x11docker/issues/104).
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` once to fix it.
  - Firewall settings in Windows can cause issues for container applications accessing the X server. 
