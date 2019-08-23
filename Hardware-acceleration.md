@@ -1,4 +1,4 @@
-# Hardware accelerated graphics with GPU access for docker container
+# GPU access for docker containers
 x11docker allows hardware acceleration for docker containers with option `--gpu`. This wiki page gives some insights to allow custom setups without x11docker.
 
 ## Groups `video` and `render`
@@ -28,16 +28,16 @@ The free driver for NVIDIA graphics cards is `nouveau`. With `nouveau` driver fo
 
 Closed source non-free proprietary `nvidia-driver` needs a quite customized and non-portable setup.
 
-To ease things, x11docker allows automated install of nvidia driver in containers. Follow instructions given by x11docker terminal output or look at [x11docker wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container).
+For use of x11docker with proprietary nvidia driver look at [x11docker wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container).
 
-For a setup without automated install by x11docker, you have two possibilities:
+For a setup without x11docker, you have two possibilities:
  - Either follow the instructions from [nvidia/nvidia-docker](https://github.com/NVIDIA/nvidia-docker) for a setup allowing docker run option `--runtime=nvidia`. You will be bound to base images provided by NVIDIA.
- - Or install the driver matching your host driver version in image. The image will not be portable anymore.
-
-### Install NVIDIA driver in image
- - Find out installed driver version in `/proc/driver/nvidia/version`. 
- - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `kmod`.
-   - Alternatively try with NVIDIA driver package from image base system if it provides one.
- - [Script to automatically build an NVIDIA base image matching the driver on host](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#nvidia-base-image).
+ - Or install the driver matching your host driver version in image. The image will not be portable anymore. 
+   - You can use this [Script to automatically build an NVIDIA base image matching the driver on host](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#nvidia-base-image).
+ - To manually build a base image:
+   - Find out installed driver version in `/proc/driver/nvidia/version`. 
+   - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `kmod`.
+    - Alternatively try with NVIDIA driver package from image base system if it provides one.
 ### Share `/dev/nvidia*` with container
-Share all files matching `/dev/nvidia*` with docker run option `--device`. Share `/dev/dri` and `/dev/vga_arbiter`, too.
+To use a custom base image, share all files matching `/dev/nvidia*` with docker run option `--device`. Share `/dev/dri` and `/dev/vga_arbiter`, too. Add container user to groups `video` and `render`
+ with `--group-add video --group-add render`.
