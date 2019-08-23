@@ -30,7 +30,9 @@ Closed source non-free proprietary `nvidia-driver` needs a quite customized and 
 
 To ease things, x11docker allows automated install of nvidia driver in containers. Follow instructions given by x11docker terminal output or look at [x11docker wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container).
 
-For a setup without automated install by x11docker, you need to install the driver matching your host driver version in image. The image will not be portable anymore.
+For a setup without automated install by x11docker, you have two possibilities:
+ - Either follow the instructions from [nvidia/nvidia-docker](https://github.com/NVIDIA/nvidia-docker) for a setup allowing docker run option `--runtime=nvidia`. You will be bound to base images provided by NVIDIA.
+ - Or install the driver matching your host driver version in image. The image will not be portable anymore.
 
 ### Install NVIDIA driver in image
  - Find out installed driver version in `/proc/driver/nvidia/version`. 
