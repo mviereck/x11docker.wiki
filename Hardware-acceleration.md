@@ -33,7 +33,7 @@ For use of x11docker with proprietary nvidia driver look at [x11docker wiki: NVI
 For a setup without x11docker, you have two possibilities:
  - Either follow the instructions from [nvidia/nvidia-docker](https://github.com/NVIDIA/nvidia-docker) for a setup allowing docker run option `--runtime=nvidia`. You will be bound to base images provided by NVIDIA.
  - Or install the driver matching your host driver version in image. The image will not be portable anymore. 
-   - You can use this [Script to automatically build an NVIDIA base image matching the driver on host](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#nvidia-base-image).
+   - You can use this [Script to automatically build an NVIDIA base image matching the driver on host](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#nvidia-driver-base-image).
  - To manually build a base image:
    - Find out installed driver version in `/proc/driver/nvidia/version`. 
    - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `kmod`.
