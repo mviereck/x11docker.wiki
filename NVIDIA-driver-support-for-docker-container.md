@@ -75,6 +75,12 @@ echo "Successfully created $Imagename"
 rm -R "$Tmpdir"
 exit 0
 ```
+Create your own images basing upon this new image `x11docker/nvidia-base`. Example:
+```
+FROM x11docker/nvidia-base
+RUN apt-get update && apt-get install -y xterm
+CMD xterm
+```
 
 ## NVIDIA/nvidia-docker images
 If your host system is configured for [NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker), you can use the according images with x11docker option `--runtime=nvidia`. Compare [README.md: Container runtime](https://github.com/mviereck/x11docker#container-runtime).
