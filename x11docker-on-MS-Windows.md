@@ -12,8 +12,8 @@ x11docker on MS Windows provides basic functionality, but misses some features a
  - Provide an X server to allow graphical Linux applications.
 
 ### X server
-x11docker needs an X server on MS Windows.
- - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer. Example:
+x11docker needs an X server on MS Windows. The X server can bei either XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
+ - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer. That provides X server XWin. Example:
    ```
    x11docker x11docker/check
    ```
