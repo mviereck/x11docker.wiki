@@ -29,20 +29,23 @@ echo $Xenv
 
 # start xpra server with new environment variables.
 # (replace "start" with "start-desktop" to forward a desktop environment)
-env $Xenv xpra start :30 --use-display --start-via-proxy=no
+env $Xenv xpra start :30 --use-display --start-via-proxy=no --daemon=no
 ```
  - Client setup:
 ```
 # Attach xpra client over SSH to xpra server
-xpra attach ssh:$HOSTNAME:30     # replace $HOSTNAME with IP or host name of ssh server
+xpra attach ssh://SERVERIP/30     # replace SERVERIP with IP or host name of ssh server
+
+# You can add the user name, too:
+xpra attach ssh://USERNAME@SERVERIP/30
 ```
 You can detach the SSH connection and attach later again without terminating the container application:
 ```
-xpra detach ssh:$HOSTNAME:30
+xpra detach ssh://SERVERIP/30
 ```
 You can stop xpra server without terminating x11docker:
 ```
-xpra stop ssh:$HOSTNAME:30
+xpra stop ssh://SERVERIP/30
 ```
 ## SSH with xpra, second example
 A script entirely executed on client. (It will ask three times for ssh password, may be solved more nicely).
@@ -63,7 +66,7 @@ Newdisplay=$(sh -c "export $Xenv ; echo \$DISPLAY")
 ssh $HOSTNAME -- env $Xenv xpra start $Newdisplay --use-display --start-via-proxy=no
 
 # start local xpra client
-xpra attach ssh:$HOSTNAME$Newdisplay
+xpra attach ssh://$HOSTNAME/$Newdisplay
 ```
 ## SSH with xpra, annotations
  - Warning: don't try this on localhost due to an xpra memory bug in xpra versions <v2.4.
