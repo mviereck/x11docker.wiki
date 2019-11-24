@@ -17,27 +17,31 @@ SSH setup with xpra allows detaching and reattaching to a remote session.
 Example for an SSH setup with xpra:
  - Server setup:
 ```
-# run invisible Xvfb X server with display number :30.
-# catch X environment with 'read < <(...)' construct.
-# docker container runs on invisible new display.
-read Xenv < <(x11docker --xvfb --display=30 --showenv x11docker/lxde pcmanfm)
+# Run invisible Xvfb X server with display number :30.
+# Catches X environment with 'read < <(...)' construct.
+# Docker container runs on invisible Xvfb display.
+# (for X server options other than --xvfb or --xdummy also add options --showenv and --xtest).
+
+read Xenv < <(x11docker --xvfb --display=30 x11docker/lxde pcmanfm)
 
 # Output of new X environment, just for info
-echo $Xenv
-# You can drop `--display=30` in command above if you provide DISPLAY
-# from this output to following xpra commands instead of :30
+# (You can drop `--display=30` in command above if you provide DISPLAY
+# from this output to following xpra commands instead of :30)
 
-# start xpra server with new environment variables.
-# (replace "start" with "start-desktop" to forward a desktop environment)
+echo $Xenv
+
+# Start xpra server with new environment variables.
+# (Replace "start" with "start-desktop" to forward a desktop environment)
+
 env $Xenv xpra start :30 --use-display --start-via-proxy=no --daemon=no
 ```
  - Client setup:
 ```
-# Attach xpra client over SSH to xpra server
-xpra attach ssh://SERVERIP/30     # replace SERVERIP with IP or host name of ssh server
+# Attach xpra client over SSH to xpra server.
+# Replace SERVERIP with IP or host name of ssh server.
+# You might need to specify a user name in the form USER@SERVERIP
 
-# You can add the user name, too:
-xpra attach ssh://USERNAME@SERVERIP/30
+xpra attach ssh://SERVERIP/30
 ```
 You can detach the SSH connection and attach later again without terminating the container application:
 ```
@@ -56,7 +60,8 @@ HOSTNAME=localhost                         # Change to desired server address
 IMAGECOMMAND="x11docker/lxde lxterminal"   # Change to desired image name and command
 
 # Runs x11docker on remote server. Reads new X environment variables from its output.
-read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb --showenv $IMAGECOMMAND)
+# (for X server options other than --xvfb or --xdummy add options --showenv --xtest).
+read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb $IMAGECOMMAND)
 
 # extract DISPLAY from new X environment
 Newdisplay=$(sh -c "export $Xenv ; echo \$DISPLAY")
@@ -69,5 +74,5 @@ ssh $HOSTNAME -- env $Xenv xpra start $Newdisplay --use-display --start-via-prox
 xpra attach ssh://$HOSTNAME/$Newdisplay
 ```
 ## SSH with xpra, annotations
- - Warning: don't try this on localhost due to an xpra memory bug in xpra versions <v2.4.
+ - If you have xpra version <2.4, don't try this on localhost due to an xpra memory bug.
  - If your client does have a big display resolution or a multimonitor setup, xpra may scale up the size of forwarded windows. Check output of `xrandr | grep current` or xpra client output for your client display resolution. It may be e.g. `2084x768`. Add `--size 2048x768` to `x11docker --xvfb [...]` command to get a matching server display size.
