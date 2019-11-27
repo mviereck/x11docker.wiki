@@ -1,7 +1,7 @@
 # `docker build` with interactive GUI
 
 Some applications need some interaction during installation.
-Often it is possible to avoid this with command line options.
+Often it is possible to avoid this with command line options or with tools like `yes` and `expect`.
 In cases where this is not possible, x11docker allows to run an interactive GUI during `docker build`.
 Example:
  - Dockerfile needs line `ARG DISPLAY`:
