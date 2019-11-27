@@ -18,6 +18,8 @@
 
 [NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
 
+[Interactive `docker build`](https://github.com/mviereck/x11docker/wiki/docker-build-with-interactive-GUI)
+
 [Display manager entry](https://github.com/mviereck/x11docker/wiki/Display-manager-entry-for-x11docker)
 
 [Access new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
