@@ -19,6 +19,6 @@ $ x11docker --xephyr --xoverip --no-auth --display=30 --xhost +
 ```
 docker build --build-arg DISPLAY=172.17.0.1:30 [...]
 ```
- - Run your desired commands in the `xterm` window visible in X server Xephyr.
+ - Run your desired commands in the `xterm` window visible in X server Xephyr. Close `xterm` window or type `exit` when you are done.
 
 ![screenshot]( https://raw.githubusercontent.com/mviereck/x11docker/screenshots/screenshot-dockerbuild.png)
