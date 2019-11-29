@@ -41,5 +41,7 @@ This wiki provides some additional information.
    - [Headless VirtualBox in a Docker Container.](https://www.cbtechinc.com/headless-virtualbox-docker/)
  - Sandro Keil:
    - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
+ - Denise Ratasich:
+   - [ROS with Docker](https://tuw-cpsg.github.io/tutorials/docker-ros/)
  - TechUpBusiness: 
    - [Running GUI apps securely in docker.](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
