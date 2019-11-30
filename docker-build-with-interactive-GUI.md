@@ -12,12 +12,12 @@ RUN xterm
 ```
  - Run an X server and note the shown `DISPLAY` variable. Here it is `DISPLAY=172.17.0.1:30`:
 ```
-$ x11docker --xephyr --xoverip --no-auth --display=30 --xhost +
+$ x11docker --xephyr --xoverip --no-auth --display=30
  DISPLAY=172.17.0.1:30 XDG_RUNTIME_DIR=/run/user/1000
 ```
- - Build the docker image and provide `DISPLAY`:
+ - Build the docker image and provide `DISPLAY`. The X access also needs `--network=host`.
 ```
-docker build --build-arg DISPLAY=172.17.0.1:30 [...]
+docker build --build-arg DISPLAY=172.17.0.1:30 --network=host [...]
 ```
  - Run your desired commands in the `xterm` window visible in X server Xephyr. Close `xterm` window or type `exit` when you are done.
 
