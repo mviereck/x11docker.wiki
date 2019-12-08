@@ -33,8 +33,7 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--weston` | `weston` | X | X | X |
 | `--kwin` | `kwin_wayland` | X | X | X |
 | `--hostwayland` | - | - | X | - |
-| `--vcxsrv` | [VcXsrv](https://sourceforge.net/projects/vcxsrv/) (MS Windows only) | - | - | - |
-| `--xwin` | `xinit` in Cygwin (MS Windows only) | - | - | - |
+| `--xwin` | `xinit` and `xauth` in Cygwin (MS Windows only) | - | - | - |
 
 # Description
 
@@ -56,7 +55,6 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--weston` | - | X | X | - |
 | `--kwin` | - | X | X | - |
 | `--hostwayland` | X | - | X | - |
-| `--vcxsrv` | X | X | X | X |
 | `--xwin` | X | X | X | X |
 
 ## Description of X server options
@@ -74,7 +72,6 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--kwin-xwayland` | Like `--weston-xwayland`, but uses KWin instead of Weston. <br> Runs in X, in Wayland and from console. |
 | `--xwayland` | Core Xwayland needs a Wayland environment to run in. <br> Fullscreen display can be moved around with `[META][LMB]`. |
 | `--xdummy` `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). <br> Output of environment variables on stdout (`--showenv`). <br>With option `--gpu` a setup with Weston, Xwayland and xdotool is used (instead of Xdummy or Xvfb) and runs on X only. |
-| `--vcxsrv` | X server [VcXsrv](https://sourceforge.net/projects/vcxsrv/) for MS Windows. Can be used for MSYS2, Cygwin and WSL. |
 | `--xwin` | X server Xwin for MS Windows. Can be used in Cygwin/X. |
 | `--tty` | Run without X or Wayland. |
 
