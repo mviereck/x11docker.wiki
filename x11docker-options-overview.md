@@ -75,12 +75,11 @@ Basic settings: (especially influencing automatical choice of X server)
                          none: Run without a window manager. Same as --desktop.
 
 Shared folders:
- -m, --home [=DIR]     Share a host folder ~/.local/share/x11docker/IMAGENAME
-                       as home folder in container to store persistent data.
-                       ~/.local/share/x11docker has a softlink to ~/x11docker.
+ -m, --home [=DIR]     Share a host folder as home folder in container to store
+                       persistent data. Uses ~/.local/share/x11docker/IMAGENAME.
                        Optionally specify another host folder DIR.
-     --homebasedir DIR Custom base folder for option --home.
-                       (Compare --cachebasedir below.)
+                       ( ~/.local/share/x11docker has a softlink to ~/x11docker.
+                        Use --homebasedir to change the base storage folder.)
      --share PATH      Share host file or folder PATH. Read-only with PATH:ro
                        Device files in /dev can be shared, too.
 
@@ -99,39 +98,6 @@ Host integration:
                        Optional MODE can be 'socket' or 'tcp'. Default: socket
      --sharessh        Share SSH agent authentication socket from host.
      --webcam          Share host webcam device files.
-
-Special options:
-     --env VAR=value   Set custom environment variable VAR=value
-                       Special use case for user shell: '--env SHELL=/bin/sh'
- -i, --interactive     Run with an interactive tty to allow shell commands.
-     --name NAME       Specify container name NAME.
-     --no-internet     Disable internet access for container.
-     --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
-     --enforce-i       Run x11docker in interactive bash mode to allow tty 
-                       access. Can help to run weston-launch on special systems.
-     --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
-                       ask: Ask in terminal, timeout after 60s (default).
-                       yes: Allow docker pull (default for --pull).
-                       no: Do not run or ask for 'docker pull'
-                       always: Always run 'docker pull'. Download only if
-                       newer image is available. Allows sort of auto-update.
-     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
-                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
-                         pkexec beesu none
-     --runfromhost CMD Run host command CMD on new X server (you may need & ).
-     --runasroot CMD   Run command CMD as root in container on startup.
-     --runtime RUNTIME Specify docker runtime. Known by x11docker:
-                         runc:         Docker default runtime.
-                         crun:         Fast replacement for runc written in C.
-                         nvidia:       Runtime for nvidia/nvidia-docker images.
-                         kata-runtime: Runtime using a qemu VM.
-     --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
-                       For custom access to new X server. Get environment with:
-                         read xenv < <(x11docker --showenv [...])
-     --showid          Echo container ID on stdout.
-     --showpid1        Echo host PID of container PID 1 on stdout.
-     --stdin           Forward stdin of x11docker to image command.
-     --workdir DIR     Set working directory DIR.
 
 X server options:
      --auto            Auto choose X server (default).
@@ -153,21 +119,20 @@ X server options:
                        Switch tty with <CTRL><ALT><F1>....<F12>.
 
 Special X server options:
- -t, --tty             TTY only. Do not provide any X or Wayland server.
      --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
- -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
+ -t, --tty             TTY only. Do not provide any X or Wayland server.
      --xdummy          Invisible X server using dummy video driver.
      --xvfb            Invisible X server using Xvfb.
                        --xdummy and --xvfb can be used for custom  VNC access.
                        Output of environment variables on stdout. (--showenv)
                        Along with option --gpu an invisible setup with Weston,
                        Xwayland and xdotool is used (instead of Xdummy or Xvfb).
+ -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
      --xwin            X server to run in Cygwin/X on MS Windows.
 
-Wayland without X:
+Wayland instead of X:
  -W, --wayland         Automatically set up a Wayland environment.
                        Chooses one of following options and regards --desktop.
-                       Sets some Wayland environment variables.
  -T, --weston          Weston without X for pure Wayland applications.
                        Runs in X, in Wayland or from console.
  -K, --kwin            KWin without X for pure Wayland applications.
@@ -185,6 +150,7 @@ X and Wayland appearance options:
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
+                       Odd resolutions with --xorg might need --scale=1.
      --size XxY        Screen size of new X server (e.g. 800x600).
      --output-count N  Multiple virtual monitors for Weston, KWin or Xephyr.
      --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
@@ -202,6 +168,40 @@ X and Wayland special configuration:
      --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
      --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
                        (Use with care. '--xhost +' allows access for everyone).
+     --xoverip         Connect to X over TCP network. For special setups only.
+                       Only supported by a subset of X server options.
+     --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
+                       --xpra, --xvfb and --xdummy, no for other X servers.
+                       Needed to allow custom access with xpra. 
+
+Special options:
+     --env VAR=value   Set custom environment variable VAR=value
+                       Special use case for user shell: '--env SHELL=/bin/sh'
+ -i, --interactive     Run with an interactive tty to allow shell commands.
+     --name NAME       Specify container name NAME.
+     --no-internet     Disable internet access for container.
+     --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
+     --enforce-i       Run x11docker in interactive bash mode to allow tty 
+                       access. Can help to run weston-launch on special systems.
+     --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
+                       ask: Ask in terminal, timeout after 60s (default).
+                       yes: Allow docker pull (default for --pull).
+                       no: Do not run or ask for 'docker pull'
+                       always: Always run 'docker pull'. Download only if
+                       newer image is available. Allows sort of auto-update.
+     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
+                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
+                         pkexec beesu none
+     --runfromhost CMD Run host command CMD on new X server (you may need & ).
+     --runasroot CMD   Run command CMD as root in container on startup.
+                       Caution: Runs with --privileged host access.
+     --runtime RUNTIME Specify docker runtime. Known by x11docker:
+                         runc:         Docker default runtime.
+                         crun:         Fast replacement for runc written in C.
+                         nvidia:       Runtime for nvidia/nvidia-docker images.
+                         kata-runtime: Runtime using a qemu VM.
+     --stdin           Forward stdin of x11docker to container command.
+     --workdir DIR     Set working directory DIR.
 
 User settings:
      --sudouser        Allow su and sudo for container user. Use with care,
@@ -219,20 +219,23 @@ Init system, elogind and DBus daemon:
      --init [=INITSYSTEM] Run an init system as PID 1 in container. Solves the
                        zombie reaping issue. INITSYSTEM can be:
                          tini: Default. Mostly present as docker-init on host.
-                         none: No init system, image command will be PID 1.
+                         none: No init system, container command will be PID 1.
                        Others: systemd, sysvinit, runit, openrc, s6-overlay.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
                        used with one of --init=openrc|runit|sysvinit
-     --dbus            Run DBus user session daemon for image command.
-                       To also run a DBus system daemon in container, 
-                       use one of --init=systemd|openrc|runit|sysvinit
+     --dbus [=system]  Run DBus user session daemon for container command.
+                       With argument 'system' also run a DBus system daemon. 
+                       (Rather use one of --init=systemd|openrc|runit|sysvinit
+                        to run the DBus system daemon.)
      --hostdbus        Connect to DBus user session from host.
 
 Container capabilities:
+  In most setups x11docker sets --cap-drop=ALL --security-opt=no-new-privileges
+  and shows warnings if doing otherwise.
   Custom capabilities can be added with --cap-add=CAP after  --
-     --cap-default     Allow default docker container capabilities and
-                       disable container security hardening of x11docker.
-     --hostipc         Sets docker option --ipc=host, disables IPC namespacing.
+     --cap-default     Allow default docker container capabilities.
+                       Includes --newprivileges=yes. Discouraged.
+     --hostipc         Sets docker option --ipc=host. Disables IPC namespacing.
                        Severe reduction of container isolation! Shares
                        host interprocess communication and shared memory.
                        Allows MIT-SHM extension of X servers.
@@ -242,20 +245,34 @@ Container capabilities:
                        currently free RAM x FACTOR and available CPUs x FACTOR.
                        Allowed range is 0 < FACTOR <= 1. 
                        Default for --limit without argument FACTOR: 0.5
+     --newprivileges [=yes|no|auto]  Set or unset docker run option 
+                       --security-opt=no-new-privileges. Default with no
+                       argument is 'yes'. Default for most cases is 'no'.
 
 Miscellaneous:
      --launcher        Create application launcher on desktop and exit. 
                        You can move the created .desktop file to 
                        ~/.local/share/applications to get a menu entry.
-     --cachebasedir DIR   Custom base folder for cache files.
+     --cachebasedir DIR  Custom base folder for cache files.
+     --homebasedir DIR   Custom base folder for option --home.
      --license         Show license of x11docker (MIT) and exit.
      --cleanup         Clean up orphaned containers and cache files.
                        Terminates currently running x11docker containers, too.
+     
+Output of parseable information on stdout:
+  Get output with e.g.:  read id < <(x11docker --showid x11docker/check)
+     --showenv         Echo new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
+                       For custom access to new X server. Get environment with:
+                         read xenv < <(x11docker --showenv [...])
+     --showid          Echo container ID on stdout.
+     --showinfofile    Echo path to internal x11docker info storage file.
+     --showpid1        Echo host PID of container PID 1 on stdout.
 
 Verbosity options:
  -v, --verbose         Be verbose. Output of x11docker.log on stderr.
  -V                    Be verbose with colored output. 
- -D, --debug           Debug mode: Show some less verbose debug output.
+ -D, --debug           Debug mode: Show some less verbose debug output
+                       and enable rigorous error control.
  -q, --quiet           Suppress x11docker terminal messages.
 
 Installation options (need root permissions):
@@ -265,7 +282,13 @@ Installation options (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system.
                        Preserves ~/.local/share/x11docker from option --home.
+                       
+Exit codes:
+  0:     Success
+  64:    x11docker error
+  130:   Terminated by ctrl-c
+  other: Exit code of command in container
 
-x11docker version: 6.2.0
+x11docker version: 6.5.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
