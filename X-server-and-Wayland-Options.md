@@ -19,12 +19,12 @@ For package names in several distributions look at [Dependencies - Table of all 
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
 | --- | --- | :---: | :---: | :---: |
-| `--xpra` | `xpra` | X | X <br>(xpra>v3.0) | - |
+| `--xpra` | `xpra` | X | X <br>(`xpra`>v3.0) | - |
 | `--xephyr` | `Xephyr`| X | - | - |
 | `--nxagent` | `nxagent`| X | - | - |
 | `--hostdisplay` | - | X | - | - |
 | `--xorg` | `Xorg`| [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | X |
-| `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | X | - | - |
+| `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | X | X <br>(`xpra`>v3.0) | - |
 | `--weston-xwayland` | `weston` `Xwayland` | X | X | X |
 | `--kwin-xwayland` | `kwin_wayland` `Xwayland` | X | X | X |
 | `--xwayland` | `Xwayland` | - | X | - |
