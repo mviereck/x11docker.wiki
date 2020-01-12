@@ -19,7 +19,7 @@ For package names in several distributions look at [Dependencies - Table of all 
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
 | --- | --- | :---: | :---: | :---: |
-| `--xpra` | `xpra` | X | X (<v3.0) | - |
+| `--xpra` | `xpra` | X | X <br>(xpra>v3.0) | - |
 | `--xephyr` | `Xephyr`| X | - | - |
 | `--nxagent` | `nxagent`| X | - | - |
 | `--hostdisplay` | - | X | - | - |
