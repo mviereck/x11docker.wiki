@@ -1,6 +1,7 @@
 # x11docker on MS Windows
 x11docker can run natively on MS Windows electively in one of:
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
+   - x11docker is supposed to work in WSL2, too. This is barely tested yet. Feedback is appreciated whether it works or fails.
  - [Cygwin](https://www.cygwin.com/) 
  - [MSYS2](https://www.msys2.org/)
 
