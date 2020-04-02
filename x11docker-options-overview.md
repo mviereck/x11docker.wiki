@@ -176,8 +176,8 @@ X and Wayland special configuration:
 
 Special options:
      --env VAR=value   Set custom environment variable VAR=value
-                       Special use case for user shell: '--env SHELL=/bin/sh'
  -i, --interactive     Run with an interactive tty to allow shell commands.
+     --mobyvm          Use MobyVM (for WSL2 only that defaults to linux docker).
      --name NAME       Specify container name NAME.
      --no-internet     Disable internet access for container.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
@@ -200,6 +200,7 @@ Special options:
                          crun:         Fast replacement for runc written in C.
                          nvidia:       Runtime for nvidia/nvidia-docker images.
                          kata-runtime: Runtime using a qemu VM.
+     --shell SHELL     Set preferred user shell. Example: --shell=/bin/zsh
      --stdin           Forward stdin of x11docker to container command.
      --workdir DIR     Set working directory DIR.
 
@@ -250,14 +251,19 @@ Container capabilities:
                        argument is 'yes'. Default for most cases is 'no'.
 
 Miscellaneous:
+     --cleanup         Clean up orphaned containers and cache files.
+                       Terminates currently running x11docker containers, too.
+     --cachebasedir DIR  Custom base folder for cache files.
+     --homebasedir DIR   Custom base folder for option --home.
      --launcher        Create application launcher on desktop and exit. 
                        You can move the created .desktop file to 
                        ~/.local/share/applications to get a menu entry.
-     --cachebasedir DIR  Custom base folder for cache files.
-     --homebasedir DIR   Custom base folder for option --home.
      --license         Show license of x11docker (MIT) and exit.
-     --cleanup         Clean up orphaned containers and cache files.
-                       Terminates currently running x11docker containers, too.
+     --preset FILE     Read a set of predefined options stored in file FILE.
+                       FILE is searched in directory /etc/x11docker/preset,
+                       in directory ~/.config/x11docker/preset or absolute.
+                       Multiple lines in FILE are allowed.
+                       Comment lines must begin with #
      
 Output of parseable information on stdout:
   Get output with e.g.:  read id < <(x11docker --showid x11docker/check)
@@ -289,6 +295,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.5.0
+x11docker version: 6.6.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
