@@ -1,11 +1,12 @@
 # x11docker on MS Windows
 x11docker can run natively on MS Windows electively in one of:
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
-   - x11docker is supposed to work in WSL2, too. This is barely tested yet. Feedback is appreciated whether it works or fails. Please use latest master version for test runs.
+   - x11docker is supposed to run in WSL2, too. This is barely tested yet. Feedback is appreciated whether it works or fails. 
+   - In WSL2 x11docker defaults to use a native Docker installation within WSL2. To use the Docker-for-win MobyVM instead, add option `--mobyvm`.
  - [Cygwin](https://www.cygwin.com/) 
  - [MSYS2](https://www.msys2.org/)
 
-x11docker on MS Windows provides basic functionality, but misses some features available on Linux. E. g. `--webcam`, `--pulseaudio` and `--printer` do not work. However, running in a Linux VM instead of running natively on Windows is fully supported.
+x11docker on MS Windows provides basic functionality, but misses some features available on Linux. For example,  options `--webcam`, `--pulseaudio` and `--printer` do not work. However, running in a Linux VM instead of running directly on MS Windows is fully supported.
 
 ## Installation
  - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation). 
@@ -14,21 +15,11 @@ x11docker on MS Windows provides basic functionality, but misses some features a
 
 ### X server
 x11docker needs an X server on MS Windows. The X server can bei either XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
- - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer. That provides X server XWin. Example:
-   ```
-   x11docker x11docker/check
-   ```
- - In WSL you need [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv or XWin. Example:
-   ```
-   runx -- x11docker x11docker/check
-   ```
- - In MSYS2 you need [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv. 
-   - In MSYS2 only X server VcXsrv is supported by `runx`. XWin is not supported.
+ - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer. That provides X server XWin. 
+ - In WSL and WSL2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv or XWin.
+ - In MSYS2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv.
+   - In MSYS2 only X server VcXsrv is supported by `runx`. XWin is not supported in MSYS2.
    - Usage in MSYS2 is discouraged because X server access can not be restricted with an authentication cookie.
-   - Example:
-   ```
-   runx --no-auth -- x11docker x11docker/check
-   ```
 
 ## Troubleshooting
  - Docker might be configured not to allow sharing files from drive `C:` or other Windows partitions.
