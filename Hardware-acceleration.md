@@ -1,5 +1,7 @@
 # GPU access for docker containers
-x11docker allows hardware acceleration for docker containers with option `--gpu`. This wiki page gives some insights to allow custom setups without x11docker.
+x11docker allows hardware acceleration for docker containers with option `--gpu`. This wiki page gives some insights to allow custom setups without x11docker. 
+ - Note that only two X servers support GPU acceleration: `Xorg` and `Xwayland`. Others like `Xephyr`, `nxagent` or `Xvfb` only support software rendering. 
+ - Wayland compositors like `weston` support GPU acceleration even in nested window mode.
 
 ## Groups `video` and `render`
 If you run with an unprivileged user in container, add him to groups `video` and `render` to allow access to the files in `/dev/dri`:
