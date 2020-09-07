@@ -41,6 +41,7 @@ This wiki provides some additional information.
    - [Headless VirtualBox in a Docker Container.](https://www.cbtechinc.com/headless-virtualbox-docker/)
  - Sandro Keil:
    - [Dockerize desktop apps with NVIDIA GPU and audio support.](https://sandro-keil.de/blog/dockerize-desktop-apps-with-nvidia-gpu-audio-support/)
+   - [Dockerized desktop apps - Development with GIT, PhpStorm and Postman](https://sandro-keil.de/blog/dockerized-desktop-apps-phpstorm-git-postman-xdebug-remote-debugging/)
  - Denise Ratasich:
    - [ROS with Docker](https://tuw-cpsg.github.io/tutorials/docker-ros/)
  - TechUpBusiness: 
