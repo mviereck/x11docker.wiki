@@ -9,11 +9,12 @@ This wiki provides some additional information.
  - [Option `--init`: Init system in container.](https://github.com/mviereck/x11docker/wiki/Init-systems) (tini, systemd, SysVinit, runit, OpenRC, s6-overlay and elogind)
 
 ### Special setups with x11docker
- - [Installation on MS Windows](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows).
+ - [Installation on MS Windows.](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows)
  - [NVIDIA driver in docker container.](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
- - [`docker build` with interactive GUI](https://github.com/mviereck/x11docker/wiki/docker-build-with-interactive-GUI).
+ - [`docker build` with interactive GUI.](https://github.com/mviereck/x11docker/wiki/docker-build-with-interactive-GUI)
  - [Display manager entry for x11docker.](https://github.com/mviereck/x11docker/wiki/Display-manager-entry-for-x11docker)
  - [Custom access to new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
+ - [Multiarch setups with QEMU.](https://github.com/mviereck/x11docker/wiki/Multiarch-setups-with-QEMU)
  - Remote access:
    - [SSH access to GUI containers.](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) Detachable setup possible with `xpra`.
    - [HTML5 web applications in browser.](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5)
