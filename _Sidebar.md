@@ -1,7 +1,7 @@
 ### Basics
 [Wiki home page](https://github.com/mviereck/x11docker/wiki)
 
-[Output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview).
+[Output of `x11docker --help`](https://github.com/mviereck/x11docker/wiki/x11docker-options-overview)
 
 [Dependencies](https://github.com/mviereck/x11docker/wiki/dependencies)
 
@@ -22,7 +22,9 @@
 
 [Display manager entry](https://github.com/mviereck/x11docker/wiki/Display-manager-entry-for-x11docker)
 
-[Access new X server.](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
+[Access new X server](https://github.com/mviereck/x11docker/wiki/Custom-access-to-new-X-server)
+
+[Multiarch setups](https://github.com/mviereck/x11docker/wiki/Multiarch-setups-with-QEMU)
 
 [SSH access](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH)
 
