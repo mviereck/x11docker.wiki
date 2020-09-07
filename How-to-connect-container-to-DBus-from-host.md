@@ -24,3 +24,6 @@ The DBus user session daemon can have a real or an [abstract unix socket](https:
 
 ## DBus system daemon
 Share DBus system daemon with `--volume /run/dbus/system_bus_socket:/run/dbus/system_bus_socket`.
+
+## Connect to avahi daemon from host
+@syncplz figured out how to [connect to avahi daemon from host](https://github.com/mviereck/x11docker/issues/271).
