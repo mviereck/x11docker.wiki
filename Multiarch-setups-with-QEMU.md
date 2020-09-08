@@ -18,7 +18,7 @@ Possibilities:
 
 [QEMU](https://www.qemu.org/) allows executing foreign architectures through dynamic translation of the instructions. Combining QEMU and Docker, it is possible to execute containers for e.g. ARM on AMD64, or vice versa. Find detailed explanations, utilities and examples at [dbhi/qus](https://github.com/dbhi/qus). Moreover, as a reference, in [dbhi/docker](https://github.com/dbhi/docker) images from *qus* are used to build and publish [multi-arch](https://docs.docker.com/search/?q=multi-arch) images/manifests in an AMD64 only CI service.
 
-A shortcut to allow multiple archtitectures is `docker run --rm --privileged aptman/qus -s -- -p`. 
+A shortcut to allow multiple archtitectures without installing QEMU on host is `docker run --rm --privileged aptman/qus -s -- -p`. 
 This container adds some QEMU features to the host kernel. Technically, it uses a shell script to register `binfmt` interpreters based on the magic strings from QEMU, and point them to QEMU user static binaries. After executing that command, any foreign binary can be used on the host as long as it is statically built, or foreign dependencies exist. Precisely, using foreign containers avoids installing cross-platform toolchains.
 
 It is mostly meant for CI and for development purposes. On the one hand, using this approach allows to build, test and publish multi-arch images/manifests using regular amd64 only CI services (such as GitHub Actions or Travis CI). On the other hand, it allows developing and testing applications for embedded devices (say SBCs or SoCs with FPGA) from amd64 workstations. 
@@ -27,4 +27,5 @@ For example, binaries built and tested in arm32v7/ubuntu containers can be deplo
 
 ## buildx
 
-(to be filled)
+With [buildx](https://docs.docker.com/buildx/working-with-buildx/) the same Dockerfile can be used to produce in parallel images which can execute on different hardware architecture. `buildx` requires an installation of QEMU and some experimental features of Docker build. The result is a set of comparable Docker images, which run on different hardware and produce identical effects. An introduction is given in [Artur Klauser: Building Multi-Architecture Docker Images With Buildx](https://medium.com/@artur.klauser/building-multi-architecture-docker-images-with-buildx-27d80f7e2408).
+Basically `buildx` allows to automate multiple architecture builds and manifest generation in one command.
