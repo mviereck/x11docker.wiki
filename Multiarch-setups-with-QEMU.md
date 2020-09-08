@@ -33,5 +33,6 @@ It is mostly meant for CI and for development purposes. On the one hand, using t
 
 ### buildx
 
-With [buildx](https://docs.docker.com/buildx/working-with-buildx/) the same Dockerfile can be used to produce in parallel images which can execute on different hardware architecture. `buildx` requires either an installation of QEMU or [`dbhi/qus`](#dbhi-us). The result is a set of comparable Docker images, which run on different hardware and produce identical effects. An introduction is given in [Artur Klauser: Building Multi-Architecture Docker Images With Buildx](https://medium.com/@artur.klauser/building-multi-architecture-docker-images-with-buildx-27d80f7e2408).
+With [buildx](https://docs.docker.com/buildx/working-with-buildx/) the same Dockerfile can be used to produce in parallel images which can execute on different hardware architecture. `buildx` requires either an installation of QEMU or [`dbhi/qus`](#dbhi-us). The result is a set of comparable Docker images, which run on different hardware and produce identical effects. 
+An introduction is given in [Artur Klauser: Building Multi-Architecture Docker Images With Buildx](https://medium.com/@artur.klauser/building-multi-architecture-docker-images-with-buildx-27d80f7e2408).
 Basically `buildx` allows to automate multiple architecture builds and manifest generation in one command.
