@@ -4,8 +4,10 @@ By default Docker can only run images that have the same architecture as the hos
 Most widespread are amd64 images running on amd64 hosts.
 With a regular setup it is not possible to run e.g. images with an arm/aarch64 architecture on amd64.
 
-However, with some setup it is possible to run arm/aarch64 images on amd64 and vice versa. Same goes for some other architectures.
+ - You can check the image architecture with `docker inspect --format {{.Architecture}} IMAGENAME`.
+ - You can check the host architecture with `uname -m`.
 
+However, with some setup it is possible to run arm/aarch64 images on amd64 and vice versa. Same goes for some other architectures.
 This is out of scope for x11docker that just want to provide an X server and some extra features, but of interest for multi-arch GUI development with the help of x11docker. x11docker itself does not care for the architecture, this is up to Docker and its configuration. [List of architectures supported by Docker.](https://github.com/docker-library/official-images#architectures-other-than-amd64)
 
 Possibilities:
