@@ -22,9 +22,9 @@ QEMU is installed and enabled in [Docker Desktop](https://www.docker.com/product
 
 ### dbhi/qus
 
-The main usage of dbhi/qus is to avoid installing a full QEMU package through package managers. It allows registering the foreign architectures you need, and no more. Any regular install would setup all the foreign architectures by default.
+The main usage of `dbhi/qus` is to avoid installing a full QEMU package through package managers. It allows registering the foreign architectures you need, and no more. Any regular install would setup all the foreign architectures by default.
 
-A shortcut to allow multiple archtitectures without installing QEMU on host is `docker run --rm --privileged aptman/qus -s -- -p`. 
+A shortcut to allow multiple architectures without installing QEMU on host is `docker run --rm --privileged aptman/qus -s -- -p`. 
 This container adds some QEMU features to the host kernel. Technically, it uses a shell script to register `binfmt` interpreters based on the magic strings from QEMU, and point them to QEMU user static binaries. After executing that command, any foreign binary can be used on the host as long as it is statically built, or foreign dependencies exist. Precisely, using foreign containers avoids installing cross-platform toolchains.
 
 Find detailed explanations, utilities and examples at [dbhi/qus](https://github.com/dbhi/qus). Moreover, as a reference, in [dbhi/docker](https://github.com/dbhi/docker) images from *qus* are used to build and publish [multi-arch](https://docs.docker.com/search/?q=multi-arch) images/manifests in an AMD64 only CI service.
