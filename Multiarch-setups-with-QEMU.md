@@ -29,7 +29,7 @@ It is mostly meant for CI and for development purposes. On the one hand, using t
 
 For example, binaries built and tested in arm32v7/ubuntu containers can be deployed to PYNQ boards (https://github.com/Xilinx/PYNQ/releases). Such embedded devices are typically slower than workstations, specially for cpu-bound tasks. Hence, even if QEMU introduces a x3-10 execution penalty, development can be faster. Furthermore, using a container is "cleaner" than installing all cross-compilation dependencies on the host. Last, but not least, some of those boards cost >2000€. Hence, the number of devices in the lab (or at home) might be limited.
 
-## buildx
+### buildx
 
 With [buildx](https://docs.docker.com/buildx/working-with-buildx/) the same Dockerfile can be used to produce in parallel images which can execute on different hardware architecture. `buildx` requires either an installation of QEMU or [`dbhi/qus`](#dbhi-us). The result is a set of comparable Docker images, which run on different hardware and produce identical effects. An introduction is given in [Artur Klauser: Building Multi-Architecture Docker Images With Buildx](https://medium.com/@artur.klauser/building-multi-architecture-docker-images-with-buildx-27d80f7e2408).
 Basically `buildx` allows to automate multiple architecture builds and manifest generation in one command.
