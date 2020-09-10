@@ -17,7 +17,7 @@ On MS Windows and on MacOS QEMU is installed and enabled in [Docker Desktop](htt
 
 ### dbhi/qus
 An alternative to the the installation of QEMU on host is [dbhi/qus](https://github.com/dbhi/qus).
-The main usage is to avoid installing a full QEMU package through package managers. It allows registering the foreign architectures you need, and no more. Any regular install would setup all the foreign architectures by default.
+The main usage is to avoid installing a full QEMU package through package managers. It allows registering the foreign architectures that are needed, and no more. Regular installations would setup all the foreign architectures by default.
 
 A shortcut to allow multiple architectures without installing QEMU on host is `docker run --rm --privileged aptman/qus -s -- -p`. 
 
