@@ -9,7 +9,7 @@ Most widespread are amd64 images running on amd64 hosts.
 With the help of [QEMU](https://www.qemu.org/) it is possible to run arm/aarch64 images on amd64 and vice versa. Same goes for some other architectures.
 This is out of scope for x11docker that just want to provide an X server and some extra features, but of interest for multi-arch GUI development with the help of x11docker. x11docker itself does not care for the architecture.
 
-On Debian it is enough to install package `qemu-user-static` to run different architectures. Binaries of other architectures than the host will be executed automatically with QEMU. On other Linux systems it is likely to work similar.
+On Debian it is enough to install package [`qemu-user-static`](https://packages.debian.org/search?keywords=qemu-user-static) to run different architectures. Binaries of other architectures than the host will be executed automatically with QEMU. On other Linux systems it is likely to work similar.
 
 On MS Windows and on MacOS QEMU is installed and enabled in [Docker Desktop](https://www.docker.com/products/docker-desktop) by default. Hence, Windows/MacOS users can execute arm32v7 or arm64v8 images on their amd64 hosts, without any setup. 
 
