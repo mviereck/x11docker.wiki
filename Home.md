@@ -47,3 +47,7 @@ This wiki provides some additional information.
    - [ROS with Docker](https://tuw-cpsg.github.io/tutorials/docker-ros/)
  - TechUpBusiness: 
    - [Running GUI apps securely in docker.](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
+
+#### [xkcd](https://xkcd.com) comics
+##### [Sandboxing cycle](https://xkcd.com/2044/)
+![All I want is a secure system where it's easy to do anything I want. Is that so much to ask?](https://imgs.xkcd.com/comics/sandboxing_cycle.png)
