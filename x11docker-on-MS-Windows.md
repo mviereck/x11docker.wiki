@@ -33,5 +33,12 @@ x11docker needs an X server on MS Windows. The X server can bei either XWin from
    If everything starts up without an obvious error, but no application window appears, have a look at ticket [#108](https://github.com/mviereck/x11docker/issues/108).
    ![Firewall](https://user-images.githubusercontent.com/6628437/52170408-c86a0d00-2749-11e9-8b73-ebc8801c3353.png)
 
- - To fix possible error message `Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.` have a look at ticket [#104](https://github.com/mviereck/x11docker/issues/104).
+ - Sometimes docker fails to start with an error message that it tries to create a shared folder that already exists on host:
+   ```
+   Error response from daemon: error while creating mount source path: mkdir /host_mnt/c: file exists.
+   ```
+   It is a bug of Docker or MS Windows. x11docker cannot do anything about it.
+   Bug reports and workarounds here: https://github.com/docker/for-win/issues/1560 .
+   One promising workaround seems to go into Docker settings and do "Reset credentials" under "Shared Drives", than restart Docker.
+
  - Error messages like `./x11docker: line 2: $'\r': command not found` indicate a wrong line ending conversion from git. Run `dos2unix x11docker` once to fix it.
