@@ -71,7 +71,7 @@ pactl load-module module-native-protocol-tcp  port=34567 auth-ip-acl=$Containeri
 Be aware that the TCP module is loaded *after* container is up and running. It takes a moment until pulseaudio server is available for container applications. If TCP connection fails, check for possible `iptables` and `ufw` settings that might prohibit the connection.
 
 ## Pulseaudio as system wide daemon
-If pulseaudio runs as a system wide daemon, `LC_ALL=C pactl info` shows `Server String: /var/run/pulse/native` and `User Name: pulse`.
+If pulseaudio runs as a system wide daemon on host, `LC_ALL=C pactl info` shows `Server String: /var/run/pulse/native` and `User Name: pulse`.
 Note that such a setup is [discouraged](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/).
  - By default pulseaudio runs under an unprivileged user. 
  - If pulseaudio runs as a system wide daemon, the [TCP](#pulseaudio-over-tcp) setup works. 
