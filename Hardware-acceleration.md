@@ -40,6 +40,6 @@ For a setup without x11docker, you have two possibilities:
    - Find out installed driver version in `/proc/driver/nvidia/version`. 
    - Get matching installer from https://http.download.nvidia.com/XFree86/Linux-x86_64/. Install it in image. It also needs `kmod`.
     - Alternatively try with NVIDIA driver package from image base system if it provides one.
-### Share `/dev/nvidia*` with container
-To use a custom base image, share all files matching `/dev/nvidia*` with docker run option `--device`. Share `/dev/dri` and `/dev/vga_arbiter`, too. Add container user to groups `video` and `render`
+### Share NVIDIA device files with container
+To use a custom base image, share all files matching `/dev/nvidia*`, `/dev/nvhost*` and `/dev/nvmap` with docker run option `--device`. Share `/dev/dri` and `/dev/vga_arbiter`, too. Add container user to groups `video` and `render`
  with `--group-add video --group-add render`.
