@@ -74,7 +74,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
 |`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
-|`--dbus`<br>`--dbus-system`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
+|`--dbus`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
 |`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
 |`--init=sysvinit`|`sysvinit-core`|-|-|-|
 |`--init=openrc`|`sysvinit-core` `openrc`|-|-|`openrc`|
