@@ -23,7 +23,7 @@ Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpy
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
 |Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
 |Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
 |Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
@@ -104,7 +104,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
 |`xdg-desktop-icon`<br>`xdg-icon-resource`|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
-|`xdpyinfo`|`xdpyinfo`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
+|`xdpyinfo`|`x11-utils`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
 |`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
 |`xfishtank`|`xfishtank`|-|-|-|
 |`xhost`|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
