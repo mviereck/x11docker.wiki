@@ -186,8 +186,12 @@ Container user settings:
      --group-add GROUP Add container user to group GROUP.
      --hostuser USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
-     --sudouser        Allow su and sudo for container user. Use with care,
+     --password WORD   Change container user password and exit.
+                       Stored encrypted in ~/.config/x11docker/passwd.
+     --sudouser [=nopasswd] Allow su and sudo for container user. Use with care,
                        severe reduction of default x11docker security!
+                       Optionally passwordless sudo with argument nopasswd.
+                       Default password is 'x11docker'.
      --user N          Create container user N (N=name or N=uid). Default:
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
@@ -303,6 +307,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.7.0
+x11docker version: 6.7.1-beta-5
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
