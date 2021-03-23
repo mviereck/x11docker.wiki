@@ -24,3 +24,13 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
    ```
    docker run --env XAUTHORITY=/mycookie --volume ~/mycookie:/mycookie --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 [...]
    ```
+## xhost
+Exceptions to cookie authentication can be specified with `xhost`.
+ - xhost weakens the X security setup with cookies. Prefer to work with cookies.
+ - Check current xhost access rules with plain `xhost` command.
+ - X authentication can be disabled entirely with `xhost +`. **Don't do that**. No access protection is left, and X can be abused horribly.
+ - X access for single local users can be specified with:
+   - `xhost +SI:localuser:username` (Replace `username` with desired user name).
+   - `xhost "+SI:localuser:#uid"` (Replace `uid` with desired user uid).
+   - This can be revoced with `-` instead of `+`, e.g. `xhost -SI:localuser:username`.
+   - Often seen use case: Allow root access to X: `xhost +SI:localuser:root`
