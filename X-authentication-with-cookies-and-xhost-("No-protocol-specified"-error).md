@@ -1,0 +1,26 @@
+# X authentication
+X servers normally run with enabled cookie authentication (X option `-auth`).
+ - Only clients providing the cookie can access the X server. 
+ - Exceptions from mandatory cookie authentication can be declared with `xhost`.
+ - If an X client is not allowed to access the X server, it throws error `No protocol specified. Unable to init server: Could not connect: Connection refused`.
+## XAUTHORITY
+The path to the cookie is stored in environment variable `XAUTHORITY`. 
+ - Normally the file is `~/.Xauthority` or `$XDG_RUNTIME_DIR/Xauthority`.
+ - The file can contain more than one cookie and for more than one X server.
+ - X clients read this variable and authenticate themselves at the X server with the cookie.
+ - Stored cookies can be seen with `xauth list`.
+## Cookies in a container
+Access to the X server can be done sharing the X unix socket in `/tmp/.X11-unix`, e.g. with `--volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0`.
+The cookie from `XAUTHORITY` cannot be shared immediately but needs some preparation.
+ - Cookies contain a server adress family code. That must be overwritten. A way to go:
+  - Choose a new cookie file name, e.g. `~/mycookie`.
+  - Read the cookie from `XAUTHORITY`, adjust it, and store the result in `~/mycookie`.
+    ```
+    Cookiefile=~/mycookie
+    Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
+    echo $Cookie | xauth -f $Cookiefile nmerge -
+    ```
+ - Share the new cookie with the container and set `XAUTHORITY` accordingly
+   ```
+   docker run --env XAUTHORITY=/mycookie --volume ~/mycookie:/mycookie --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 [...]
+   ```
