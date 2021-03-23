@@ -34,5 +34,5 @@ Exceptions to cookie authentication can be specified with `xhost`.
  - X access for single local users can be specified with:
    - `xhost +SI:localuser:username` (Replace `username` with desired user name).
    - `xhost "+SI:localuser:#uid"` (Replace `uid` with desired user uid).
-   - This can be revoced with `-` instead of `+`, e.g. `xhost -SI:localuser:username`.
+   - This can be revoked with `-` instead of `+`, e.g. `xhost -SI:localuser:username`.
    - Often seen use case: Allow root access to X: `xhost +SI:localuser:root`
