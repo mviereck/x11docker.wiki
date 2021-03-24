@@ -22,6 +22,7 @@ This wiki provides some additional information.
 
 ### Howto's for custom setups without x11docker
  - [How to provide X display to docker containers.](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
+   - [X authentication with cookies and `xhost`](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error))
  - [How to provide Wayland socket to docker container.](https://github.com/mviereck/x11docker/wiki/How-to-provide-Wayland-socket-to-docker-container)
  - [How to improve security of docker containers.](https://github.com/mviereck/x11docker/wiki/Improve-docker-container-security)
    - [How to bypass SELinux restrictions.](https://github.com/mviereck/x11docker/wiki/SELinux)
