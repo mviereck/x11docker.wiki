@@ -36,6 +36,8 @@
 ### Setups without x11docker
 [How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
 
+[X authentication](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error))
+
 [How to provide Wayland](https://github.com/mviereck/x11docker/wiki/How-to-provide-Wayland-socket-to-docker-container)
 
 [How to set up sound](https://github.com/mviereck/x11docker/wiki/Container-sound:-ALSA-or-Pulseaudio)
