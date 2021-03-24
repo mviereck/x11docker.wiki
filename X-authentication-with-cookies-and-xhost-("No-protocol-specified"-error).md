@@ -18,7 +18,7 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
     ```
     Cookiefile=~/mycookie
     Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
-    echo $Cookie | xauth -f $Cookiefile nmerge -
+    echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
     ```
  - Share the new cookie with the container and set `XAUTHORITY` accordingly
    ```
