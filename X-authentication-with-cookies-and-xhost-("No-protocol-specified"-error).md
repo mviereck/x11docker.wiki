@@ -17,17 +17,20 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
   - Choose a new cookie file name, e.g. `~/mycookie`.
   - Read the cookie from `XAUTHORITY`, adjust it, and store the result in `~/mycookie`.
     ```
-    Cookiefile=~/mycookie
+    Cookiefile=~/containercookie
     Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
     echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
     ```
  - Share the new cookie with the container and set `XAUTHORITY` accordingly
    ```
-   docker run --env XAUTHORITY=/mycookie \
-              --volume ~/mycookie:/mycookie \
+   docker run --env XAUTHORITY=/cookie \
+              --volume $Cookiefile:/cookie \
               --env DISPLAY=${DISPLAY} \
-              --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 [...]
+              --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 \
+              --ipc=host \
+              [...]
    ```
+   ( `--ipc=host` is added to avoid `MIT-SHM` issues.)
 ## xhost
 Exceptions to cookie authentication can be specified with `xhost`.
  - xhost weakens the X security setup. Prefer to work with cookies.
