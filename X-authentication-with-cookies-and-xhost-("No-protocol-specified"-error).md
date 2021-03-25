@@ -3,6 +3,7 @@ X servers normally run with enabled cookie authentication (X option `-auth`).
  - Only clients providing the cookie can access the X server. 
  - Exceptions from mandatory cookie authentication can be declared with `xhost`.
  - If an X client is not allowed to access the X server, it throws error `No protocol specified. Unable to init server: Could not connect: Connection refused`.
+   - This is different from error `Cannot open display` that indicates that either variable `DISPLAY` is not set correctly or the X server is not accessible for other reasons.
 ## XAUTHORITY
 The path to the cookie is stored in environment variable `XAUTHORITY`. 
  - Normally the file is `~/.Xauthority` or `$XDG_RUNTIME_DIR/Xauthority`.
@@ -24,6 +25,7 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
    ```
    docker run --env XAUTHORITY=/mycookie \
               --volume ~/mycookie:/mycookie \
+              --env DISPLAY=${DISPLAY} \
               --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 [...]
    ```
 ## xhost
