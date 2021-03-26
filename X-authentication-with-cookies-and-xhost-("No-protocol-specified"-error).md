@@ -26,7 +26,8 @@ Exceptions to cookie authentication can be specified with `xhost`.
 If you want to run your own X server, provide it a cookie generated with `xauth`:
 ```
 Cookiefile=~/mycookie
-Displaynumber=100 
+Displaynumber=100
+touch $Cookiefile
 xauth -f $Cookiefile add :$Displaynumber . $(mcookie)
 ```
 Run an X server with this cookie:
@@ -43,7 +44,8 @@ Additional note: If you want to provide the X server to a container, add option 
 ### Special case: Request cookie from X server
 You can ask a running X server to generate a cookie for you:
 ```
-xauth -f $Cookiefile generate $Displaynumber . trusted timeout 3600
+touch $Cookiefile
+xauth -f $Cookiefile generate :$Displaynumber . trusted timeout 3600
 ```
  - An interesting use case is to replace `trusted` with `untrusted`. That generates a cookie that can be used for untrusted applications. The X server will deny applications that use this cookie some features that could be used for security leaks otherwise.
  - `timeout 3600` means that the cookie must be used from a client within 3600 seconds, otherwise it will be discarded as invalid.
