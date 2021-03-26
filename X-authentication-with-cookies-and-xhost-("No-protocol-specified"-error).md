@@ -86,3 +86,4 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
               [...]
    ```
    Additional note: `--ipc=host` is added to avoid `MIT-SHM` issues. Note that this also reduces container isolation.
+   This is not needed if the X server runs without extension MIT-SHM. You can check that with `xdpyinfo | grep MIT-SHM`.
