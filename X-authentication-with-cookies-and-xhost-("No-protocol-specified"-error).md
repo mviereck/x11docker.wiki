@@ -74,14 +74,14 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
   - Read the cookie from `XAUTHORITY`, adjust it, and store the result in `~/mycookie`.
     ```
     Cookiefile=~/containercookie
-    Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
+    Cookie="$(xauth nlist $DISPLAY | sed -e 's/^..../ffff/')" 
     echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
     ```
  - Share the new cookie with the container and set `XAUTHORITY` accordingly
    ```
    docker run --env XAUTHORITY=/cookie \
               --volume $Cookiefile:/cookie \
-              --env DISPLAY=${DISPLAY} \
+              --env DISPLAY=$DISPLAY \
               --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 \
               --ipc=host \
               [...]
@@ -94,7 +94,7 @@ Consider to use [untrusted cookies](#special-case-request-cookie-from-x-server) 
 Cookiefile=~/containercookie
 :> $Cookiefile
 xauth -f $Cookiefile generate $DISPLAY . untrusted timeout 3600
-Cookie="$(xauth -f $Cookiefile nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
+Cookie="$(xauth -f $Cookiefile nlist $DISPLAY | sed -e 's/^..../ffff/')" 
 echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
 ```
  - A few applications do not work well with untrustet cookies but expect to have all X features available. That case is an application bug.
