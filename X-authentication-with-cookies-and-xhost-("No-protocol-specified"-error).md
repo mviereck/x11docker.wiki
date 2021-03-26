@@ -10,27 +10,7 @@ The path to the cookie is stored in environment variable `XAUTHORITY`.
  - The file can contain more than one cookie and for more than one X server.
  - X clients read this variable and authenticate themselves at the X server with the cookie.
  - Stored cookies can be seen with `xauth list`.
-## Cookies in a container
-Access to the X server can be done sharing the X unix socket in `/tmp/.X11-unix`, e.g. with `--volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0`.
-The cookie from `XAUTHORITY` cannot be shared immediately but needs some preparation.
- - Cookies contain a server adress family code. That must be overwritten. A way to go:
-  - Choose a new cookie file name, e.g. `~/mycookie`.
-  - Read the cookie from `XAUTHORITY`, adjust it, and store the result in `~/mycookie`.
-    ```
-    Cookiefile=~/containercookie
-    Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
-    echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
-    ```
- - Share the new cookie with the container and set `XAUTHORITY` accordingly
-   ```
-   docker run --env XAUTHORITY=/cookie \
-              --volume $Cookiefile:/cookie \
-              --env DISPLAY=${DISPLAY} \
-              --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 \
-              --ipc=host \
-              [...]
-   ```
-   ( `--ipc=host` is added to avoid `MIT-SHM` issues.)
+
 ## xhost
 Exceptions to cookie authentication can be specified with `xhost`.
  - xhost weakens the X security setup. Prefer to work with cookies.
@@ -67,3 +47,25 @@ xauth -f $Cookiefile generate $Displaynumber . trusted timeout 3600
 ```
  - An interesting use case is to replace `trusted` with `untrusted`. That generates a cookie that can be used for untrusted applications. The X server will deny applications that use this cookie some features that could be used for security leaks otherwise.
  - `timeout 3600` means that the cookie must be used from a client within 3600 seconds, otherwise it will be discarded as invalid.
+
+## Cookies in a container
+Access to the X server can be done sharing the X unix socket in `/tmp/.X11-unix`, e.g. with `--volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0`.
+The cookie from `XAUTHORITY` cannot be shared immediately but needs some preparation.
+ - Cookies contain a server adress family code. That must be overwritten. A way to go:
+  - Choose a new cookie file name, e.g. `~/mycookie`.
+  - Read the cookie from `XAUTHORITY`, adjust it, and store the result in `~/mycookie`.
+    ```
+    Cookiefile=~/containercookie
+    Cookie="$(xauth nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
+    echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
+    ```
+ - Share the new cookie with the container and set `XAUTHORITY` accordingly
+   ```
+   docker run --env XAUTHORITY=/cookie \
+              --volume $Cookiefile:/cookie \
+              --env DISPLAY=${DISPLAY} \
+              --volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 \
+              --ipc=host \
+              [...]
+   ```
+   Additional note: `--ipc=host` is added to avoid `MIT-SHM` issues. Note that this also reduces container isolation.
