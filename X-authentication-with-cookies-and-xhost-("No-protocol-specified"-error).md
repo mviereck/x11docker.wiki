@@ -46,11 +46,12 @@ Exceptions to cookie authentication can be specified with `xhost`.
 If you want to run your own X server, provide it a cookie generated with `xauth`:
 ```
 Cookiefile=~/mycookie
-Displaynumber=100    # must not be in use in ~/tmp/.X11-unix
+Displaynumber=100 
 xauth -f $Cookiefile add :$Displaynumber . $(mcookie)
 ```
 Run an X server with this cookie:
 ```
+# $Displaynumber must not be in use in ~/tmp/.X11-unix
 Xephyr :$Displaynumber -auth $Cookiefile
 ```
 Run an application (here a window manager) on the new X server:
