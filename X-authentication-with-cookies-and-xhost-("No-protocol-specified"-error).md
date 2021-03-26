@@ -49,7 +49,7 @@ xauth -f $Cookiefile generate :$Displaynumber . trusted timeout 3600
 ```
  - An interesting use case is to replace `trusted` with `untrusted`. That generates a cookie that can be used for untrusted applications. The X server will deny some security sensitive features to applications that use this cookie.
  - `timeout 3600` means that the cookie must be used from a client within 3600 seconds, otherwise it will be discarded as invalid.
- - This X feature needs X extension `SECURITY`. Normally it is enabled by default.
+ - This X feature needs X extension `SECURITY`. Normally it is enabled by default. You can check this with `xdpyinfo | grep SECURITY`.
 
 ### Special case: Start X server with empty cookie
 It is possible to start the X server with an empty cookie file and to generate the cookie afterwards. The X server will have no access  restriction until the cookie is ceated:
