@@ -89,9 +89,11 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
    Additional note: `--ipc=host` is added to avoid `MIT-SHM` issues. Note that this also reduces container isolation.
    This is not needed if the X server runs without extension MIT-SHM. You can check that with `xdpyinfo | grep MIT-SHM`.
 ### Untrusted cookie for container applcations
-Consider to use [untrusted cookies]() for container applications. Cookie generation changes to:
+Consider to use [untrusted cookies](#special-case-request-cookie-from-x-server) for container applications. Cookie generation changes to:
 ```
 Cookiefile=~/containercookie
-Cookie="$(xauth -f $Cookiefile generate $DISPLAY . untrusted timeout 3600 | sed -e 's/^..../ffff/')" 
+:> $Cookiefile
+xauth -f $Cookiefile generate $DISPLAY . untrusted timeout 3600
+Cookie="$(xauth -f $Cookiefile nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
 echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
 ```
