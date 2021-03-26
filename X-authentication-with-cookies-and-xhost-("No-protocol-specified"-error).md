@@ -97,3 +97,5 @@ xauth -f $Cookiefile generate $DISPLAY . untrusted timeout 3600
 Cookie="$(xauth -f $Cookiefile nlist ${DISPLAY} | sed -e 's/^..../ffff/')" 
 echo "$Cookie" | xauth -f "$Cookiefile" nmerge -
 ```
+ - A few applications do not work well with untrustet cookies but expect to have all X features available. That case is an application bug.
+ - A nice bonus: With untrusted cookies the X clients are not allowed to use MIT-SHM. You can omit insecure docker run option `--ipc=host`.
