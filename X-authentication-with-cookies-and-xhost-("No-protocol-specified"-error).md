@@ -59,3 +59,11 @@ Run an application (here a window manager) on the new X server:
 env DISPLAY=:$Displaynumber XAUTHORITY=$Cookiefile fluxbox
 ```
 Additional note: If you want to provide the X server to a container, add option `-extension MIT-SHM` to the X server command. That avoids some memory access errors and graphical glitches. Otherwise you would need insecure docker run option `--ipc=host`.
+
+### Special case: Request cookie from X server
+You can ask a running X server to generate a cookie for you:
+```
+xauth -f $Cookiefile generate $Displaynumber . trusted timeout 3600
+```
+ - An interesting case is to replace `trusted` with `untrusted`. That generates a cookie that can be used for untrusted applications. The X server will deny applications that use this cookie some features that could be used for security leaks otherwise.
+ - `timeout 3600` means that the cookie must be used from a client within 3600 seconds, otherwise it will be discarded as invalid.
