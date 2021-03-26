@@ -94,6 +94,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
+|`perl`|`perl`|`perl`|`perl`|`perl`|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
 |`setxkbmap`|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
 |`tar`|`tar`|`tar`|`tar`|`tar`|
