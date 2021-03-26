@@ -50,6 +50,21 @@ xauth -f $Cookiefile generate :$Displaynumber . trusted timeout 3600
  - An interesting use case is to replace `trusted` with `untrusted`. That generates a cookie that can be used for untrusted applications. The X server will deny applications that use this cookie some features that could be used for security leaks otherwise.
  - `timeout 3600` means that the cookie must be used from a client within 3600 seconds, otherwise it will be discarded as invalid.
 
+### Special case: Start X server with empty cookie
+It is possible to start the X server with an empty cookie file and to generate the cookie afterwards. The X server will have no access  restriction until the cookie is ceated:
+```
+Cookiefile=~/mycookie
+Displaynumber=100
+rm $Cookiefile
+Xephyr :$Displaynumber -auth $Cookiefile
+```
+```
+Cookiefile=~/mycookie
+Displaynumber=100
+touch $Cookiefile
+xauth -f $Cookiefile generate :$Displaynumber . trusted timeout 3600
+```
+
 ## Cookies in a container
 Access to the X server can be done sharing the X unix socket in `/tmp/.X11-unix`, e.g. with `--volume /tmp/.X11-unix/X0:/tmp/.X11-unix/X0`.
 The cookie from `XAUTHORITY` cannot be shared immediately but needs some preparation.
