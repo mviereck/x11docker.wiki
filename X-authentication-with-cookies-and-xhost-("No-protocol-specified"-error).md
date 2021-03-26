@@ -2,7 +2,7 @@
 X servers normally run with enabled cookie authentication (X option `-auth`).
  - Only clients providing the cookie can access the X server. 
  - Exceptions from mandatory cookie authentication can be declared with `xhost`.
- - If an X client is not allowed to access the X server, it throws error `No protocol specified. Unable to init server: Could not connect: Connection refused`.
+ - If an X client is not allowed to access the X server, it throws errors like `No protocol specified. Unable to init server: Could not connect: Connection refused` or `Couldn't connect to XServer`.
    - This is different from error `Cannot open display` that indicates that either variable `DISPLAY` is not set correctly or the X server is not accessible for other reasons.
 ## XAUTHORITY
 The path to the cookie is stored in environment variable `XAUTHORITY`. 
@@ -41,3 +41,20 @@ Exceptions to cookie authentication can be specified with `xhost`.
    - `xhost "+SI:localuser:#uid"` (Replace `uid` with desired user uid).
    - This can be revoked with `-` instead of `+`, e.g. `xhost -SI:localuser:username`.
    - Often seen use case: Allow root access to X: `xhost +SI:localuser:root`
+
+## Cookie baking
+If you want to run your own X server, provide it a cookie generated with `xauth`:
+```
+Cookiefile=~/mycookie
+Displaynumber=100    # must not be in use in ~/tmp/.X11-unix
+xauth -f $Cookiefile add :$Displaynumber . $(mcookie)
+```
+Run an X server with this cookie:
+```
+Xephyr :$Displaynumber -auth $Cookiefile
+```
+Run an application (here a window manager) on the new X server:
+```
+env DISPLAY=:$Displaynumber XAUTHORITY=$Cookiefile fluxbox
+```
+
