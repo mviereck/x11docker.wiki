@@ -57,4 +57,4 @@ Run an application (here a window manager) on the new X server:
 ```
 env DISPLAY=:$Displaynumber XAUTHORITY=$Cookiefile fluxbox
 ```
-
+Additional note: If you want to provide the X server to a container, add option `-extension MIT-SHM` to the X server command. That avoids some memory access errors and graphical glitches. Otherwise you would need insecure docker run option `--ipc=host`.
