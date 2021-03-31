@@ -17,6 +17,8 @@ SSH setup with xpra allows detaching and reattaching to a remote session.
 Example for an SSH setup with xpra:
  - Server setup:
 ```
+#! /bin/bash
+
 # Run invisible Xvfb X server with display number :30.
 # Catches X environment with 'read < <(...)' construct.
 # Docker container runs on invisible Xvfb display.
