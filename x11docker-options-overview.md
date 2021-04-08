@@ -169,6 +169,8 @@ X and Wayland appearance options:
 X and Wayland special configuration:
      --clean-xhost     Disable xhost access policies on host display.
      --display N       Use display number N for new X server.
+     --iglx            Use indirect rendering for OpenGL. (Currently works with
+                       closed source nvidia driver only, bug in MESA libgl.)
      --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
      --no-auth         Allow access to X for everyone. Security risk!
@@ -308,6 +310,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.7.1-beta-7
+x11docker version: 6.8.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
