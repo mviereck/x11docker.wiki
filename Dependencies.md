@@ -5,12 +5,13 @@
  - x11docker will show terminal messages if dependencies for chosen options are missing.
 
 ## Core dependencies
-`bash`, `docker` and `Xorg` (or `Xwayland`)
+`bash`, `docker` (or `podman`) and `Xorg` (or `Xwayland`)
  - `bash`: Shell interpreter `bash`.
    - Already installed on most common linux distributions.
- - `docker`: Has to be installed. 
+ - `docker`: Has to be installed.
    - Look at your distributions package management or at [Docker website](https://www.docker.com/). 
    - Common package names are `docker-ce`, `docker.io` or just `docker`.
+   - Alternative: [Experimental support for `podman`](https://github.com/mviereck/x11docker/issues/255). 
  - An `X` server. 
    - Probably already installed. 
    - As a rule of thumb: If you have a desktop and can move your mouse, you already have an `X` server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
@@ -95,6 +96,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
 |`perl`|`perl`|`perl`|`perl`|`perl`|
+|`podman`|`podman`|`podman`|`podman`|`podman`|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
 |`setxkbmap`|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
 |`tar`|`tar`|`tar`|`tar`|`tar`|
