@@ -1,12 +1,13 @@
 ```
-x11docker: Run GUI applications and desktop environments in Docker containers.
+x11docker: Run GUI applications and desktop environments in containers.
+           Supports docker, podman and nerdctl.
 
 Usage:
-To run a Docker container on a new X server:
+To run a container on a new X server:
   x11docker IMAGE
   x11docker [OPTIONS] IMAGE [COMMAND]
   x11docker [OPTIONS] -- IMAGE [COMMAND [ARG1 ARG2 ...]]
-  x11docker [OPTIONS] -- DOCKER_RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
+  x11docker [OPTIONS] -- RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
 To run a host application on a new X server:
   x11docker [OPTIONS] --exe COMMAND
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
@@ -31,6 +32,7 @@ Focus on security:
   * Avoids X security leaks using additional X servers.
   * Container user is same as host user to avoid root in container.
   * Restricts container capabilities to bare minimum.
+To switch between docker, podman and nerdctl use option --backend.
 
 x11docker sets up an unprivileged container user with password 'x11docker'
 and restricts container capabilities. Some applications might behave different
@@ -38,7 +40,8 @@ than with a regular 'docker run' command due to these security restrictions.
 Achieve a less restricted setup with --cap-default, --sudouser or --user=root.
 
 Dependencies on host:
-  For core functionality x11docker only needs bash, docker and an X server.
+  For core functionality x11docker only needs bash, an X server and one of
+  docker, podman or nerdctl.
   Depending on chosen options x11docker might need some additional tools.
   It checks for them on startup and shows messages if some are missing.
   Core list of recommended tools:
@@ -57,7 +60,7 @@ Dependencies in image:
   
 Options: (short options do not accept arguments)
      --help            Display this message and exit.
- -e, --exe             Execute host application instead of docker container.
+ -e, --exe             Execute host application instead of a container.
      --xonly           Only create empty X server.
 
 Basic settings:
@@ -89,19 +92,19 @@ Host integration:
                        and in image. Optional arg MODE can be 'socket' or 'tcp'.
      --webcam          Share host webcam device files.
 
-Shared host folders or Docker volumes:
+Shared host folders or volumes:
  -m, --home [=ARG]     Create a persistant HOME folder for data storage.
                        Default: Uses ~/.local/share/x11docker/IMAGENAME.
-                       ARG can be another host folder or a Docker volume.
+                       ARG can be another host folder or a volume.
                        (~/.local/share/x11docker has a softlink to ~/x11docker.)
                        (Use --homebasedir to change this base storage folder.)
-     --share ARG       Share host file or folder ARG. Read-only with ARG:ro
+     --share=ARG       Share host file or folder ARG. Read-only with ARG:ro
                        Device files in /dev can be shared, too.
-                       ARG can also be a Docker volume instead of a host folder.
+                       ARG can also be a volume instead of a host folder.
 
 X server options:
      --auto            Automatically choose X server (default). Influenced
-                       noteable by options --desktop, --gpu, --wayland, --wm.
+                       notably by options --desktop, --gpu, --wayland, --wm.
  -h, --hostdisplay     Share host display :0. Quite bad container isolation!
                        Least overhead of all X server options.
                        Some apps may fail due to restricted untrusted cookies.
@@ -143,40 +146,44 @@ X and Wayland appearance options:
      --border [=COLOR] Draw a colored border in windows of --xpra[-xwayland].
                        Argument COLOR can be e.g. 'orange' or '#F00'. Thickness
                        can be specified, too, e.g. 'red,3'. Default: 'blue,1'
-     --dpi N           dpi value (dots per inch) to submit to X clients.
+     --dpi=N           dpi value (dots per inch) to submit to X clients.
                        Influences font size of some applications.
  -f, --fullscreen      Run in fullscreen mode.
-     --output-count N  Multiple virtual monitors for Weston, KWin or Xephyr.
-     --rotate N        Rotate display (--xorg, --weston and --weston-xwayland)
+     --output-count=N  Multiple virtual monitors for Weston, KWin or Xephyr.
+     --rotate=N        Rotate display (--xorg, --weston and --weston-xwayland)
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270.  (flipped means mirrored)
-     --scale N         Scale/zoom factor N for xpra, Xorg or Weston.
+     --scale=N         Scale/zoom factor N for xpra, Xorg or Weston.
                        Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
                        (Mismatching font sizes can be adjusted with --dpi).
                        Odd resolutions with --xorg might need --scale=1.
-     --size WxH        Screen size of new X server (e.g. 800x600).
+     --size=WxH        Screen size of new X server (e.g. 800x600).
  -w, --wm [=ARG]       Provide a window manager to container applications.
                        If available, image x11docker/openbox will be used.
                        Otherwise x11docker looks for a host window manager.
                        Possible ARG:
                          host: Enforce autodetection of a host window manager.
-                         COMMAND: COMMAND can be a desired host window manager.
-                         IMAGE: IMAGE can be a local docker image with a WM.
+                         COMMAND: can be a desired host window manager.
+                         IMAGE: can be a local image with a window manager.
                          none: Run without a window manager. Same as --desktop.
  -F, --xfishtank       Show fish tank on new X server.
 
 X and Wayland special configuration:
      --clean-xhost     Disable xhost access policies on host display.
-     --display N       Use display number N for new X server.
+     --composite [=yes|no]  Enable or disable X extension Composite.
+                       Default is yes except for --nxagent. Can cause or
+                       fix issues with some applications on nxagent.
+     --display=N       Use display number N for new X server.
      --iglx            Use indirect rendering for OpenGL. (Currently works with
                        closed source nvidia driver only, bug in MESA libgl.)
-     --keymap LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
+     --keymap=LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
      --no-auth         Allow access to X for everyone. Security risk!
-     --vt N            Use vt / tty N (regarded by --xorg only).
-     --westonini FILE  Custom weston.ini for --weston and --weston-xwayland.
-     --xhost STR       Set "xhost STR" on new X server (see 'man xhost').
+     --vt=N            Use vt / tty N (regarded by --xorg only).
+     --westonini=FILE  Custom weston.ini for --weston and --weston-xwayland.
+     --xhost [=STR]    Set "xhost STR" on new X server (see 'man xhost').
+                       Without STR will set:  +SI:localuser:$USER
                        (Use with care. '--xhost +' allows access for everyone).
      --xoverip         Connect to X over TCP network. For special setups only.
                        Only supported by a subset of X server options.
@@ -185,8 +192,8 @@ X and Wayland special configuration:
                        Needed to allow custom access with xpra. 
 
 Container user settings:
-     --group-add GROUP Add container user to group GROUP.
-     --hostuser USER   Run X (and container user) as user USER. Default is
+     --group-add=GROUP Add container user to group GROUP.
+     --hostuser=USER   Run X (and container user) as user USER. Default is
                        result of $(logname). (x11docker must run as root).
      --password [=WORD]   Change container user password and exit.
                        Interactive input if argument WORD is not provided.
@@ -195,7 +202,7 @@ Container user settings:
                        severe reduction of default x11docker security!
                        Optionally passwordless sudo with argument nopasswd.
                        Default password is 'x11docker'.
-     --user N          Create container user N (N=name or N=uid). Default:
+     --user=N          Create container user N (N=name or N=uid). Default:
                        same as host user. N can also be an unknown user id.
                        You can specify a group id with N being 'user:gid'.
                        Special case: --user=RETAIN keeps image user settings.
@@ -204,9 +211,9 @@ Container capabilities:
   In most setups x11docker sets --cap-drop=ALL --security-opt=no-new-privileges
   and shows warnings if doing otherwise.
   Custom capabilities can be added with --cap-add=CAP after  --
-     --cap-default     Allow default docker container capabilities.
+     --cap-default     Allow default container capabilities.
                        Includes --newprivileges=yes.
-     --hostipc         Sets docker option --ipc=host. Disables IPC namespacing.
+     --hostipc         Sets run option --ipc=host. Disables IPC namespacing.
                        Severe reduction of container isolation! Shares
                        host interprocess communication and shared memory.
                        Allows MIT-SHM extension of X servers.
@@ -214,7 +221,7 @@ Container capabilities:
                        currently free RAM x FACTOR and available CPUs x FACTOR.
                        Allowed range is 0 < FACTOR <= 1. 
                        Default for --limit without argument FACTOR: 0.5
-     --newprivileges [=yes|no|auto]  Set or unset docker run option 
+     --newprivileges [=yes|no|auto]  Set or unset run option 
                        --security-opt=no-new-privileges. Default with no
                        argument is 'yes'. Default for most cases is 'no'.
 
@@ -233,37 +240,46 @@ Container init system, elogind and DBus daemon:
                        used with one of --init=openrc|runit|sysvinit
 
 Container special configuration:
+     --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
+                       Default: docker.
+                       For rootful podman or nerdctl use sudo or option --pw.
+                       For rootless docker set DOCKER_HOST accordingly.
+                        - If using nerdctl please provide a container command
+                       to allow all x11docker features; otherwise a restricted
+                       fallback mode with --no-setup is used.)
+                        - rootless docker does not support --home and --share.
      --env VAR=value   Set custom environment variable VAR=value
-     --name NAME       Specify container name NAME.
+     --name=NAME       Specify container name NAME.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
-     --runtime RUNTIME  Specify docker runtime. Known by x11docker:
+     --no-setup        No x11docker setup in running container. Disallows
+                       several other options. See also --user=RETAIN.
+     --runtime=RUNTIME  Specify container runtime. Known by x11docker:
                          runc:         Docker default runtime.
                          crun:         Fast replacement for runc written in C.
                          nvidia:       Runtime for nvidia/nvidia-docker images.
                          kata-runtime: Runtime using a QEMU VM.
-     --shell SHELL     Set preferred user shell. Example: --shell=/bin/zsh
+     --shell=SHELL     Set preferred user shell. Example: --shell=/bin/zsh
      --stdin           Forward stdin of x11docker to container command.
-     --workdir DIR     Set working directory DIR.
+     --workdir=DIR     Set working directory DIR.
      
 Additional commands: (You might need to move them to background with 'CMD &'.)
-     --runasroot CMD   Run command CMD as root in container.
-                       Caution: Runs with --privileged host access. 
-     --runasuser CMD   Run command CMD with user privileges in container 
+     --runasroot=CMD   Run command CMD as root in container.
+     --runasuser=CMD   Run command CMD with user privileges in container 
                        before running image command.
-     --runfromhost CMD Run host command CMD on new X server.
+     --runfromhost=CMD Run host command CMD on new X server.
 
 Miscellaneous:
-     --cachebasedir DIR  Custom base folder for cache files.
-     --homebasedir DIR   Custom base folder for option --home.
+     --cachebasedir=DIR  Custom base folder for cache files.
+     --homebasedir=DIR   Custom base folder for option --home.
      --enforce-i       Run x11docker in interactive bash mode to allow tty 
                        access. Can help to run weston-launch on special systems.
-     --fallback [yes|no]  Allow or deny fallbacks if a chosen option cannot
+     --fallback [=yes|no]  Allow or deny fallbacks if a chosen option cannot
                        be fulfilled. By default fallbacks are allowed.
      --launcher        Create application launcher with current options
                        on desktop and exit. You can get a menu entry moving
                        the created .desktop file to ~/.local/share/applications
-     --mobyvm          Use MobyVM (for WSL2 only that defaults to linux Docker).
-     --preset FILE     Read a set of predefined options stored in file FILE.
+     --mobyvm          Use MobyVM (for WSL2 only that defaults to Linux Docker).
+     --preset=FILE     Read a set of predefined options stored in file FILE.
                        Useful to shortcut often used option combinations.
                        FILE is searched in directory /etc/x11docker/preset,
                        or in directory ~/.config/x11docker/preset or absolute.
@@ -275,9 +291,12 @@ Miscellaneous:
                        no: Do not run or ask for 'docker pull'
                        always: Always run 'docker pull'. Download only if
                        newer image is available. Allows sort of auto-update.
-     --pw FRONTEND     Choose frontend for password prompt. Possible FRONTEND:
+     --pw [=FRONTEND]  Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
+                       If FRONTEND is not specified, one of sudo or su is used.
+                       This allows to choose between rootful or rootless mode
+                       of nerdctl and podman.
      
 Output of parseable information on stdout:
   Get output e.g. with:  read xenv < <(x11docker --showenv x11docker/check)
@@ -310,6 +329,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.8.0
+x11docker version: 6.9.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
