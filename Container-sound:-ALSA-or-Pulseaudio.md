@@ -60,7 +60,7 @@ docker run --rm \
     --env PULSE_SERVER=tcp:$Hostip:34567 \
     imagename
 ```
-After docker run get IP of container with:
+After `docker run [...]` get IP of container with:
 ```
 Containerip="$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' pulsecontainer)"
 ```
