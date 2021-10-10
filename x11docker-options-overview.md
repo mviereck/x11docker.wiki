@@ -37,7 +37,7 @@ To switch between docker, podman and nerdctl use option --backend.
 x11docker sets up an unprivileged container user with password 'x11docker'
 and restricts container capabilities. Some applications might behave different
 than with a regular 'docker run' command due to these security restrictions.
-Achieve a less restricted setup with --cap-default, --sudouser or --user=root.
+Achieve a less restricted setup with --cap-default or --sudouser.
 
 Dependencies on host:
   For core functionality x11docker only needs bash, an X server and one of
@@ -61,11 +61,13 @@ Dependencies in image:
 Options: (short options do not accept arguments)
      --help            Display this message and exit.
  -e, --exe             Execute host application instead of a container.
-     --xonly           Only create empty X server.
+     --license         Show license of x11docker (MIT) and exit.
+     --version         Show x11docker version and exit.
+     --xonly           Only start empty X server.
 
 Basic settings:
  -d, --desktop         Indicate a desktop environment in image.
-                       In that case important for automatical X server choice.
+                       In that case important for automatic X server choice.
  -i, --interactive     Run with an interactive tty to allow shell commands.
                        Useful with commands like bash.
 
@@ -93,7 +95,7 @@ Host integration:
      --webcam          Share host webcam device files.
 
 Shared host folders or volumes:
- -m, --home [=ARG]     Create a persistant HOME folder for data storage.
+ -m, --home [=ARG]     Create a persistent HOME folder for data storage.
                        Default: Uses ~/.local/share/x11docker/IMAGENAME.
                        ARG can be another host folder or a volume.
                        (~/.local/share/x11docker has a softlink to ~/x11docker.)
@@ -159,13 +161,10 @@ X and Wayland appearance options:
                        (Mismatching font sizes can be adjusted with --dpi).
                        Odd resolutions with --xorg might need --scale=1.
      --size=WxH        Screen size of new X server (e.g. 800x600).
- -w, --wm [=ARG]       Provide a window manager to container applications.
-                       If available, image x11docker/openbox will be used.
-                       Otherwise x11docker looks for a host window manager.
+ -w, --wm [=ARG]       Provide a host window manager to container applications.
                        Possible ARG:
-                         host: Enforce autodetection of a host window manager.
-                         COMMAND: can be a desired host window manager.
-                         IMAGE: can be a local image with a window manager.
+                         host: autodetection of a host window manager.
+                         COMMAND: command of a desired host window manager.
                          none: Run without a window manager. Same as --desktop.
  -F, --xfishtank       Show fish tank on new X server.
 
@@ -184,7 +183,7 @@ X and Wayland special configuration:
      --westonini=FILE  Custom weston.ini for --weston and --weston-xwayland.
      --xhost [=STR]    Set "xhost STR" on new X server (see 'man xhost').
                        Without STR will set:  +SI:localuser:$USER
-                       (Use with care. '--xhost +' allows access for everyone).
+                       (Use with care. '--xhost=+' allows access for everyone).
      --xoverip         Connect to X over TCP network. For special setups only.
                        Only supported by a subset of X server options.
      --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
@@ -242,12 +241,11 @@ Container init system, elogind and DBus daemon:
 Container special configuration:
      --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
                        Default: docker.
+                       For rootless mode podman is recommended.
                        For rootful podman or nerdctl use sudo or option --pw.
                        For rootless docker set DOCKER_HOST accordingly.
-                        - If using nerdctl please provide a container command
-                       to allow all x11docker features; otherwise a restricted
-                       fallback mode with --no-setup is used.)
-                        - rootless docker does not support --home and --share.
+                       Rootless docker and rootless nerdctl do not support
+                       option --home and work not well with option --share.
      --env VAR=value   Set custom environment variable VAR=value
      --name=NAME       Specify container name NAME.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
@@ -259,6 +257,7 @@ Container special configuration:
                          nvidia:       Runtime for nvidia/nvidia-docker images.
                          kata-runtime: Runtime using a QEMU VM.
      --shell=SHELL     Set preferred user shell. Example: --shell=/bin/zsh
+     --snap            Enable support for Docker in snap.
      --stdin           Forward stdin of x11docker to container command.
      --workdir=DIR     Set working directory DIR.
      
@@ -269,6 +268,11 @@ Additional commands: (You might need to move them to background with 'CMD &'.)
      --runfromhost=CMD Run host command CMD on new X server.
 
 Miscellaneous:
+     --build IMAGE     Build an image from a Dockerfile from x11docker 
+                       repository. Example: 'x11docker --build x11docker/fvwm'
+                       Works for all repositories beginning with 'dockerfile'
+                       at https://github.com/mviereck?tab=repositories
+                       Regards (only) option --backend=BACKEND.
      --cachebasedir=DIR  Custom base folder for cache files.
      --homebasedir=DIR   Custom base folder for option --home.
      --enforce-i       Run x11docker in interactive bash mode to allow tty 
@@ -285,12 +289,6 @@ Miscellaneous:
                        or in directory ~/.config/x11docker/preset or absolute.
                        Multiple lines in FILE are allowed.
                        Comment lines must begin with #
-     --pull [=ask|yes|no|always]  Behaviour if image is missing on host.
-                       ask: Ask in terminal, timeout after 60s (default).
-                       yes: Allow docker pull (default for --pull without arg).
-                       no: Do not run or ask for 'docker pull'
-                       always: Always run 'docker pull'. Download only if
-                       newer image is available. Allows sort of auto-update.
      --pw [=FRONTEND]  Choose frontend for password prompt. Possible FRONTEND:
                          su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
                          pkexec beesu none
@@ -312,23 +310,26 @@ Verbosity options:
  -v, --verbose         Be verbose. Output of x11docker.log on stderr.
  -V                    Be verbose with colored output. 
 
-Installation options (need root permissions), license and cleanup:
+Installation options and cleanup (need root permissions):
      --install         Install x11docker and x11docker-gui from current folder.
                        Useful to install from an extracted zip file.
      --update          Download and install latest release from github.
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system. Includes --cleanup.
                        Preserves ~/.local/share/x11docker from option --home.
-     --license         Show license of x11docker (MIT) and exit.
      --cleanup         Clean up orphaned containers and cache files.
                        Terminates currently running x11docker containers, too.
-                       
+                       Regards (only) option --backend=BACKEND.
+--update, --update-master and --remove regard a possible custom installation
+path different from default /usr/bin directory. 
+Additional options are disregarded.
+
 Exit codes:
   0:     Success
   64:    x11docker error
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.9.0
+x11docker version: 6.10.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
