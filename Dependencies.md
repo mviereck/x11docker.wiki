@@ -104,6 +104,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`tar`|`tar`|`tar`|`tar`|`tar`|
 |`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
 |`weston`|`weston`|`weston`|`weston`|`weston`|
+|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
 |`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
