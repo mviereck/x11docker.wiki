@@ -19,20 +19,20 @@ For package names in several distributions look at [Dependencies - Table of all 
 
 | X server or Wayland option | Dependencies on host | Runs on X | Runs on Wayland | Runs on console |
 | --- | --- | :---: | :---: | :---: |
-| `--xpra` | `xpra` | X | X <br>(`xpra`>v3.0) | - |
-| `--xephyr` | `Xephyr`| X | - | - |
-| `--nxagent` | `nxagent`| X | - | - |
-| `--hostdisplay` | - | X | - | - |
-| `--xorg` | `Xorg`| [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(X)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | X |
-| `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | X | X <br>(`xpra`>v3.0) | - |
-| `--weston-xwayland` | `weston` `Xwayland` | X | X | X |
-| `--kwin-xwayland` | `kwin_wayland` `Xwayland` | X | X | X |
-| `--xwayland` | `Xwayland` | - | X | - |
-| `--xvfb` | `Xvfb` | X | X | X |
-| `--xdummy` | dummy video driver | X | X | X |
-| `--weston` | `weston` | X | X | X |
-| `--kwin` | `kwin_wayland` | X | X | X |
-| `--hostwayland` | - | - | X | - |
+| `--xpra` | `xpra` | √ | √ <br>(`xpra`>v3.0) | - |
+| `--xephyr` | `Xephyr`| √ | - | - |
+| `--nxagent` | `nxagent`| √ | - | - |
+| `--hostdisplay` | - | √ | - | - |
+| `--xorg` | `Xorg`| [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | √ |
+| `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | √ | √ <br>(`xpra`>v3.0) | - |
+| `--weston-xwayland` | `weston` `Xwayland` | √ | √ | √ |
+| `--kwin-xwayland` | `kwin_wayland` `Xwayland` | √ | √ | √ |
+| `--xwayland` | `Xwayland` | - | √ | - |
+| `--xvfb` | `Xvfb` | √ | √ | √ |
+| `--xdummy` | dummy video driver | √ | √ | √ |
+| `--weston` | `weston` | √ | √ | √ |
+| `--kwin` | `kwin_wayland` | √ | √ | √ |
+| `--hostwayland` | - | - | √ | - |
 | `--runx` | [`runx`](https://github.com/mviereck/runx) (MS Windows only) | - | - | - |
 | `--xwin` | `xinit` and `xauth` in Cygwin (MS Windows only) | - | - | - |
 
@@ -42,22 +42,22 @@ For package names in several distributions look at [Dependencies - Table of all 
 
 | Option | Supports seamless mode | Supports `--desktop` mode | Supports `--gpu` | Supported by proprietary NVIDIA driver |
 | --- | :---: | :---: | :---: | :---: |
-| `--xpra` | X | X | - | X |
-| `--xephyr` | - | X | - | X |
-| `--nxagent` | X | X | - | X |
-| `--hostdisplay` | X | - | X | X |
-| `--xorg` | - | X | X | X |
-| `--xpra-xwayland` | X | X | X | - |
-| `--weston-xwayland` | - | X | X | - |
-| `--kwin-xwayland` | - | X | X | - |
-| `--xwayland` | - | X | X | - |
-| `--xvfb` | - | X | (X) | X |
-| `--xdummy` | - | X | (X) | X |
-| `--weston` | - | X | X | - |
-| `--kwin` | - | X | X | - |
-| `--hostwayland` | X | - | X | - |
-| `--runx` | X | X | X | X (with XWin) |
-| `--xwin` | X | X | X | X |
+| `--xpra` | √ | √ | - | √ |
+| `--xephyr` | - | √ | - | √ |
+| `--nxagent` | √ | √ | - | √ |
+| `--hostdisplay` | √ | - | √ | √ |
+| `--xorg` | - | √ | √ | √ |
+| `--xpra-xwayland` | √ | √ | √ | - |
+| `--weston-xwayland` | - | √ | √ | - |
+| `--kwin-xwayland` | - | √ | √ | - |
+| `--xwayland` | - | √ | √ | - |
+| `--xvfb` | - | √ | (√) | √ |
+| `--xdummy` | - | √ | (√) | √ |
+| `--weston` | - | √ | √ | - |
+| `--kwin` | - | √ | √ | - |
+| `--hostwayland` | √ | - | √ | - |
+| `--runx` | √ | √ | √ | √ (with XWin) |
+| `--xwin` | √ | √ | √ | √ |
 
 ## Description of X server options
 
