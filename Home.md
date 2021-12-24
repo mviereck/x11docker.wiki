@@ -8,14 +8,6 @@ This wiki provides some additional information.
    - [Setup for option `--xorg` to run within X.](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg)
  - [Option `--init`: Init system in container.](https://github.com/mviereck/x11docker/wiki/Init-systems) (tini, systemd, SysVinit, runit, OpenRC, s6-overlay and elogind)
 
-### Distribution packages
- - [Alpine](https://pkgs.alpinelinux.org/package/edge/testing/x86/x11docker)
- - [archlinux](https://aur.archlinux.org/packages/x11docker/)
- - [fedora](https://packages.fedoraproject.org/pkgs/x11docker/x11docker/index.html)
- - [NixOS](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&query=x11docker)
-
-Thanks to the maintainers that decided to provide these packages! If you know of more packages in other distributions, please tell me.
-
 ### Special setups with x11docker
  - [Installation on MS Windows.](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows)
  - [NVIDIA driver in docker container.](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
