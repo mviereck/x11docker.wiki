@@ -94,7 +94,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|`cups`|`cups`|`cups`|`cups`|
-|`nxagent`|`nxagent`|`nxagent`|`nxagent`|-|
+|`nxagent`|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
 |`perl`|`perl`|`perl`|`perl`|`perl`|
 |`podman`|`podman`|`podman`|`podman`|`podman`|
 |`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
