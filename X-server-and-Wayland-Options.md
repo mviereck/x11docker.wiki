@@ -5,6 +5,9 @@ If no X server option is specified, x11docker will automatically choose the best
 # Dependencies
 For a base of recommended dependencies and their package names see [Dependencies - Recommended base](https://github.com/mviereck/x11docker/wiki/dependencies#recommended-base).
 
+ - Instead of installing dependencies on host you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all recommended packages except `Xorg`.
+   - X server options available with `x11docker/xserver`: `--xpra` `--xpra2` `--xpra2-xwayland` `--nxagent` `--xephyr` `--weston-xwayland` `--weston` `--xwayland` `--xvfb`
+
 ## Recommended base
 | | Dependencies on host | Available options |
 | --- | --- | --- |
@@ -12,6 +15,7 @@ For a base of recommended dependencies and their package names see [Dependencies
 | Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
 | Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
 | Recommended tools<br>(used in background) | `xauth` `xclip` `xrandr` `xdpyinfo` | |
+| Image containg most X servers and tools | [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) | 
 
 
 ## Dependencies of all X server and Wayland options
