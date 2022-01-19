@@ -7,7 +7,7 @@ To run a container on a new X server:
   x11docker IMAGE
   x11docker [OPTIONS] IMAGE [COMMAND]
   x11docker [OPTIONS] -- IMAGE [COMMAND [ARG1 ARG2 ...]]
-  x11docker [OPTIONS] -- RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
+  x11docker [OPTIONS] -- CUSTOM_RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
 To run a host application on a new X server:
   x11docker [OPTIONS] --exe COMMAND
   x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
@@ -27,7 +27,7 @@ Optional features:
   * Wayland support
   * Language locale creation
   * Several init systems and DBus in container
-  * Support of several container runtimes
+  * Support of several container runtimes and backends
 Focus on security:
   * Avoids X security leaks using additional X servers.
   * Container user is same as host user to avoid root in container.
@@ -45,6 +45,8 @@ Dependencies on host:
   Depending on chosen options x11docker might need some additional tools.
   It checks for them on startup and shows messages if some are missing.
   Core list of recommended tools:
+   * Most recommended: Provide image x11docker/xserver to run X in container.
+  Otherwise provide on host:
    * Recommended to allow security and convenience:
        X servers: xpra Xephyr nxagent 
        X tools:   xauth xclip xrandr xhost xinit
@@ -70,6 +72,10 @@ Basic settings:
                        In that case important for automatic X server choice.
  -i, --interactive     Run with an interactive tty to allow shell commands.
                        Useful with commands like bash.
+     --xc [=yes|no]    Run X server in container of x11docker/xserver.
+                       Experimental stage yet. Defaults to yes.
+                       No fallback to other options is done if --xc is not
+                       possible with other chosen options.
 
 Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
@@ -78,11 +84,9 @@ Host integration:
  -g, --gpu             GPU access for hardware accelerated OpenGL rendering. 
                        Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
- -I, --network [=NET]  Allow internet access. (Currently enabled by default,
-                       will change in future.)
+ -I, --network [=NET]  Allow internet access.
                        For optional argument NET see Docker documentation
                        of docker run option --network.
-                       --network=none disables internet access. (future default)
  -l, --lang [=LOCALE]  Set language variable LANG=LOCALE in container.
                        Without arg LOCALE host variable --lang=$LANG is used.
                        If LOCALE is missing in image, x11docker generates it
@@ -111,27 +115,24 @@ X server options:
                        Least overhead of all X server options.
                        Some apps may fail due to restricted untrusted cookies.
                        Remove restrictions with option --clipboard.
+ -a, --xpra            Nested X server supporting seamless and --desktop mode.
+     --xpra2           Like --xpra --xc, but runs xpra client on host.
+ -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
+     --xpra2-xwayland  Like --xpra2, but supports option --gpu.
  -n, --nxagent         Nested X server supporting seamless and --desktop mode.
                        Faster than --xpra, but can have compositing issues.
- -Y, --weston-xwayland Desktop mode like --xephyr, but supports option --gpu.
-                       Runs from console, within X and within Wayland.
  -y, --xephyr          Nested X server for --desktop mode. Without --desktop
                        a host window manager will be provided (option --wm).
+ -Y, --weston-xwayland Desktop mode like --xephyr, but supports option --gpu.
+                       Runs from console, within X and within Wayland.
  -x, --xorg            Core Xorg server. Runs ootb from console.
                        Switch tty with <CTRL><ALT><F1>....<F12>. Always switch
                        to a black tty before switching to X to avoid crashes.
- -a, --xpra            Nested X server supporting seamless and --desktop mode.
- -A, --xpra-xwayland   Like --xpra, but supports option --gpu.
 
 Special X server options:
-     --kwin-xwayland   Like --weston-xwayland, but using kwin_wayland
  -t, --tty             Terminal only mode. Does not run an X or Wayland server.
-     --xdummy          Invisible X server using dummy video driver.
      --xvfb            Invisible X server using Xvfb.
-                       --xdummy and --xvfb can be used for custom  VNC access.
-                       Output of environment variables on stdout. (--showenv)
-                       Along with option --gpu an invisible setup with Weston,
-                       Xwayland and xdotool is used (instead of Xdummy or Xvfb).
+                       Can be used for custom access with xpra or VNC.
  -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
      --xwin            X server to run in Cygwin/X on MS Windows.
 
@@ -174,20 +175,24 @@ X and Wayland special configuration:
                        Default is yes except for --nxagent. Can cause or
                        fix issues with some applications on nxagent.
      --display=N       Use display number N for new X server.
-     --iglx            Use indirect rendering for OpenGL. (Currently works with
-                       closed source nvidia driver only, bug in MESA libgl.)
+     --iglx            Use indirect rendering for OpenGL / GPU access.
+                       For --xorg only. Needs Xorg>=1.20.8
+                       Can be used instead of --gpu.
      --keymap=LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
      --no-auth         Allow access to X for everyone. Security risk!
-     --vt=N            Use vt / tty N (regarded by --xorg only).
+     --vt [=N]         Use vt / tty N. Regarded by --xorg only.
+                       Without N automatically search an unused tty.
      --westonini=FILE  Custom weston.ini for --weston and --weston-xwayland.
      --xhost [=STR]    Set "xhost STR" on new X server (see 'man xhost').
                        Without STR will set:  +SI:localuser:$USER
                        (Use with care. '--xhost=+' allows access for everyone).
-     --xoverip         Connect to X over TCP network. For special setups only.
+     --xoverip         Connect to X over TCP network. For special setups only,
+                       usually only enabled by x11docker itself.
                        Only supported by a subset of X server options.
+                       Needs option --network.
      --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
-                       --xpra, --xvfb and --xdummy, no for other X servers.
+                       --xpra and --xvfb, no for other X servers.
                        Needed to allow custom access with xpra. 
 
 Container user settings:
@@ -240,9 +245,9 @@ Container init system, elogind and DBus daemon:
 
 Container special configuration:
      --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
-                       Default: docker.
+                       Default: docker. (Fallbacks to podman and nerdctl.)
                        For rootless mode podman is recommended.
-                       For rootful podman or nerdctl use sudo or option --pw.
+                       For rootful podman or nerdctl run as root or with sudo.
                        For rootless docker set DOCKER_HOST accordingly.
                        Rootless docker and rootless nerdctl do not support
                        option --home and work not well with option --share.
@@ -256,6 +261,7 @@ Container special configuration:
                          crun:         Fast replacement for runc written in C.
                          nvidia:       Runtime for nvidia/nvidia-docker images.
                          kata-runtime: Runtime using a QEMU VM.
+                         sysbox-runc:  Runtime for powerful root in container.
      --shell=SHELL     Set preferred user shell. Example: --shell=/bin/zsh
      --snap            Enable support for Docker in snap.
      --stdin           Forward stdin of x11docker to container command.
@@ -286,22 +292,20 @@ Miscellaneous:
      --preset=FILE     Read a set of predefined options stored in file FILE.
                        Useful to shortcut often used option combinations.
                        FILE is searched in directory /etc/x11docker/preset,
-                       or in directory ~/.config/x11docker/preset or absolute.
-                       Multiple lines in FILE are allowed.
-                       Comment lines must begin with #
-     --pw [=FRONTEND]  Choose frontend for password prompt. Possible FRONTEND:
-                         su sudo gksu gksudo lxsu lxsudo kdesu kdesudo
-                         pkexec beesu none
-                       If FRONTEND is not specified, one of sudo or su is used.
-                       This allows to choose between rootful or rootless mode
-                       of nerdctl and podman.
+                       or in directory ~/.config/x11docker/preset.
+                        - Multiple lines in FILE are allowed.
+                        - Comment lines must begin with #
+                        - Local presets supersede global ones in /etc
+                       Special case: A preset file with file name 'default'
+                       will be applied automatically for all x11docker sessions.
      
 Output of parseable information on stdout:
-  Get output e.g. with:  read xenv < <(x11docker --showenv x11docker/check)
-     --showenv         Print new $DISPLAY, $XAUTHORITY and $WAYLAND_DISPLAY.
-     --showid          Print container ID.
-     --showinfofile    Print path to internal x11docker info storage file.
-     --showpid1        Print host PID of container PID 1.
+  Get output e.g. with: read xenv < <(x11docker --printenv x11docker/check)
+  Optional argument FILE allows to print the information into a file.
+     --printenv [=FILE]        Print variables to access new display.
+     --printid [=FILE]         Print container ID.
+     --printinfofile [=FILE]   Print path to internal x11docker info storage.
+     --printpid1 [=FILE]       Print host PID of container PID 1.
 
 Verbosity options:
  -D, --debug           Debug mode: Show some less verbose debug output
@@ -311,7 +315,7 @@ Verbosity options:
  -V                    Be verbose with colored output. 
 
 Installation options and cleanup (need root permissions):
-     --install         Install x11docker and x11docker-gui from current folder.
+     --install         Install x11docker from current folder.
                        Useful to install from an extracted zip file.
      --update          Download and install latest release from github.
      --update-master   Download and install latest master version from github.
@@ -330,6 +334,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 6.10.0
+x11docker version: 7.0.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
