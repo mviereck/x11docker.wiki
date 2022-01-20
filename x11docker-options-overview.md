@@ -69,13 +69,16 @@ Options: (short options do not accept arguments)
 
 Basic settings:
  -d, --desktop         Indicate a desktop environment in image.
-                       In that case important for automatic X server choice.
  -i, --interactive     Run with an interactive tty to allow shell commands.
                        Useful with commands like bash.
      --xc [=yes|no]    Run X server in container of x11docker/xserver.
-                       Experimental stage yet. Defaults to yes.
-                       No fallback to other options is done if --xc is not
-                       possible with other chosen options.
+     --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
+                       Default: docker. (Fallbacks to podman and nerdctl.)
+                       For rootless mode podman is recommended.
+                       For rootful podman or nerdctl run as root or with sudo.
+                       For rootless docker set DOCKER_HOST accordingly.
+                       Rootless docker and rootless nerdctl do not support
+                       option --home and do work not well with option --share.
 
 Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
@@ -135,6 +138,7 @@ Special X server options:
                        Can be used for custom access with xpra or VNC.
  -X, --xwayland        Blanc Xwayland, needs a running Wayland compositor.
      --xwin            X server to run in Cygwin/X on MS Windows.
+     --runx            X server wrapper for VcXsrv and Xwin on MS Windows.
 
 Wayland instead of X:
  -W, --wayland         Automatically set up a Wayland environment.
@@ -244,13 +248,6 @@ Container init system, elogind and DBus daemon:
                        used with one of --init=openrc|runit|sysvinit
 
 Container special configuration:
-     --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
-                       Default: docker. (Fallbacks to podman and nerdctl.)
-                       For rootless mode podman is recommended.
-                       For rootful podman or nerdctl run as root or with sudo.
-                       For rootless docker set DOCKER_HOST accordingly.
-                       Rootless docker and rootless nerdctl do not support
-                       option --home and work not well with option --share.
      --env VAR=value   Set custom environment variable VAR=value
      --name=NAME       Specify container name NAME.
      --no-entrypoint   Disable ENTRYPOINT in image to allow other commands, too
@@ -334,6 +331,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.0.0
+x11docker version: 7.0.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
