@@ -9,11 +9,12 @@ To run a container on a new X server:
   x11docker [OPTIONS] -- IMAGE [COMMAND [ARG1 ARG2 ...]]
   x11docker [OPTIONS] -- CUSTOM_RUN_OPTIONS -- IMAGE [COMMAND [ARG1 ARG2 ...]]
 To run a host application on a new X server:
-  x11docker [OPTIONS] --exe COMMAND
-  x11docker [OPTIONS] --exe -- COMMAND [ARG1 ARG2 ...]
+  x11docker [OPTIONS] --backend=host COMMAND
+  x11docker [OPTIONS] --backend=host -- COMMAND [ARG1 ARG2 ...]
+  x11docker [OPTIONS] --backend=host -- -- COMMAND [ARG1 ARG2 ...] -- [ARG3]
 To run only an empty new X server:
   x11docker [OPTIONS] --xonly
-  
+
 x11docker always runs a fresh container from image and discards it afterwards.
 Runs on Linux and (with some restrictions) on MS Windows. Not adapted for macOS.
 
@@ -48,7 +49,7 @@ Dependencies on host:
    * Most recommended: Provide image x11docker/xserver to run X in container.
   Otherwise provide on host:
    * Recommended to allow security and convenience:
-       X servers: xpra Xephyr nxagent 
+       X servers: xpra Xephyr nxagent
        X tools:   xauth xclip xrandr xhost xinit
    * Advanced GPU support: weston Xwayland xpra xdotool
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
@@ -59,32 +60,36 @@ Dependencies in image:
    --pulseaudio: Needs pulseaudio on host and pulseaudio client libs in image.
    --printer: Needs cups on host and cups client libs in image.
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
-  
+
 Options: (short options do not accept arguments)
      --help            Display this message and exit.
- -e, --exe             Execute host application instead of a container.
      --license         Show license of x11docker (MIT) and exit.
      --version         Show x11docker version and exit.
-     --xonly           Only start empty X server.
 
 Basic settings:
  -d, --desktop         Indicate a desktop environment in image.
  -i, --interactive     Run with an interactive tty to allow shell commands.
                        Useful with commands like bash.
+     --backend=BACKEND  Container backend to use. BACKEND can be:
+                         docker  (recommended for rootful) (default)
+                         podman  (recommended for rootless and rootful)
+                         nerdctl
+                       Other backends: (no real containers)
+                         host   Run a host application.
+                         proot  Run in a rootfs file system. (rootless)
+                                Either specify path to rootfs as IMAGENAME,
+                                or provide one to call with 'image-name' at
+                                ~/.local/share/x11docker/ROOTFS/image-name
+                       Tool 'image2rootfs' helps to create a rootfs from docker
+                       images: https://github.com/mviereck/image2rootfs
      --xc [=yes|no]    Run X server in container of x11docker/xserver.
-     --backend=BACKEND   Container backend to use: docker, podman or nerdctl.
-                       Default: docker. (Fallbacks to podman and nerdctl.)
-                       For rootless mode podman is recommended.
-                       For rootful podman or nerdctl run as root or with sudo.
-                       For rootless docker set DOCKER_HOST accordingly.
-                       Rootless docker and rootless nerdctl do not support
-                       option --home and do work not well with option --share.
+     --xonly           Only start empty X server.
 
 Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
                        with ALSA_CARD. List of available sound cards: aplay -l
  -c, --clipboard       Share clipboard. Graphical clips with --xpra only.
- -g, --gpu             GPU access for hardware accelerated OpenGL rendering. 
+ -g, --gpu             GPU access for hardware accelerated OpenGL rendering.
                        Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
  -I, --network [=NET]  Allow internet access.
@@ -197,7 +202,7 @@ X and Wayland special configuration:
                        Needs option --network.
      --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
                        --xpra and --xvfb, no for other X servers.
-                       Needed to allow custom access with xpra. 
+                       Needed to allow custom access with xpra.
 
 Container user settings:
      --group-add=GROUP Add container user to group GROUP.
@@ -221,22 +226,20 @@ Container capabilities:
   Custom capabilities can be added with --cap-add=CAP after  --
      --cap-default     Allow default container capabilities.
                        Includes --newprivileges=yes.
-     --hostipc         Sets run option --ipc=host. Disables IPC namespacing.
-                       Severe reduction of container isolation! Shares
-                       host interprocess communication and shared memory.
-                       Allows MIT-SHM extension of X servers.
-     --limit [=FACTOR] Limit CPU and RAM usage of container to 
+     --ipc [=ARG]      Without ARG sets run option --ipc=host. (Discouraged)
+                       For other possible ARG see docker run reference.
+     --limit [=FACTOR] Limit CPU and RAM usage of container to
                        currently free RAM x FACTOR and available CPUs x FACTOR.
-                       Allowed range is 0 < FACTOR <= 1. 
+                       Allowed range is 0 < FACTOR <= 1.
                        Default for --limit without argument FACTOR: 0.5
-     --newprivileges [=yes|no|auto]  Set or unset run option 
+     --newprivileges [=yes|no|auto]  Set or unset run option
                        --security-opt=no-new-privileges. Default with no
                        argument is 'yes'. Default for most cases is 'no'.
 
 Container init system, elogind and DBus daemon:
      --dbus [=system]  Run DBus user session daemon for container command.
-                       With argument 'system' also run a DBus system daemon. 
-                       (To run a DBus system daemon rather use one of 
+                       With argument 'system' also run a DBus system daemon.
+                       (To run a DBus system daemon rather use one of
                         --init=systemd|openrc|runit|sysvinit )
      --hostdbus        Connect to DBus user session from host.
      --init [=INITSYSTEM] Run an init system as PID 1 in container. Solves the
@@ -263,22 +266,22 @@ Container special configuration:
      --snap            Enable support for Docker in snap.
      --stdin           Forward stdin of x11docker to container command.
      --workdir=DIR     Set working directory DIR.
-     
+
 Additional commands: (You might need to move them to background with 'CMD &'.)
      --runasroot=CMD   Run command CMD as root in container.
-     --runasuser=CMD   Run command CMD with user privileges in container 
+     --runasuser=CMD   Run command CMD with user privileges in container
                        before running image command.
      --runfromhost=CMD Run host command CMD on new X server.
 
 Miscellaneous:
-     --build IMAGE     Build an image from a Dockerfile from x11docker 
+     --build IMAGE     Build an image from a Dockerfile from x11docker
                        repository. Example: 'x11docker --build x11docker/fvwm'
                        Works for all repositories beginning with 'dockerfile'
                        at https://github.com/mviereck?tab=repositories
                        Regards (only) option --backend=BACKEND.
      --cachebasedir=DIR  Custom base folder for cache files.
      --homebasedir=DIR   Custom base folder for option --home.
-     --enforce-i       Run x11docker in interactive bash mode to allow tty 
+     --enforce-i       Run x11docker in interactive bash mode to allow tty
                        access. Can help to run weston-launch on special systems.
      --fallback [=yes|no]  Allow or deny fallbacks if a chosen option cannot
                        be fulfilled. By default fallbacks are allowed.
@@ -295,7 +298,7 @@ Miscellaneous:
                         - Local presets supersede global ones in /etc
                        Special case: A preset file with file name 'default'
                        will be applied automatically for all x11docker sessions.
-     
+
 Output of parseable information on stdout:
   Get output e.g. with: read xenv < <(x11docker --printenv x11docker/check)
   Optional argument FILE allows to print the information into a file.
@@ -309,7 +312,7 @@ Verbosity options:
                        and enable rigorous error control.
  -q, --quiet           Suppress x11docker terminal messages.
  -v, --verbose         Be verbose. Output of x11docker.log on stderr.
- -V                    Be verbose with colored output. 
+ -V                    Be verbose with colored output.
 
 Installation options and cleanup (need root permissions):
      --install         Install x11docker from current folder.
@@ -322,7 +325,7 @@ Installation options and cleanup (need root permissions):
                        Terminates currently running x11docker containers, too.
                        Regards (only) option --backend=BACKEND.
 --update, --update-master and --remove regard a possible custom installation
-path different from default /usr/bin directory. 
+path different from default /usr/bin directory.
 Additional options are disregarded.
 
 Exit codes:
@@ -331,6 +334,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.0.1
+x11docker version: 7.1.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
