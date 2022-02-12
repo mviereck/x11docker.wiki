@@ -2,7 +2,7 @@
 To provide containerized applications as HTML5 web applications, you need `xpra` and `websockify`. Example:
 ```
 #! /bin/bash
-read Xenv < <(x11docker --xvfb x11docker/lxde pcmanfm)
+read Xenv < <(x11docker --xvfb --printenv x11docker/lxde pcmanfm)
 echo $Xenv && export $Xenv
 # replace "start" with "start-desktop" to forward a desktop environment
 xpra start $DISPLAY --use-display \
