@@ -24,7 +24,7 @@ Example for an SSH setup with xpra:
 # Docker container runs on invisible Xvfb display.
 # (for X server options other than --xvfb or --xdummy also add options --showenv and --xtest).
 
-read Xenv < <(x11docker --xvfb --display=30 x11docker/lxde pcmanfm)
+read Xenv < <(x11docker --xvfb --printenv --display=30 x11docker/lxde pcmanfm)
 
 # Output of new X environment, just for info
 # (You can drop `--display=30` in command above if you provide DISPLAY
@@ -63,7 +63,7 @@ IMAGECOMMAND="x11docker/lxde lxterminal"   # Change to desired image name and co
 
 # Runs x11docker on remote server. Reads new X environment variables from its output.
 # (for X server options other than --xvfb or --xdummy add options --showenv --xtest).
-read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb $IMAGECOMMAND)
+read Xenv < <(ssh -f $HOSTNAME -- x11docker --xvfb --printenv $IMAGECOMMAND)
 
 # extract DISPLAY from new X environment
 Newdisplay=$(sh -c "export $Xenv ; echo \$DISPLAY")
