@@ -6,7 +6,7 @@ For setups with x11docker it is recommended to rather use [SSH access](https://g
 Sample setup to provide an x11docker session with VNC:
 ```
 #! /bin/bash
-read Xenv < <(x11docker --xdummy --showenv x11docker/lxde)
+read Xenv < <(x11docker --xvfb --printenv --showenv x11docker/lxde)
 env $Xenv x11vnc -noshm -forever -localhost -rfbport 5910
 ```
 In another terminal, start VNC viewer with `vncviewer localhost:5910`.
