@@ -51,15 +51,15 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--nxagent` | √ | √ | - | √ |
 | `--hostdisplay` | √ | - | √ | √ |
 | `--xorg` | - | √ | √ | √ |
-| `--xpra-xwayland` | √ | √ | √ | - |
-| `--weston-xwayland` | - | √ | √ | - |
-| `--kwin-xwayland` | - | √ | √ | - |
-| `--xwayland` | - | √ | √ | - |
+| `--xpra-xwayland` | √ | √ | √ | >=470.x |
+| `--weston-xwayland` | - | √ | √ | >=470.x |
+| `--kwin-xwayland` | - | √ | √ | >=470.x |
+| `--xwayland` | - | √ | √ | >=470.x |
 | `--xvfb` | - | √ | - | √ |
 | `--xdummy` | - | √ | - | √ |
-| `--weston` | - | √ | √ | - |
-| `--kwin` | - | √ | √ | - |
-| `--hostwayland` | √ | - | √ | - |
+| `--weston` | - | √ | √ | >=470.x |
+| `--kwin` | - | √ | √ | >=470.x |
+| `--hostwayland` | √ | - | √ | >=470.x |
 | `--runx` | √ | √ | √ | √ (with XWin) |
 | `--xwin` | √ | √ | √ | √ |
 
