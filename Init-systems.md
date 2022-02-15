@@ -26,8 +26,7 @@ chmod +x tini-static
 ```
 ### systemd
 `--init=systemd`: Runs init system systemd in container.
- - This includes option `--sharecgroup` that shares `/sys/fs/cgroup` with container.
- - Old systemd versions also need quite insecure and discouraged option `--sys-admin`.
+ - With cpgroupv1 this includes option `--sharecgroup` that shares `/sys/fs/cgroup` with container.
  - Example: ` x11docker --init=systemd --desktop x11docker/lxde`
 ### OpenRC
 `--init=openrc`: Runs init system OpenRC in container. 
@@ -44,7 +43,7 @@ chmod +x tini-static
 
 ## elogind
 `elogind` is not an init system, but allows to run applications without `systemd` that otherwise would depend on `systemd-logind`. 
- - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit` and with option `--dbus-system`. 
+ - x11docker automatically supports [`elogind`](https://github.com/elogind/elogind) in container with init system options `--init=openrc|runit|sysvinit` and with option `--dbus=system`. 
    - `elogind` also needs option `--sharecgroup`. 
  - Dependencies in image: `elogind` and `libpam-elogind`.
 
