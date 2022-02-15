@@ -55,8 +55,8 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--weston-xwayland` | - | √ | √ | - |
 | `--kwin-xwayland` | - | √ | √ | - |
 | `--xwayland` | - | √ | √ | - |
-| `--xvfb` | - | √ | (√) | √ |
-| `--xdummy` | - | √ | (√) | √ |
+| `--xvfb` | - | √ | - | √ |
+| `--xdummy` | - | √ | - | √ |
 | `--weston` | - | √ | √ | - |
 | `--kwin` | - | √ | √ | - |
 | `--hostwayland` | √ | - | √ | - |
