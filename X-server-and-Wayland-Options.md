@@ -7,6 +7,7 @@ For a base of recommended dependencies and their package names see [Dependencies
 
  - Instead of installing dependencies on host you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all recommended packages except `Xorg`.
    - X server options available with `x11docker/xserver`: `--xpra` `--xpra2` `--xpra2-xwayland` `--nxagent` `--xephyr` `--weston-xwayland` `--weston` `--xwayland` `--xvfb`
+   - Please install recommended tools `xauth` `xclip` `xrandr` `xdpyinfo` nonetheless.
 
 ## Recommended base
 | | Dependencies on host | Available options |
