@@ -13,7 +13,7 @@ For a base of recommended dependencies and their package names see [Dependencies
 | --- | --- | --- |
 | Minimal base | `Xorg` (probably already installed) | `--hostdisplay` <br> `--xorg` |
 | Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
-| Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
+| Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver <470.x)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
 | Recommended tools<br>(used in background) | `xauth` `xclip` `xrandr` `xdpyinfo` | |
 | Image containg most X servers and tools | [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) | 
 
