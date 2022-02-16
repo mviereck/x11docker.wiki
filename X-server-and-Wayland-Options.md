@@ -5,18 +5,20 @@ If no X server option is specified, x11docker will automatically choose the best
 # Dependencies
 For a base of recommended dependencies and their package names see [Dependencies - Recommended base](https://github.com/mviereck/x11docker/wiki/dependencies#recommended-base).
 
- - Instead of installing dependencies on host you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all recommended packages except `Xorg`.
-   - X server options available with `x11docker/xserver`: `--xpra` `--xpra2` `--xpra2-xwayland` `--nxagent` `--xephyr` `--weston-xwayland` `--weston` `--xwayland` `--xvfb`
-   - Please install recommended tools `xauth` `xclip` `xrandr` `xdpyinfo` nonetheless.
+## Image x11docker/xserver
+Instead of installing dependencies on host you can provide image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all recommended packages except `Xorg`.
+ - Please install recommended tools `xauth` `xclip` `xrandr` `xdpyinfo` on host nonetheless.
+ - Running from console is not possible using image `x11docker/xserver` but only nested in an already running X or Wayland session.
+   To run directly from console you need `Xorg` or `weston`+`Xwayland` on host.
 
 ## Recommended base
 | | Dependencies on host | Available options |
 | --- | --- | --- |
 | Minimal base | `Xorg` (probably already installed) | `--hostdisplay` <br> `--xorg` |
-| Recommended base | `xpra` `Xephyr` | `--xpra` <br> `--xephyr` |
+| Recommended base | `xpra` `Xephyr` or `nxagent`| `--xpra` <br> `--xephyr` <br> `--nxagent` |
 | Recommended base<br>for `--gpu`<br> (except for proprietary<br>NVIDIA driver <470.x)| `xpra` `weston` `Xwayland` `xdotool` | `--xpra-xwayland` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--wayland` |
 | Recommended tools<br>(used in background) | `xauth` `xclip` `xrandr` `xdpyinfo` | |
-| Image containg most X servers and tools | [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) | 
+| Image providing most X servers | Image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) and <br> an already running X server <br> or Wayland compositor. <br>(Optionally also `xpra` <br> for `--xpra2` and `--xpra2-xwayland`). | `--xpra` <br> `--xpra2` <br> `--xpra2-xwayland` <br> `--nxagent` <br> `--xephyr` <br> `--weston-xwayland` <br> `--weston` <br> `--xwayland` <br> `--xvfb` |
 
 
 ## Dependencies of all X server and Wayland options
@@ -34,7 +36,6 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--kwin-xwayland` | `kwin_wayland` `Xwayland` | √ | √ | √ |
 | `--xwayland` | `Xwayland` | - | √ | - |
 | `--xvfb` | `Xvfb` | √ | √ | √ |
-| `--xdummy` | dummy video driver | √ | √ | √ |
 | `--weston` | `weston` | √ | √ | √ |
 | `--kwin` | `kwin_wayland` | √ | √ | √ |
 | `--hostwayland` | - | - | √ | - |
@@ -57,7 +58,6 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--kwin-xwayland` | - | √ | √ | >=470.x |
 | `--xwayland` | - | √ | √ | >=470.x |
 | `--xvfb` | - | √ | - | √ |
-| `--xdummy` | - | √ | - | √ |
 | `--weston` | - | √ | √ | >=470.x |
 | `--kwin` | - | √ | √ | >=470.x |
 | `--hostwayland` | √ | - | √ | >=470.x |
@@ -78,7 +78,7 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--weston-xwayland` | All-rounder: can run nested on X or Wayland in a window or on its own from console. <br> Supports GPU acceleration, scaling (2x, 3x, 4x ...) and display rotation (0°, 90°, 180°, 270°, flipped, flipped-90°, ...). |
 | `--kwin-xwayland` | Like `--weston-xwayland`, but uses KWin instead of Weston. <br> Runs in X, in Wayland and from console. |
 | `--xwayland` | Core Xwayland needs a Wayland environment to run in. <br> Fullscreen display can be moved around with `[META][LMB]`. |
-| `--xdummy` `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). <br> Output of environment variables on stdout (`--showenv`). <br>With option `--gpu` a setup with Weston, Xwayland and xdotool is used (instead of Xdummy or Xvfb) and runs on X only. |
+| `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). <br> Output of environment variables with `--printenv`. |
 | `--runx` | Runs X server XWin or VcXsrv for MS Windows. |
 | `--xwin` | X server XWin for MS Windows. Can be used in Cygwin/X. |
 | `--tty` | Run without X or Wayland. |
