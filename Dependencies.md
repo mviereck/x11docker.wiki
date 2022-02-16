@@ -8,10 +8,9 @@
 `bash`, `docker` (or `podman`) and `Xorg` (or `Xwayland`)
  - `bash`: Shell interpreter `bash`.
    - Already installed on most common linux distributions.
- - `docker`: Has to be installed.
+ - `docker` or `podman`: Has to be installed.
    - Look at your distributions package management or at [Docker website](https://www.docker.com/). 
    - Common package names are `docker-ce`, `docker.io` or just `docker`.
-   - Alternative: [Experimental support for `podman`](https://github.com/mviereck/x11docker/issues/255). 
  - An `X` server. 
    - Probably already installed. 
    - As a rule of thumb: If you have a desktop and can move your mouse, you already have an `X` server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
@@ -22,27 +21,27 @@ Some of them are probably already installed on your system.
 
 Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
- - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host.
+ - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host except a few X tools.
  - If you prefer to install on host, check this package list for your distribution:
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
-|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils` <br> or image `x11docker/xserver` and `xauth` `xclip` `x11-xserver-utils` `x11-utils` |
+|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo` <br>  or image `x11docker/xserver` and `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo` |
+|Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils` <br>  or image `x11docker/xserver` and `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils` |
+|Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` <br>  or image `x11docker/xserver` and `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` |
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool`
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool`|
-|Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool`|
-|Fedora<br>CentOS<br>openSUSE|`weston` `xorg-x11-server-xwayland` `xdotool`|
-|Alpine|`weston` `xorg-server-xwayland` `xdotool`|
+|Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool` <br>  or image `x11docker/xserver` and `xdotool` |
+|Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool` <br>  or image `x11docker/xserver` and `xdotool` |
+|Fedora<br>CentOS<br>openSUSE|`weston` `xorg-x11-server-xwayland` `xdotool` <br>  or image `x11docker/xserver` and `xdotool`|
+|Alpine|`weston` `xorg-server-xwayland` `xdotool`<br>  or image `x11docker/xserver` and `xdotool` |
 
-Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host.
+Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host for driver version <470.x.
 
 ## Extended dependency description
 Don't worry, you probably rarely need the following bunch of information.
@@ -127,7 +126,6 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
 |`xwininfo`|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
-|(Dummy video driver for `--xpra` and `--xdummy`)|`xserver-xorg-video-dummy`|`xf86-video-dummy`|`xorg-x11-drv-dummy`|`xf86-video-dummy`|
 |(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
 
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
