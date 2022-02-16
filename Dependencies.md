@@ -22,7 +22,6 @@ Some of them are probably already installed on your system.
 Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
  - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host except a few X tools.
- - If you prefer to install on host, check this package list for your distribution:
 
 |System|Package names|
 |---|---|
