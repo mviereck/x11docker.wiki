@@ -89,9 +89,13 @@ Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
                        with ALSA_CARD. List of available sound cards: aplay -l
  -c, --clipboard       Share clipboard. Graphical clips with --xpra only.
- -g, --gpu             GPU access for hardware accelerated OpenGL rendering.
+ -g, --gpu [=yes|no|iglx|virgl] GPU access for hardware accelerated OpenGL.
                        Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
+                       Direct rendering supported by few X server options only.
+                       Arg 'iglx' enables indirect rendering (--xorg only).
+                       Arg 'virgl' allows GPU access for all X servers, but
+                       with limited performance and with --xc only.
  -I, --network [=NET]  Allow internet access.
                        For optional argument NET see Docker documentation
                        of docker run option --network.
@@ -103,7 +107,8 @@ Host integration:
  -P, --printer [=MODE] Share host printers through CUPS server.
                        Optional MODE can be 'socket' or 'tcp'. Default: socket
  -p, --pulseaudio [=MODE]  Sound with pulseaudio. Needs 'pulseaudio' on host
-                       and in image. Optional arg MODE can be 'socket' or 'tcp'.
+                       and in image. Optional arg MODE can be 'socket', 'tcp'
+                       or 'host'. tcp mode needs network access with --network.
      --webcam          Share host webcam device files.
 
 Shared host folders or volumes:
@@ -184,9 +189,6 @@ X and Wayland special configuration:
                        Default is yes except for --nxagent. Can cause or
                        fix issues with some applications on nxagent.
      --display=N       Use display number N for new X server.
-     --iglx            Use indirect rendering for OpenGL / GPU access.
-                       For --xorg only. Needs Xorg>=1.20.8
-                       Can be used instead of --gpu.
      --keymap=LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
      --no-auth         Allow access to X for everyone. Security risk!
@@ -334,6 +336,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.1.0
+x11docker version: 7.1.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
