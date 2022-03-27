@@ -54,7 +54,7 @@ Some feature options have additional dependencies on host and/or in image.
 |Option|Dependencies on host|[Dependencies in image](#dependencies-in-image)|
 |---|---|---|
 |`--clipboard`|`xclip` or `xsel` | - |
-|`--dbus`<br>`--hostdbus`<br>`--dbus-system` | - | `dbus` |
+|`--dbus`<br>`--hostdbus` | - | `dbus` |
 |`--gpu` | - | MESA OpenGL drivers |
 |`--gpu` with NVIDIA | - |look at [wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) |
 |`--init=INITSYSTEM`| - | Chosen init system |
