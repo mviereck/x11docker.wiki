@@ -53,7 +53,7 @@ Some feature options have additional dependencies on host and/or in image.
 
 |Option|Dependencies on host|[Dependencies in image](#dependencies-in-image)|
 |---|---|---|
-|`--clipboard`|`xclip` or `xsel` | - |
+|`--clipboard`|`xclip` | - |
 |`--dbus`<br>`--hostdbus` | - | `dbus` |
 |`--gpu` | - | MESA OpenGL drivers |
 |`--gpu` with NVIDIA | - |look at [wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) |
@@ -121,7 +121,6 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
 |`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
 |`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
-|`xsel`|`xsel`|`xsel`|`xsel`|`xsel`|
 |`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
 |`xwininfo`|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
