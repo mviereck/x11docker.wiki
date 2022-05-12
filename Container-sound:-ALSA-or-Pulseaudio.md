@@ -75,4 +75,4 @@ If pulseaudio runs as a system wide daemon on host, `LC_ALL=C pactl info` shows 
 Note that such a setup is [discouraged](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/).
  - By default pulseaudio runs under an unprivileged user. 
  - If pulseaudio runs as a system wide daemon, the [TCP](#pulseaudio-over-tcp) setup works. 
- - To share the system socket `/var/run/pulse/native`, the container user must be added to group `--pulse-access`. `PULSE_COOKIE` is not needed in that case. 
+ - To share the system socket `/var/run/pulse/native`, the container user must be added to group `pulse-access` with `--group-add pulse-access`. `PULSE_COOKIE` is not needed in that case. 
