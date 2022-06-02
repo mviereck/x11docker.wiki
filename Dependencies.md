@@ -72,7 +72,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 |Option|Debian and<br>Ubuntu<br>images|Arch<br>images|Fedora<br>images|Alpine<br>images|
 |---|---|---|---|---|
 |`--gpu` *|`mesa-utils`<br>`mesa-utils-extra`|`mesa-demos`|`glx-utils`<br>`mesa-dri-drivers`|`mesa-demos`<br>`mesa-dri-ati`<br>`mesa-dri-intel`<br>`mesa-dri-nouveau`<br>`mesa-dri-swrast`|
-|`--gpu` Video decoding support <br> (va-driver might need to be the same version as on host) |`libxv1`<br>`va-driver-all`|`libxv`<br>`libva`<br>`libva-intel-driver `<br>`libva-vdpau-driver`|`libXv`<br>`libva`<br>`libva-intel-hybrid-driver`<br>`libva-vdpau-driver`|`libxv`<br>`libva`<br>`libva-glx`<br>`libva-intel-driver`<br>`libva-vdpau-driver`|
+|`--gpu` Video decoding support <br> (VA-API and VDPAU) |`libxv1`<br>`va-driver-all` <br> `vdpau-driver-all` |`libxv`<br>`libva`<br>`libva-intel-driver `<br>`libva-vdpau-driver`|`libXv`<br>`libva`<br>`libva-intel-hybrid-driver`<br>`libva-vdpau-driver`|`libxv`<br>`libva`<br>`libva-glx`<br>`libva-intel-driver`<br>`libva-vdpau-driver`|
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
 |`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
@@ -80,7 +80,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 |`--init=systemd`|`systemd-sysv`|`systemd`|`systemd`|-|
 |`--init=sysvinit`|`sysvinit-core`|-|-|-|
 |`--init=openrc`|`sysvinit-core` `openrc`|-|-|`openrc`|
-|`--init=runit`|`runit-init` or `runit-sysv` or `sysvinit-core` and `runit`|-|-|`runit`|
+|`--init=runit`|`runit-init` or `runit-sysv` <br>  or `sysvinit-core` and `runit`|-|-|`runit`|
 
  - `*` Option `--gpu`: The dependency list covers open source MESA video drivers. [Proprietary closed source NVIDIA drivers](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) need some manual setup.
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
