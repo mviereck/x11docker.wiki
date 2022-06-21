@@ -45,13 +45,13 @@ Dependencies on host:
   docker, podman or nerdctl.
   Depending on chosen options x11docker might need some additional tools.
   It checks for them on startup and shows messages if some are missing.
-  Core list of recommended tools:
-   * Most recommended: Provide image x11docker/xserver to run X in container.
+   * Most recommended: Provide image x11docker/xserver to run X or Wayland
+     in container. The image contains all X related dependencies.
   Otherwise provide on host:
    * Recommended to allow security and convenience:
-       X servers: xpra Xephyr nxagent
+       X servers: xpra Xephyr nxagent Xorg
        X tools:   xauth xclip xrandr xhost xinit
-   * Advanced GPU support: weston Xwayland xpra xdotool
+   * Additional for advanced GPU support: weston Xwayland xpra xdotool
   See also: https://github.com/mviereck/x11docker/wiki/Dependencies
 
 Dependencies in image:
@@ -82,6 +82,11 @@ Basic settings:
                                 ~/.local/share/x11docker/ROOTFS/image-name
                        Tool 'image2rootfs' helps to create a rootfs from docker
                        images: https://github.com/mviereck/image2rootfs
+     --rootless [=yes|no]  Use (or disallow) rootless backend.
+                       Default behaviour without option --rootless:
+                       --backend=docker: rootful unless DOCKER_HOST is set.
+                       --backend=podman: rootless except started as root.
+                       --backend=nerdctl: rootless except started as root
      --xc [=yes|no|BACKEND]  Run X server in container of x11docker/xserver.
                        BACKEND can specify one of docker|podman|nerdctl.
      --xonly           Only start empty X server.
@@ -89,7 +94,7 @@ Basic settings:
 Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
                        with ALSA_CARD. List of available sound cards: aplay -l
- -c, --clipboard       Share clipboard. Graphical clips with --xpra only.
+ -c, --clipboard       Share clipboard.
  -g, --gpu [=yes|no|iglx|virgl] GPU access for hardware accelerated OpenGL.
                        Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
@@ -97,9 +102,9 @@ Host integration:
                        Arg 'iglx' enables indirect rendering (--xorg only).
                        Arg 'virgl' allows GPU access for all X servers, but
                        with limited performance and with --xc only.
- -I, --network [=NET]  Allow internet access.
-                       For optional argument NET see Docker documentation
-                       of docker run option --network.
+ -I, --network [=NET]  Allow internet access. (i.e. allow Docker default.)
+                       For optional argument NET see Docker documentation of
+                       docker run option --network. Docker default is bridge.
  -l, --lang [=LOCALE]  Set language variable LANG=LOCALE in container.
                        Without arg LOCALE host variable --lang=$LANG is used.
                        If LOCALE is missing in image, x11docker generates it
@@ -172,10 +177,8 @@ X and Wayland appearance options:
                        Allowed values: 0, 90, 180, 270, flipped, flipped-90,
                        flipped-180, flipped-270.  (flipped means mirrored)
      --scale=N         Scale/zoom factor N for xpra, Xorg or Weston.
-                       Allowed for --xpra, --xorg --xpra-xwayland: 0.25...8.0.
+                       Allowed for --xpra* and --xorg: 0.25...8.0.
                        Allowed for --weston and --weston-xwayland: 1...9.
-                       (Mismatching font sizes can be adjusted with --dpi).
-                       Odd resolutions with --xorg might need --scale=1.
      --size=WxH        Screen size of new X server (e.g. 800x600).
  -w, --wm [=ARG]       Provide a host window manager to container applications.
                        Possible ARG:
@@ -193,8 +196,7 @@ X and Wayland special configuration:
      --keymap=LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
      --no-auth         Allow access to X for everyone. Security risk!
-     --vt [=N]         Use vt / tty N. Regarded by --xorg only.
-                       Without N automatically search an unused tty.
+     --vt [=N]         Use vt / tty N. Without N search an unused tty.
      --westonini=FILE  Custom weston.ini for --weston and --weston-xwayland.
      --xhost [=STR]    Set "xhost STR" on new X server (see 'man xhost').
                        Without STR will set:  +SI:localuser:$USER
@@ -337,6 +339,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.1.4
+x11docker version: 7.2.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
