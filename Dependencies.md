@@ -53,7 +53,7 @@ Some feature options have additional dependencies on host and/or in image.
 
 |Option|Dependencies on host|[Dependencies in image](#dependencies-in-image)|
 |---|---|---|
-|`--clipboard`|`xclip` | - |
+|`--clipboard`|`xclip` <br> (`xbindkeys`) | - |
 |`--dbus`<br>`--hostdbus` | - | `dbus` |
 |`--gpu` | - | MESA OpenGL drivers |
 |`--gpu` with NVIDIA | - |look at [wiki: NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container) |
@@ -108,6 +108,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
 |`wget`|`wget`|`wget`|`wget`|`wget`|
 |`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
+|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|
 |`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
 |`xdg-desktop-icon`<br>`xdg-icon-resource`|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
 |`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
