@@ -1,6 +1,8 @@
 ```
 x11docker: Run GUI applications and desktop environments in containers.
-           Supports docker, podman and nerdctl.
+           Supports docker, podman, nerdctl and proot.
+           Can run X servers from host or in containers of x11docker/xserver.
+           Can also provide X servers to host applications.
 
 Usage:
 To run a container on a new X server:
@@ -94,7 +96,17 @@ Basic settings:
 Host integration:
      --alsa [=ALSA_CARD]  Sound with ALSA. You can define a desired sound card
                        with ALSA_CARD. List of available sound cards: aplay -l
- -c, --clipboard       Share clipboard.
+ -c, --clipboard [=yes|no|oneway|superv|altv] Share clipboard with host. 
+                       Possible arguments:
+                         yes:    Share clipboard in both directions.
+                                 Includes middle-mouse-click selection.
+                         oneway: Copy clipboard from container to host only.
+                                 Includes middle-mouse-click selection.
+                         superv: Keys [SUPER][v] copy clipboard from host to 
+                                 container. Does not copy middle-mouse-click
+                                 to container. Otherwise same as 'oneway'.
+                         altv:   Same as 'superv' but using keys [ALT][v].
+                         no:     Do not share clipboard.
  -g, --gpu [=yes|no|iglx|virgl] GPU access for hardware accelerated OpenGL.
                        Works best with open source drivers on host and in image.
                        For closed source nvidia drivers regard terminal output.
@@ -188,6 +200,12 @@ X and Wayland appearance options:
  -F, --xfishtank       Show fish tank on new X server.
 
 X and Wayland special configuration:
+     --checkwindow [=ARG]  Run container until all X windows are closed.
+                       If ARG is provided, run container as long as 'grep' can
+                       find ARG in output of 'xwininfo -root -children'.
+                       This option helps to keep alive containers with
+                       self-forking applications like gnome-terminal
+                       or to stop endless running ones like chromium.
      --clean-xhost     Disable xhost access policies on host display.
      --composite [=yes|no]  Enable or disable X extension Composite.
                        Default is yes except for --nxagent. Can cause or
@@ -339,6 +357,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.2.0
+x11docker version: 7.3.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
