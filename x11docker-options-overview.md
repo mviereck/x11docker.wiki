@@ -225,7 +225,7 @@ X and Wayland special configuration:
                        Needs option --network.
      --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
                        --xpra and --xvfb, no for other X servers.
-                       Needed to allow custom access with xpra.
+                       Needed to allow keyboard and mouse control with xpra.
 
 Container user settings:
      --group-add=GROUP Add container user to group GROUP.
@@ -357,6 +357,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.3.0
+x11docker version: 7.3.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
