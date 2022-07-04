@@ -102,7 +102,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`pulseaudio`|-|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
 |`python2`|-|`python2`|`python2`|`python2`|`python2`|
 |`python3`|-|`python3`|`python`|`python3`|`python3`|
-|`setxkbmap`|-|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
+|`setxkbmap`|+|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
 |`tar`|-|`tar`|`tar`|`tar`|`tar`|
 |`unzip`|-|`unzip`|`unzip`|`unzip`|`unzip`|
 |`vainfo`|+|`vainfo`|`libva-utils`|`libva-utils`|`libva-utils`|
@@ -126,6 +126,6 @@ Table of all possibly needed commands and their package names for all possible x
 |`Xvfb`|+|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|+|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
 |`xwininfo`|+|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
-|(Debian X wrapper for `--xorg`)|+|`xserver-xorg-legacy`|-|-|-|
+|(Debian X wrapper<br>for `--xorg`)|+|`xserver-xorg-legacy`|-|-|-|
 
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
