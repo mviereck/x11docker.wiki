@@ -88,7 +88,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 ### Table of all packages
 Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
 
-|command (alphabetic order)|Provided by<br>image<br>`x11docker/xserver`|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
+|command (alphabetic order)|Provided<br>by image<br>`x11docker/`<br>`xserver`|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
 |---|---|---|---|---|---|
 |`curl`|-|`curl`|`curl`|`curl`|`curl`|
 |`cvt`|+|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
