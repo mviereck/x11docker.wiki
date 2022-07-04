@@ -88,45 +88,44 @@ Images don't have obliging dependencies except for some x11docker feature option
 ### Table of all packages
 Table of all possibly needed commands and their package names for all possible x11docker options. Note that you probably never need them all.
 
-|command (alphabetic order)|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
-|---|---|---|---|---|
-|`curl`|`curl`|`curl`|`curl`|`curl`|
-|`cvt`|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
-|`dbus-launch`|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
-|`docker`|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
-|`kwin_wayland`|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
-|`lpstat`|`cups`|`cups`|`cups`|`cups`|
-|`nxagent`|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
-|`perl`|`perl`|`perl`|`perl`|`perl`|
-|`podman`|`podman`|`podman`|`podman`|`podman`|
-|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
-|`python2`|`python2`|`python2`|`python2`|`python2`|
-|`python3`|`python3`|`python`|`python3`|`python3`|
-|`setxkbmap`|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
-|`tar`|`tar`|`tar`|`tar`|`tar`|
-|`unzip`|`unzip`|`unzip`|`unzip`|`unzip`|
-|`vainfo`|`vainfo`|`libva-utils`|`libva-utils`|`libva-utils`|
-|`weston`|`weston`|`weston`|`weston`|`weston`|
-|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
-|`wget`|`wget`|`wget`|`wget`|`wget`|
-|`xauth`|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
-|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|
-|`xclip`|`xclip`|`xclip`|`xclip`|`xclip`|
-|`xdg-desktop-icon`<br>`xdg-icon-resource`|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
-|`xdotool`|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
-|`xdpyinfo`|`x11-utils`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
-|`Xephyr`|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
-|`xfishtank`|`xfishtank`|-|-|-|
-|`xhost`|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
-|`xkbcomp`|`x11-xkb-utils`|`xorg-xkbcomp`|`xorg-x11-xkb-utils`|`xkbcomp`|
-|`xinit`|`xinit`|`xorg-xinit`|`xorg-x11-xinit`|`xinit`|
-|`Xnest`|`xnest`|`xorg-server-xnest`|`xorg-x11-server-Xnest`|`xorg-server-xnest`|
-|`Xorg`|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
-|`xpra`|`xpra`|`xpra`|`xpra`|`xpra`|
-|`xrandr`|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
-|`Xvfb`|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
-|`Xwayland`|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
-|`xwininfo`|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
-|(Debian X wrapper for `--xorg`)|`xserver-xorg-legacy`|-|-|-|
+|command (alphabetic order)|Provided by<br>image<br>`x11docker/xserver`|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
+|---|---|---|---|---|---|
+|`curl`|-|`curl`|`curl`|`curl`|`curl`|
+|`cvt`|+|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
+|`dbus-launch`|-|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
+|`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
+|`kwin_wayland`|+|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
+|`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
+|`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
+|`perl`|-|`perl`|`perl`|`perl`|`perl`|
+|`podman`|-|`podman`|`podman`|`podman`|`podman`|
+|`pulseaudio`|-|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
+|`python2`|-|`python2`|`python2`|`python2`|`python2`|
+|`python3`|-|`python3`|`python`|`python3`|`python3`|
+|`setxkbmap`|-|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
+|`tar`|-|`tar`|`tar`|`tar`|`tar`|
+|`unzip`|-|`unzip`|`unzip`|`unzip`|`unzip`|
+|`vainfo`|+|`vainfo`|`libva-utils`|`libva-utils`|`libva-utils`|
+|`weston`|+|`weston`|`weston`|`weston`|`weston`|
+|`wmctrl`|+|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
+|`wget`|+|`wget`|`wget`|`wget`|`wget`|
+|`xauth`|+|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
+|`xbindkeys`|+|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|
+|`xclip`|+|`xclip`|`xclip`|`xclip`|`xclip`|
+|`xdg-desktop-icon`<br>`xdg-icon-resource`|-|`xdg-utils`|`xdg-utils`|`xdg-utils`|`xdg-utils`|
+|`xdotool`|+|`xdotool`|`xdotool`|`xdotool`|`xdotool`|
+|`xdpyinfo`|+|`x11-utils`|`xorg-xdpyinfo`|`xorg-x11-utils`|`xdpyinfo`|
+|`Xephyr`|+|`xserver-xephyr`|`xorg-server-xephyr`|`xorg-x11-server-Xephyr`|`xorg-server-xephyr`|
+|`xfishtank`|+|`xfishtank`|-|-|-|
+|`xhost`|+|`x11-xserver-utils`|`xorg-xhost`|`xorg-x11-server-utils`|`xhost`|
+|`xkbcomp`|+|`x11-xkb-utils`|`xorg-xkbcomp`|`xorg-x11-xkb-utils`|`xkbcomp`|
+|`xinit`|+|`xinit`|`xorg-xinit`|`xorg-x11-xinit`|`xinit`|
+|`Xorg`|+|`xorg`|`xorg-server`|`xorg-x11-server`|`xorg-server`|
+|`xpra`|+|`xpra`|`xpra`|`xpra`|`xpra`|
+|`xrandr`|+|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
+|`Xvfb`|+|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
+|`Xwayland`|+|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
+|`xwininfo`|+|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
+|(Debian X wrapper for `--xorg`)|+|`xserver-xorg-legacy`|-|-|-|
 
  - Missing entries `-` indicate that the distribution does not provide an appropriate package.
