@@ -357,6 +357,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.3.1
+x11docker version: 7.3.2
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
