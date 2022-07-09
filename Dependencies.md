@@ -103,6 +103,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`python2`|-|`python2`|`python2`|`python2`|`python2`|
 |`python3`|-|`python3`|`python`|`python3`|`python3`|
 |`setxkbmap`|+|`x11-xkb-utils`|`xorg-setxkbmap`|`xorg-x11-xkb-utils`|`setxkbmap`|
+|`socat`|-|`socat`|`socat`|`socat`|`socat`|
 |`tar`|-|`tar`|`tar`|`tar`|`tar`|
 |`unzip`|-|`unzip`|`unzip`|`unzip`|`unzip`|
 |`vainfo`|+|`vainfo`|`libva-utils`|`libva-utils`|`libva-utils`|
