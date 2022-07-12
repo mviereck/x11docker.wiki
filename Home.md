@@ -49,6 +49,9 @@ This wiki provides some additional information.
    - [ROS with Docker](https://tuw-cpsg.github.io/tutorials/docker-ros/)
  - TechUpBusiness: 
    - [Running GUI apps securely in docker.](https://medium.com/@techupbusiness/running-gui-apps-securely-in-docker-sandbox-5d945288929b)
+#### Presentations
+ - Diego Rondini:
+   - [Challenges of using Containers to Run Graphical Embedded Systems](https://elinux.org/images/6/6c/ELC_2019_-_Graphical_Containers_on_Embedded_Presentation.pdf)
 
 #### [xkcd](https://xkcd.com) comics
 ##### [Sandboxing cycle](https://xkcd.com/2044/)
