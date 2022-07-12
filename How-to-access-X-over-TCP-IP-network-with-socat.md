@@ -10,7 +10,7 @@ sleep 1
 DISPLAY=127.0.0.1:2 xterm
 ```
 Pitfall: This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. But `-listen tcp` cannot be restricted to localhost only by itself but always listens to `0.0.0.0`. For this reason `-listen tcp` is disabled by default in most X server setups.
-Access restrictions can be set with X authentication cookies. This can be weakened or disabled with `xhost` settings.
+Access restriction can be set with an X authentication cookie. This can be weakened or disabled with `xhost` settings.
 
 ## `socat`
 If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. One advantage compared to `-listen tcp` is that it can be restricted to `localhost` access.
