@@ -48,7 +48,7 @@
 
 [How to access CUPS printer](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
 
-[How to: X over TCP/IP](https://github.com/mviereck/x11docker/wiki/How-to-access-X-over-TCP-IP-network)
+[How to: X over TCP/IP](https://github.com/mviereck/x11docker/wiki/How-to-access-X-over-TCP-IP-network-with-socat)
 
 [How to access host DBus](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
 
