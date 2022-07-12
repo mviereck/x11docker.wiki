@@ -36,7 +36,7 @@
 ### Setups without x11docker
 [How to provide X display](https://github.com/mviereck/x11docker/wiki/Short-setups-to-provide-X-display-to-container)
 
-[X authentication](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error))
+[How to: X authentication](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error))
 
 [How to provide Wayland](https://github.com/mviereck/x11docker/wiki/How-to-provide-Wayland-socket-to-docker-container)
 
@@ -47,6 +47,8 @@
 [How to share webcam](https://github.com/mviereck/x11docker/wiki/Sharing-webcam-with-container)
 
 [How to access CUPS printer](https://github.com/mviereck/x11docker/wiki/CUPS-printer-in-container)
+
+[How to: X over TCP/IP](https://github.com/mviereck/x11docker/wiki/How-to-access-X-over-TCP-IP-network)
 
 [How to access host DBus](https://github.com/mviereck/x11docker/wiki/How-to-connect-container-to-DBus-from-host)
 
