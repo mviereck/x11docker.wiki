@@ -72,9 +72,9 @@ $ xhost
 access control enabled, only authorized clients can connect
 
 # fails as intended
-$ DISPLAY=:111 xterm
+$ DISPLAY=127.0.0.1:111 xterm
 No protocol specified
-xterm: Xt error: Can't open display: :111
+xterm: Xt error: Can't open display: 127.0.0.1:111
 ```
 
  - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way.
