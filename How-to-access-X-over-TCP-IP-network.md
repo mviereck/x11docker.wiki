@@ -38,6 +38,7 @@ srwxrwxrwx 1 root root 0 12. Jul 09:15 /tmp/.X11-unix/X0
 Newdisplaynumber=111
 socat TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tmp/.X11-unix/X0
 ```
+_Note: This setup can only be secure if you use the `localhost` IP `127.0.0.1`. See [Security note](#security-note) below._
  - Try to access X over TCP/IP with the new display number:
 ```
 DISPLAY=127.0.0.1:111 xterm
@@ -114,4 +115,4 @@ As long as `socat` bind the TCP socket to `localhost` / `127.0.0.1`, there might
 
 However, if you set up an outgoing network connection with a public IP address, it will not be entirely secure even if you disable `xhost` settings and set up a cookie as described above.
 
-The issue is: If a client accesses X over IP with the cookie, he is allowed to set `xhost +` and thus breaking up the security setup done above.
+The issue is: If an authorizied client accesses X over IP with the cookie, he is allowed to set `xhost +` and thus disabling authorization at all.
