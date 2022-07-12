@@ -52,7 +52,7 @@ xauth -f $Cookiefile generate :$Displaynumber . trusted timeout 3600
  - This X feature needs X extension `SECURITY`. Normally it is enabled by default. You can check this with `xdpyinfo | grep SECURITY`.
 
 ### Special case: Start X server with empty cookie
-It is possible to start the X server with an empty cookie file and to generate the cookie afterwards. The X server will have no access  restriction until the cookie is ceated:
+It is possible to start the X server with an empty cookie file and to generate the cookie afterwards. The X server will have no access  restriction until the cookie is created:
 ```
 Cookiefile=~/mycookie
 Displaynumber=100
