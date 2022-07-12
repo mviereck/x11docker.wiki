@@ -108,3 +108,10 @@ echo "$Cookie" | xauth -i -f ~/mycookie nmerge -
 DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 ```
 Hurray, it works! However, this connection is still unencrypted and as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server.
+
+## Security note
+As long as `socat` bind the TCP socket to `localhost` / `127.0.0.1`, there might be no way to access X from outside even if `xhost +` is set. At least in my test runs I could not access it even if trying to access with my local ethernet IP adress (e.g. `DISPLAY=192.168.178.30:111`).
+
+However, if you set up an outgoing network connection with a public IP address, it will not be entirely secure even if you disable `xhost` settings and set up a cookie as described above.
+
+The issue is: If a client accesses X over IP with the cookie, he is allowed to set `xhost +` and thus breaking up the security setup done above.
