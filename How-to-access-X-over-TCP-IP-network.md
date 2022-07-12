@@ -20,7 +20,7 @@ DISPLAY=127.0.0.1:2 xterm
 Pitfall: This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed the outer world. For this reason `-listen tcp` is disabled by default in most X server setups.
 
 ## `socat`
-If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like mostly your host `Xorg`), you can use `socat` to provide TCP/IP access.
+If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access.
 Example:
  - Check current `DISPLAY`:
 ```
