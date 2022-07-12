@@ -1,16 +1,7 @@
 # How to access X over TCP/IP
 In few cases it is desireable to access an X server with an IP adress over TCP/IP instead of using a unix socket.
 
-## Alternatives to `socat`
-### `ssh -X`
-One might want to access an X server on a remote system similar to `ssh -X`. In fact, for most remote cases `ssh -X` (or `ssh -Y`)  is already a satisfying solution. Bonus: The connection is encrypted.
-`ssh -X` does not access a remote X server but provides the local X server to the remote system.
-
-### `xpra`, `X2go`, `nx-libs`
-[`xpra`](https://www.xpra.org/) is a great tool for remote access.
-Also have a look at [X2go](https://wiki.x2go.org/doku.php)  and `nx-libs`(https://github.com/ArcticaProject/nx-libs).
-
-### `-listen tcp`
+## `-listen tcp`
 `Xorg` and most other X servers provide deprecated option `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
 Example:
 ```
@@ -18,10 +9,11 @@ Xephyr :2 -listen tcp &
 sleep 1
 DISPLAY=127.0.0.1:2 xterm
 ```
-Pitfall: This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. For this reason `-listen tcp` is disabled by default in most X server setups.
+Pitfall: This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. But `-listen tcp` cannot be restricted to localhost only by itself but always listens to `0.0.0.0`. For this reason `-listen tcp` is disabled by default in most X server setups.
+Access restrictions can be set with X authentication cookies. This can be weakened or disabled with `xhost` settings.
 
 ## `socat`
-If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access.
+If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. One advantage compared to `-listen tcp` is that it can be restricted to `localhost` access.
 Example:
  - Check current `DISPLAY`:
 ```
@@ -69,7 +61,7 @@ No protocol specified
 xterm: Xt error: Can't open display: 127.0.0.1:111
 ```
 
- - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way because this would expose your local X server unencrypted to the world outside and is a major security risk. In worst case `xhost +` is set and would allow arbitrary access for everyone around the world.
+ - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME` if you have used a public IP instead of `localhost`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way because this would expose your local X server unencrypted to the world outside and is a major security risk. In worst case `xhost +` is set and would allow arbitrary access for everyone around the world.
 ```
 # DEAR CHILDS, DON'T TRY THIS AT HOME
 $ xhost +
@@ -108,7 +100,7 @@ echo "$Cookie" | xauth -i -f ~/mycookie nmerge -
 ```
 DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 ```
-Hurray, it works! However, this connection is still unencrypted and almost as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server. Only if using `localhost` / `127.0.0.1` the `socat` setup is more secure than a `-listen tcp` setup.
+Hurray, it works! However, this connection is still unencrypted and almost as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server. Only if using `localhost` / `127.0.0.1` this `socat` setup is more secure than a `-listen tcp` setup.
 
 ### Disable GPU access
 Unfortunately applications somehow freeze if they try to access the GPU through the `socat` connection. It seems they wait forever on some sort of event. Enable software rendering with `LIBGL_ALWAYS_SOFTWARE=1`. Example:
