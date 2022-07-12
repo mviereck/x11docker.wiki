@@ -36,7 +36,7 @@ srwxrwxrwx 1 root root 0 12. Jul 09:15 /tmp/.X11-unix/X0
  - Create a TCP/IP connection with `socat`. Use a custom new display number:
 ```
 Newdisplaynumber=111
-socat -d TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tmp/.X11-unix/X0
+socat TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tmp/.X11-unix/X0
 ```
  - Try to access X over TCP/IP with the new display number:
 ```
