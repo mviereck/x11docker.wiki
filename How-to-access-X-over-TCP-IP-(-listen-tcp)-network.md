@@ -107,3 +107,4 @@ echo "$Cookie" | xauth -i -f ~/mycookie nmerge -
 ```
 DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 ```
+Hurray, it works! However, this connection is still unencrypted and as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server.
