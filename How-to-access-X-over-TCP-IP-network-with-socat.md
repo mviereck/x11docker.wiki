@@ -1,15 +1,16 @@
 # How to access X over TCP/IP
 In few cases it is desireable to access an X server with an IP adress over TCP/IP instead of using a unix socket.
 
-## `ssh -X`
+## Alternatives to `socat`
+### `ssh -X`
 One might want to access an X server on a remote system similar to `ssh -X`. In fact, for most remote cases `ssh -X` (or `ssh -Y`)  is already a satisfying solution. Bonus: The connection is encrypted.
 `ssh -X` does not access a remote X server but provides the local X server to the remote system.
 
-## `xpra`, `X2go`, `nx-libs`
+### `xpra`, `X2go`, `nx-libs`
 [`xpra`](https://www.xpra.org/) is a great tool for remote access.
 Also have a look at [X2go](https://wiki.x2go.org/doku.php)  and `nx-libs`(https://github.com/ArcticaProject/nx-libs).
 
-## `-listen tcp`
+### `-listen tcp`
 `Xorg` and most other X servers provide deprecated option `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
 Example:
 ```
@@ -110,7 +111,7 @@ DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 ```
 Hurray, it works! However, this connection is still unencrypted and as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server.
 
-## Security note
+### Security note
 As long as `socat` bind the TCP socket to `localhost` / `127.0.0.1`, there might be no way to access X from outside even if `xhost +` is set. At least in my test runs I could not access it even if trying to access with my local ethernet IP adress (e.g. `DISPLAY=192.168.178.30:111`).
 
 However, if you set up an outgoing network connection with a public IP address, it will not be entirely secure even if you disable `xhost` settings and set up a cookie as described above.
