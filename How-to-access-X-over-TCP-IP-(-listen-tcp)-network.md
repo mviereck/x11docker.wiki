@@ -80,14 +80,14 @@ xterm: Xt error: Can't open display: :111
  - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way.
 
 ### XAUTHORITY cookie based access
-Better than using `xhost` is to set up an X authentication cookie. Some information is given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
+Better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
 
  - Let's bake a cookie:
 ```
 # remove cookie file if it exists
 rm ~/mycookie
 
-# Generate a trusted cookie that has to be used within 3600 seconds the first time. It is provided by the X server.
+# Let Xorg generate a trusted cookie that has to be used within 3600 seconds the first time.
 xauth -i -f ~/mycookie generate $DISPLAY . trusted timeout 3600
 
 # Extract part of cookie without DISPLAY and hostname information
