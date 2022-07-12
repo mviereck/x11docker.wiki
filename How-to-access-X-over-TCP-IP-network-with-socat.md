@@ -118,4 +118,4 @@ However, if you set up an outgoing network connection with a public IP address, 
 
 The issue is: If an authorizied client accesses X over IP with the cookie, he is allowed to set `xhost +` and thus disabling authorization at all.
 
-This is at least true for the `socat` setup where the X server itself is not aware that it is also accessed over TCP. If the setup is done with `-listen tcp` instead, the X server should deny `xhost` commands from outside and allow local clients only to change `xhost` settings. _(Needs to be tested.)_
+This is at least true for the `socat` setup where the X server itself is not aware that it is also accessed over TCP. If the setup is done with `-listen tcp` instead, the X server should deny `xhost` commands from outside and allow local clients only to change `xhost` settings. _(Needs to be verified.)_
