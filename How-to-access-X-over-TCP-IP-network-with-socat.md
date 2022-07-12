@@ -41,21 +41,21 @@ DISPLAY=127.0.0.1:111 xterm
 
 At this point you might or might not get an X authentication issue. Don't let this happen randomly but check X access:
 ```
-$ DISPLAY=:0 xhost
+$ xhost
 access control enabled, only authorized clients can connect
 SI:localuser:lauscher
 ```
  - It seems my debian system has allowed X access for local user `lauscher` (me).  Let's disable this local user based access:
 ```
-# disallow local user access
+$ # disallow local user access
 $ xhost -SI:localuser:lauscher
 localuser:lauscher being removed from access control list
 
-# check
+$ # check
 $ xhost
 access control enabled, only authorized clients can connect
 
-# fails as intended
+$ # fails as intended
 $ DISPLAY=127.0.0.1:111 xterm
 No protocol specified
 xterm: Xt error: Can't open display: 127.0.0.1:111
@@ -63,11 +63,11 @@ xterm: Xt error: Can't open display: 127.0.0.1:111
 
  - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME` if you have used a public IP instead of `localhost`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way because this would expose your local X server unencrypted to the world outside and is a major security risk. In worst case `xhost +` is set and would allow arbitrary access for everyone around the world.
 ```
-# DEAR CHILDS, DON'T TRY THIS AT HOME
+$ # DEAR CHILDS, DON'T TRY THIS AT HOME
 $ xhost +
 access control disabled, clients can connect from any host
 
-# revoke
+$ # revoke
 $ xhost -
 access control enabled, only authorized clients can connect
 ```
