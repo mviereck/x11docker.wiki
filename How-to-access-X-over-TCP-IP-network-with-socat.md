@@ -112,7 +112,7 @@ DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 Hurray, it works! However, this connection is still unencrypted and as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server.
 
 ### Disable GPU access
-Unfortunately applications somehow freeze if they try to access the GPU through the `socat` connection. Enable software rendering with `LIBGL_ALWAYS_SOFTWARE=1`. Example:
+Unfortunately applications somehow freeze if they try to access the GPU through the `socat` connection. It seems they wait forever on some sort of event. Enable software rendering with `LIBGL_ALWAYS_SOFTWARE=1`. Example:
 ```
 DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie LIBGL_ALWAYS_SOFTWARE=1 glxgears
 ```
