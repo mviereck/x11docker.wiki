@@ -1,3 +1,5 @@
+_This article is currently work in progress. Hints and test reports are appreciated!_
+
 # How to access X over TCP/IP
 In few cases it is desireable to access an X server with an IP adress over TCP/IP instead of using a unix socket.
 
