@@ -44,11 +44,24 @@ socat TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tm
 ```
 DISPLAY=127.0.0.1:111 xterm
 ```
+At this point you might or might not get an X authentication issue. Don't let this happen randomly but check X authentication. 
 
-## `xhost` based access
+## `xhost` based authentication
+`xhost` does not restrict X access but allows additional access to an X server that is protected otherwise by cookie authentication.
+It opens holes into X security settings.
+ - In general I recommend to use X cookie authentication only and to disable all `xhost` based access. This is especially true for all local setups.
+ - In one setup `xhost` is to be preferred over cookie authentication: 
+   - If a remote client is allowed to access the X server, the hostname or IP of the remote client should be allowed with `xhost`. 
+   - If it would be authenticated with a cookie instead, the cookie could be (ab)used from other IP addresses, too.
+   - Remember that the traffic is unencrypted and a sniffer could extract the cookie.
+ - Note that for a useful `xhost` setup the X server must be configured to use a cookie as well, even if the cookie is not provided to any client at all. Otherwise the X server would have no authentication setup that would cause him to refuse connections.
+ - Local X clients can change `xhost` settings. Remote clients can not.
+   - This is only true for `-listen tcp` setups. 
+   - With a `socat` TCP/IP setup the X server is not aware that it is accessed over TCP and believes that every client is a local one. 
 
-At this point you might or might not get an X authentication issue. Don't let this happen randomly but check X access:
+Now a follow-up for the `socat` TCP/IP setup:
 ```
+$ # check current settings
 $ xhost
 access control enabled, only authorized clients can connect
 SI:localuser:lauscher
@@ -69,7 +82,10 @@ No protocol specified
 xterm: Xt error: Can't open display: 127.0.0.1:111
 ```
 
- - At this point you might allow access for a remote system with something like `xhost +inet:IP` or `xhost +SI:hostname:HOSTNAME` if you have used a public IP instead of `localhost`. See `man xhost` for details. However, `xhost` based access is insecure and discouraged. I won't go further this way because this would expose your local X server unencrypted to the world outside and is a major security risk. In worst case `xhost +` is set and would allow arbitrary access for everyone around the world.
+### xhost +
+In worst case `xhost +` is set and would allow arbitrary access for everyone around the world. This is fatal for `-listen tcp` setups.
+The `socat` TCP/IP setup is not affected but should be set up with `localhost` / `127.0.0.1` only.
+
 ```
 $ # DEAR CHILDS, DON'T TRY THIS AT HOME
 $ xhost +
@@ -79,6 +95,7 @@ $ # revoke
 $ xhost -
 access control enabled, only authorized clients can connect
 ```
+Note that every local X client is allowed to set `xhost +`.
 
 ## XAUTHORITY cookie based access
 Better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
