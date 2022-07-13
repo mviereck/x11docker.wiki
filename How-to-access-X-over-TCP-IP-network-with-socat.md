@@ -4,19 +4,25 @@ _This article is currently work in progress. Hints and test reports are apprecia
 In few cases it is desireable to access an X server with an IP adress over TCP/IP instead of using a unix socket.
 
 ## `-listen tcp`
-`Xorg` and most other X servers provide deprecated option `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
+`Xorg` and most other X servers provide (deprecated option) `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
 Example:
 ```
 Xephyr :2 -listen tcp &
 sleep 1
 DISPLAY=127.0.0.1:2 xterm
 ```
-Pitfall: This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. But `-listen tcp` cannot be restricted to localhost only by itself but always listens to `0.0.0.0`. For this reason `-listen tcp` is disabled by default in most X server setups.
-Access restriction can be set with an X authentication cookie. This can be weakened or disabled with `xhost` settings.
+Pitfalls:
+ - This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. For this reason `-listen tcp` is disabled by default in most X server setups.
+ - `-listen tcp` cannot be restricted to localhost but listens to all incoming connections with the mask `0.0.0.0`.
+So a proper authentication setup is needed.
+   - While there is basically no proper way to restrict access within localhost, it is possible to allow remote access for specified IP addresses only using `xhost`. 
 
-## `socat`
-If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. One advantage compared to `-listen tcp` is that it can be restricted to `localhost` access.
-Example:
+## `socat` TCP/IP setup
+If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. 
+ - One advantage compared to `-listen tcp` is that it can be restricted to `localhost` access by using IP `127.0.0.1`.
+ - One disadvantage compared to `-listen tcp` is that remote connection access cannot be configured with `xhost`. Instead, authentication cookies can be used. But if the cookie is given to third parties or stolen by a network sniffer, anyone could connect from anywhere if he provides the cookie.
+
+Example for access to currently running X server:
  - Check current `DISPLAY`:
 ```
 $ echo $DISPLAY
@@ -33,7 +39,6 @@ srwxrwxrwx 1 root root 0 12. Jul 09:15 /tmp/.X11-unix/X0
 Newdisplaynumber=111
 socat TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tmp/.X11-unix/X0
 ```
-_Note: This setup can only be secure if you use the `localhost` IP `127.0.0.1`. See [Security note](#security-note) below._
  - Try to access X over TCP/IP with the new display number:
 ```
 DISPLAY=127.0.0.1:111 xterm
