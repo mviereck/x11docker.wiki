@@ -81,6 +81,7 @@ $ DISPLAY=127.0.0.1:111 xterm
 No protocol specified
 xterm: Xt error: Can't open display: 127.0.0.1:111
 ```
+Below we'll set up a cookie to authenticate X access.
 
 ### xhost +
 In worst case `xhost +` is set and would allow arbitrary access for everyone around the world. This is fatal for `-listen tcp` setups.
