@@ -4,7 +4,7 @@ _This article is currently work in progress. Hints and test reports are apprecia
 In few cases it is desireable to access an X server with an IP adress over TCP/IP instead of using a unix socket.
 
 ## `-listen tcp`
-`Xorg` and most other X servers provide (deprecated option) `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
+`Xorg` and most other X servers provide (deprecated) option `-listen tcp`. With this option enabled an X server can be accessed with an address of the form `IP:DISPLAYNUMBER`. A notable exception that does not support `-listen tcp` is `Xwayland`.
 Example:
 ```
 Xephyr :2 -listen tcp &
@@ -15,7 +15,8 @@ Pitfalls:
  - This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. For this reason `-listen tcp` is disabled by default in most X server setups.
  - `-listen tcp` cannot be restricted to localhost but listens to all incoming connections with the mask `0.0.0.0`.
 So a proper authentication setup is needed.
-   - While there is basically no proper way to restrict access within localhost, it is possible to allow remote access for specified IP addresses only using `xhost`. 
+   - While there is basically no proper way to restrict access within localhost, it is possible to allow remote access for specified IP addresses only using `xhost`.
+   - While remote clients cannot change `xhost` settings, every local client is able to allow access to X for everyone with e.g. `xhost +`.
 
 ## `socat` TCP/IP setup
 If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. 
@@ -44,7 +45,7 @@ socat TCP-LISTEN:$((6000+Newdisplaynumber)),fork,bind=127.0.0.1 UNIX-CONNECT:/tm
 DISPLAY=127.0.0.1:111 xterm
 ```
 
-### `xhost` based access
+## `xhost` based access
 
 At this point you might or might not get an X authentication issue. Don't let this happen randomly but check X access:
 ```
@@ -79,7 +80,7 @@ $ xhost -
 access control enabled, only authorized clients can connect
 ```
 
-### XAUTHORITY cookie based access
+## XAUTHORITY cookie based access
 Better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
 
  - Let's bake a cookie:
