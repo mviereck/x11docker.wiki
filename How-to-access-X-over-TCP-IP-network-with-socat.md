@@ -77,6 +77,8 @@ Better than using `xhost` is to set up an X authentication cookie. Some informat
 
  - Let's bake a cookie:
 ```
+Newdisplaynumber=111
+
 # remove cookie file if it exists
 rm ~/mycookie
 
@@ -90,7 +92,7 @@ Cookie="$(xauth -i -f ~/mycookie list | awk '{print $3}')"
 rm ~/mycookie
 
 # create new cookie file with our new custom display number and extracted cookie part
-xauth -i -f ~/mycookie add :111 MIT-MAGIC-COOKIE-1 "$Cookie"
+xauth -i -f ~/mycookie add :$Newdisplaynumber MIT-MAGIC-COOKIE-1 "$Cookie"
 
 # replace host identification with ffff / family wild
 Cookie="$(xauth -i -f ~/mycookie nlist | sed -e 's/^..../ffff/')"
