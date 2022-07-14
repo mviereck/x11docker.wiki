@@ -46,7 +46,7 @@ DISPLAY=127.0.0.1:111 xterm
 ```
 At this point you might or might not get an X authentication issue. Don't let this happen randomly but check X authentication. 
 
-## `xhost` based authentication
+## check `xhost` based authentication
 `xhost` does not restrict X access but allows additional access to an X server that is protected otherwise by cookie authentication.
 It opens holes into X security settings.
  - In general I recommend to use X cookie authentication only and to disable all `xhost` based access. This is especially true for all local setups.
@@ -59,7 +59,7 @@ It opens holes into X security settings.
    - This is only true for `-listen tcp` setups. 
    - With a `socat` TCP/IP setup the X server is not aware that it is accessed over TCP and believes that every client is a local one. 
 
-Now a follow-up for the `socat` TCP/IP setup:
+Now a follow-up for the `socat` TCP/IP setup to check and remove `xhost` based authentication:
 ```
 $ # check current settings
 $ xhost
@@ -99,7 +99,7 @@ access control enabled, only authorized clients can connect
 Note that every local X client is allowed to set `xhost +`.
 
 ## XAUTHORITY cookie based access
-Better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
+For local setups better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
 
  - Let's bake a cookie:
 ```
@@ -123,6 +123,9 @@ xauth -i -f ~/mycookie add :$Newdisplaynumber MIT-MAGIC-COOKIE-1 "$Cookie"
 # replace host identification with ffff / family wild
 Cookie="$(xauth -i -f ~/mycookie nlist | sed -e 's/^..../ffff/')"
 echo "$Cookie" | xauth -i -f ~/mycookie nmerge -
+
+# restrict access to cookie to current user only
+chmod 600 ~/mycookie
 ```
  - Run with new cookie
 ```
