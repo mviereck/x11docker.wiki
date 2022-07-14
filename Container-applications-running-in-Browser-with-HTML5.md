@@ -1,5 +1,5 @@
 # HTML5 with xpra
-To provide containerized applications as HTML5 web applications, you need `xpra` and `websockify`. Example:
+To provide containerized applications as HTML5 web applications, you need `xpra` and the [xpra HTML5 client](https://github.com/Xpra-org/xpra-html5). Example:
 ```
 #! /bin/bash
 read Xenv < <(x11docker --xvfb --printenv x11docker/lxde pcmanfm)
@@ -9,7 +9,8 @@ xpra start $DISPLAY --use-display \
      --html=on --bind-tcp=localhost:14501 \
      --start-via-proxy=no
 ```
-Now you can access your application at http://localhost:14501. Option settings are possible at http://localhost:14501/connect.html. Further infos at [xpra wiki: HTML5 clients](https://xpra.org/trac/wiki/Clients/HTML5).
+Now you can access your application at http://localhost:14501. Option settings are possible at http://localhost:14501/connect.html. 
+See also the [xpra documentation](https://github.com/Xpra-org/xpra/tree/master/docs).
 
 # HTML5 with GTK3 broadway
 [Broadway](https://developer.gnome.org/gtk3/stable/gtk-broadway.html) is a GTK3 feature to allow HTML5 web applications. Note that it works for GTK3 applications only. The image needs `libgtk-3-bin` (debian) or `gtk3` (Arch Linux) to be installed. A possible setup with x11docker:
