@@ -133,6 +133,10 @@ DISPLAY=127.0.0.1:111 XAUTHORITY=~/mycookie xterm
 ```
 Hurray, it works! However, this connection is still unencrypted and almost as insecure as a `-listen tcp` setup. A sniffer can still intercept the connection and even steal our cute cookie whenever an X client submits it to the X server. Only if using `localhost` / `127.0.0.1` this `socat` setup is more secure than a `-listen tcp` setup.
 
+A cookie can also be used to authenticate remote connections. Issues:
+ - The remote client might give the cookie to a third party. Others could connect remotely, too.
+ - A sniffer might extract the cookie from the unencrypted connection and could use it to access the X server.
+
 ### Disable GPU access
 Unfortunately applications somehow freeze if they try to access the GPU through the `socat` connection. It seems they wait forever on some sort of event. Enable software rendering with `LIBGL_ALWAYS_SOFTWARE=1`. Example:
 ```
