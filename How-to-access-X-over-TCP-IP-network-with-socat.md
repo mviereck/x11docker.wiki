@@ -21,7 +21,7 @@ So a proper authentication setup is needed.
 ## `socat` TCP/IP setup
 If you want to access an X server that does not provide `-listen tcp` (`Xwayland`) or just did not have enabled it during startup (like most likely your host `Xorg`), you can use `socat` to provide TCP/IP access. 
  - One advantage compared to `-listen tcp` is that it can be restricted to `localhost` access by using IP `127.0.0.1`.
- - One disadvantage compared to `-listen tcp` is that remote connection access cannot be configured with `xhost`. Instead, authentication cookies can be used. But if the cookie is given to third parties or stolen by a network sniffer, anyone could connect from anywhere if he provides the cookie.
+ - One disadvantage compared to `-listen tcp` is that remote connection access cannot be configured with `xhost`. (The reason is that the X server is not aware of the TCP setup and believes that every client is a local one.) Instead, authentication cookies can be used. But if the cookie is given to third parties or stolen by a network sniffer, anyone could connect from anywhere if he provides the cookie.
 
 Example for access to currently running X server:
  - Check current `DISPLAY`:
