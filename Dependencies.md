@@ -19,16 +19,16 @@
 This recommended base allows advanced usage of x11docker and an improved X security setup.
 Some of them are probably already installed on your system.
 
-Desired commands: `socat` `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
+Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
  - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host.
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`socat` `xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
-|Arch<br>Manjaro|`socat` `xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS<br>openSUSE|`socat` `xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`socat` `xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
+|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
+|Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool`
