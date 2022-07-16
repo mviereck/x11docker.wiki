@@ -90,6 +90,7 @@ Table of all possibly needed commands and their package names for all possible x
 
 |command (alphabetic order)|Provided<br>by image<br>`x11docker/`<br>`xserver`|apt<br>(.deb)<br>Debian<br>Ubuntu<br>Mint|pacman<br>(.pkg)<br>Arch<br>Manjaro|dnf/yum<br>(.rpm)<br>Fedora<br>CentOS<br>openSUSE|apk<br>(.apk)<br>Alpine|
 |---|---|---|---|---|---|
+|`catatonit`|-|`catatonit`|`catatonit`|`catatonit`|`catatonit`|
 |`curl`|-|`curl`|`curl`|`curl`|`curl`|
 |`cvt`|+|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
 |`dbus-launch`|-|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
