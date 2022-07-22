@@ -87,7 +87,9 @@ The cookie from `XAUTHORITY` cannot be shared immediately but needs some prepara
               [...]
    ```
    Additional note: `--ipc=host` is added to avoid `MIT-SHM` issues. Note that this also reduces container isolation.
-   This is not needed if the X server runs without extension MIT-SHM. You can check that with `xdpyinfo | grep MIT-SHM`.
+   This is not needed if the X server runs without extension MIT-SHM. You can check that with `xdpyinfo | grep MIT-SHM`. 
+   Further info at [MIT-SHM error solutions](https://github.com/jessfraz/dockerfiles/issues/359).
+
 ### Untrusted cookie for container applications
 Consider to use [untrusted cookies](#special-case-request-cookie-from-x-server) for container applications. Cookie generation changes to:
 ```
