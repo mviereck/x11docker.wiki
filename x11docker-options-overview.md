@@ -213,16 +213,25 @@ X and Wayland special configuration:
      --display=N       Use display number N for new X server.
      --keymap=LAYOUT   Set keyboard layout for new X server, e.g. de, us, ru.
                        For possible LAYOUT look at /usr/share/X11/xkb/symbols.
-     --no-auth         Allow access to X for everyone. Security risk!
      --vt [=N]         Use vt / tty N. Without N search an unused tty.
      --westonini=FILE  Custom weston.ini for --weston and --weston-xwayland.
      --xhost [=STR]    Set "xhost STR" on new X server (see 'man xhost').
                        Without STR will set:  +SI:localuser:$USER
                        (Use with care. '--xhost=+' allows access for everyone).
-     --xoverip         Connect to X over TCP network. For special setups only,
-                       usually only enabled by x11docker itself.
-                       Only supported by a subset of X server options.
-                       Needs option --network.
+     --xoverip [=yes|no|listentcp|socat] Connect to X over TCP network. Special
+                       setups only, usually only enabled by x11docker itself.
+                         yes:       Use listentcp if possible, otherwise socat.
+                         no:        Use shared unix socket (default).
+                         listentcp: Use X option '-listen tcp'.
+                         socat:     Use socat to create a fake TCP connection.
+     --xauth [=yes|trusted|untrusted|no] Configure X cookie authentication.
+                       Possible arguments:
+                         yes|trusted: Enable cookie authentication with trusted
+                                    cookies. (General x11docker default.)
+                         untrusted: Untrusted cookie for untrusted apps
+                                    limiting access to X resources.
+                                    Useful to avoid MIT-SHM with --hostdisplay.
+                         no:        Disable cookie authentication. Dangerous!
      --xtest [=yes|no] Enable or disable X extension XTEST. Default is yes for
                        --xpra and --xvfb, no for other X servers.
                        Needed to allow keyboard and mouse control with xpra.
@@ -267,9 +276,15 @@ Container init system, elogind and DBus daemon:
      --hostdbus        Connect to DBus user session from host.
      --init [=INITSYSTEM] Run an init system as PID 1 in container. Solves the
                        zombie reaping issue. INITSYSTEM can be:
-                         tini: Default. Mostly present as docker-init on host.
-                         none: No init system, container command will be PID 1.
-                       Others: systemd, sysvinit, runit, openrc, s6-overlay.
+                         tini:       Default. Mostly present as docker-init
+                                     on host. x11docker might as well use
+                                     catatonit provided by podman.
+                         systemd:    systemd in container.
+                         sysvinit:   sysvinit in container.
+                         runit:      runit in container
+                         openrc:     openrc in container
+                         s6-overlay: s6-overlay in container.
+                         none:       No init system, CMD will be PID 1.
      --sharecgroup     Share /sys/fs/cgroup. Allows elogind in container if
                        used with one of --init=openrc|runit|sysvinit
 
@@ -304,8 +319,6 @@ Miscellaneous:
                        Regards (only) option --backend=BACKEND.
      --cachebasedir=DIR  Custom base folder for cache files.
      --homebasedir=DIR   Custom base folder for option --home.
-     --enforce-i       Run x11docker in interactive bash mode to allow tty
-                       access. Can help to run weston-launch on special systems.
      --fallback [=yes|no]  Allow or deny fallbacks if a chosen option cannot
                        be fulfilled. By default fallbacks are allowed.
      --launcher        Create application launcher with current options
@@ -333,6 +346,7 @@ Output of parseable information on stdout:
 Verbosity options:
  -D, --debug           Debug mode: Show some less verbose debug output
                        and enable rigorous error control.
+     --printcheck      Show dependency check messages.
  -q, --quiet           Suppress x11docker terminal messages.
  -v, --verbose         Be verbose. Output of x11docker.log on stderr.
  -V                    Be verbose with colored output.
@@ -344,7 +358,8 @@ Installation options and cleanup (need root permissions):
      --update-master   Download and install latest master version from github.
      --remove          Remove x11docker from your system. Includes --cleanup.
                        Preserves ~/.local/share/x11docker from option --home.
-     --cleanup         Clean up orphaned containers and cache files.
+     --cleanup         Clean up orphaned containers and cache files. Those
+                       can exist if x11docker still runs on system shutdown.
                        Terminates currently running x11docker containers, too.
                        Regards (only) option --backend=BACKEND.
 --update, --update-master and --remove regard a possible custom installation
@@ -357,6 +372,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.3.2
+x11docker version: 7.4.0
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
