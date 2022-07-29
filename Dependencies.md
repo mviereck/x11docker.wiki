@@ -94,6 +94,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`curl`|-|`curl`|`curl`|`curl`|`curl`|
 |`cvt`|+|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
 |`dbus-launch`|-|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
+|`diff`|-|`diffutils`|`diffutils`|`diffutils`|`diffutils`|
 |`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`kwin_wayland`|+|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
