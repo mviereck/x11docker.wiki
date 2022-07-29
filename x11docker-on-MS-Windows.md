@@ -15,8 +15,8 @@ x11docker on MS Windows provides basic functionality, but misses some features a
 
 ### X server
 x11docker needs an X server on MS Windows. The X server can bei either XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
- - In Cygwin it is enough to install packages `xinit` and `xauth` using the Cygwin installer. That provides X server XWin. 
- - In WSL and WSL2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv or XWin.
+ - In Cygwin it is enough to install packages `xinit`, `xauth` and `xhost` using the Cygwin installer. That provides X server XWin. 
+ - In WSL and WSL2 you need to install [`runx`](https://github.com/mviereck/runx) and `xhost` to provide X server VcXsrv or XWin.
  - In MSYS2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv.
    - In MSYS2 only X server VcXsrv is supported by `runx`. XWin is not supported in MSYS2.
    - Usage in MSYS2 is discouraged because X server access can not be restricted with an authentication cookie.
