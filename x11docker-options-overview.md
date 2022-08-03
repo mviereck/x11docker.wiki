@@ -354,12 +354,14 @@ Verbosity options:
 Installation options and cleanup (need root permissions):
      --install         Install x11docker from current folder.
                        Useful to install from an extracted zip file.
-     --update          Download and install latest release from github.
-     --update-master   Download and install latest master version from github.
+     --update [=diff]  Download and install latest release from github.
+     --update-master [=diff]  Download and install latest master version.
+                       Optional argument 'diff' shows the difference between
+                       installed and new version without installing it.
      --remove          Remove x11docker from your system. Includes --cleanup.
                        Preserves ~/.local/share/x11docker from option --home.
      --cleanup         Clean up orphaned containers and cache files. Those
-                       can exist if x11docker still runs on system shutdown.
+                       can remain if x11docker still runs on system shutdown.
                        Terminates currently running x11docker containers, too.
                        Regards (only) option --backend=BACKEND.
 --update, --update-master and --remove regard a possible custom installation
@@ -372,6 +374,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.4.0
+x11docker version: 7.4.1
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
