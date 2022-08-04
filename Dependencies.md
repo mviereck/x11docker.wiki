@@ -111,7 +111,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`vainfo`|+|`vainfo`|`libva-utils`|`libva-utils`|`libva-utils`|
 |`weston`|+|`weston`|`weston`|`weston`|`weston`|
 |`wmctrl`|+|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
-|`wget`|+|`wget`|`wget`|`wget`|`wget`|
+|`wget`|-|`wget`|`wget`|`wget`|`wget`|
 |`xauth`|+|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xbindkeys`|+|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|
 |`xclip`|+|`xclip`|`xclip`|`xclip`|`xclip`|
