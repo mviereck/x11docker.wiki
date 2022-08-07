@@ -298,7 +298,6 @@ Container special configuration:
                          runc:         Docker default runtime.
                          crun:         Fast replacement for runc written in C.
                          nvidia:       Runtime for nvidia/nvidia-docker images.
-                         kata-runtime: Runtime using a QEMU VM.
                          sysbox-runc:  Runtime for powerful root in container.
      --shell=SHELL     Set preferred user shell. Example: --shell=/bin/zsh
      --snap            Enable support for Docker in snap.
@@ -374,6 +373,6 @@ Exit codes:
   130:   Terminated by ctrl-c
   other: Exit code of command in container
 
-x11docker version: 7.4.1
+x11docker version: 7.4.2
 Please report issues and get help at: https://github.com/mviereck/x11docker
 ```
