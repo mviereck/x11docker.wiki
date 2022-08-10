@@ -15,7 +15,8 @@ Pitfalls:
  - This connection is not encrypted. A sniffer might read X content and inject X11 commands. This might be ok in a local network, but should not be exposed to the outer world. For this reason `-listen tcp` is disabled by default in most X server setups.
  - `-listen tcp` cannot be restricted to localhost but listens to all incoming connections with the mask `0.0.0.0`.
 So a proper authentication setup is needed.
-   - While there is basically no proper way to restrict access within localhost, it is possible to allow remote access for specified IP addresses only using `xhost`.
+   - To allow access restrictions at all, a [Cookie](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)) must be created and specified with X option `-auth`. 
+   - While there is basically no proper way to restrict access within localhost (except using cookies), it is possible to additionally allow remote access for specified IP addresses only using `xhost`.
    - While remote clients cannot change `xhost` settings, every local client is able to allow access to X for everyone with e.g. `xhost +`.
 
 ## `socat` TCP/IP setup
@@ -101,7 +102,7 @@ Note that every local X client is allowed to set `xhost +`.
 ## XAUTHORITY cookie based access
 For local setups better than using `xhost` is to set up an X authentication cookie. Some information is also given on wiki page [X authentication with cookies and xhost ("No protocol specified" error)](https://github.com/mviereck/x11docker/wiki/X-authentication-with-cookies-and-xhost-(%22No-protocol-specified%22-error)).
 
- - Let's bake a cookie:
+ - Let's bake a cookie for the localhost socat TCP setup:
 ```
 Newdisplaynumber=111
 
@@ -150,4 +151,4 @@ However, if you set up an outgoing network connection with a public IP address, 
 
 The issue is: If an authorizied client accesses X over IP with the cookie, it is allowed to set `xhost +` and thus disabling authorization at all, exposing the X server to the entire world.
 
-This is at least true for the `socat` setup where the X server itself is not aware that it is also accessed over TCP. If the setup is done with `-listen tcp` instead, the X server should deny `xhost` commands from outside and allow local clients only to change `xhost` settings. _(Needs to be verified.)_
+This is at least true for the `socat` setup where the X server itself is not aware that it is also accessed over TCP. If the setup is done with `-listen tcp` instead, the X server should deny `xhost` commands from outside and allow local clients only to change `xhost` settings.
