@@ -19,28 +19,47 @@
 This recommended base allows advanced usage of x11docker and an improved X security setup.
 Some of them are probably already installed on your system.
 
-Desired commands: `xpra` `Xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
+Desired commands: `nxagent` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
  - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host.
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`xpra` `xserver-xephyr` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
-|Arch<br>Manjaro|`xpra` `xorg-server-xephyr` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS<br>openSUSE|`xpra` `xorg-x11-server-xephyr` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`xpra` `xorg-server-xephyr` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`nxagent` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
+|Arch<br>Manjaro|`nxagent` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
+|Fedora<br>CentOS<br>openSUSE|`nxagent` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
+|Alpine|`nx-libs` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
 
 #### Recommended additional base for `--gpu`
-Desired commands: `weston` `Xwayland` `xdotool`
+Desired commands: `weston` `Xwayland` `xdotool` `xpra`
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool`|
-|Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool`|
-|Fedora<br>CentOS<br>openSUSE|`weston` `xorg-x11-server-xwayland` `xdotool`|
-|Alpine|`weston` `xorg-server-xwayland` `xdotool`|
+|Debian<br>Ubuntu<br>Mint|`weston` `xwayland` `xdotool` `xpra`|
+|Arch<br>Manjaro|`weston` `xorg-server-xwayland` `xdotool` `xpra`|
+|Fedora<br>CentOS<br>openSUSE|`weston` `xorg-x11-server-xwayland` `xdotool` `xpra`|
+|Alpine|`weston` `xorg-server-xwayland` `xdotool` `xpra`|
 
 Note: This additional base is not useful with [proprietary NVIDIA driver](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container#constraints) on host for driver version <470.x.
+
+## Recommendations for packaging x11docker
+If you consider to maintain a distribution package of x11docker: Thank you very much, I feel honored!
+ - I think it is always a good strategy to minimize dependencies. Below I give some recommendations.
+ - The only essential file from this repository is script `x11docker` itself. Other files can be omitted. The desired locations are described in [README.md/installed files](https://github.com/mviereck/x11docker#installed-files).
+### Hard dependencies
+The only hard dependency to make some use of x11docker is `bash`. To run containers it also needs one of `python2|python3`.
+ - Backends `docker|podman|nerdctl` are no hard dependency because x11docker can be used as an X server wrapper for host applications as well.
+ - To set another default backend than `docker` you can create a file `/etc/x11docker/preset/default` with the content `--backend=podman`.
+   This way of configuration is explained in [README.md/option preset](https://github.com/mviereck/x11docker#preconfiguration-with---preset).
+   ```
+   $ cat /etc/x11docker/preset/default
+   --backend=podman
+   ```
+### Soft dependencies
+Most useful soft dependencies are collected in image `x11docker/xserver`. However, as of now images can't be handled by package managers.
+So I recommend to install the following:
+ - X server: One of `nxagent|Xephyr|xpra`
+ - X tools: All of `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
 
 ## Extended dependency description
 Don't worry, you probably rarely need the following bunch of information.
