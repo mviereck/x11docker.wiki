@@ -13,3 +13,8 @@ needs_root_rights=yes
 ```
 On Debian and its derivates like Ubuntu and Mint you need to install package `xserver-xorg-legacy`. 
 Depending on your hardware and system setup, you may not need line `needs_root_rights=yes`.
+
+Without this configuration you might get an error message like:
+```
+(EE) xf86OpenConsole: Cannot open virtual console 8 (Permission denied)
+```
