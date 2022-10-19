@@ -19,16 +19,16 @@
 This recommended base allows advanced usage of x11docker and an improved X security setup.
 Some of them are probably already installed on your system.
 
-Desired commands: `nxagent` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
+Desired commands: `nxagent` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit`
 
  - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host.
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`nxagent` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils`|
-|Arch<br>Manjaro|`nxagent` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo`|
-|Fedora<br>CentOS<br>openSUSE|`nxagent` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils`|
-|Alpine|`nx-libs` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`|
+|Debian<br>Ubuntu<br>Mint|`nxagent` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils` `catatonit`|
+|Arch<br>Manjaro|`nxagent` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo` `catatonit`|
+|Fedora<br>CentOS<br>openSUSE|`nxagent` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils` `catatonit`|
+|Alpine|`nx-libs` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit`|
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool` `xpra`
