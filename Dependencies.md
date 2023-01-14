@@ -5,12 +5,13 @@
  - x11docker will show terminal messages if dependencies for chosen options are missing.
 
 ## Core dependencies
-`bash`, `docker` (or `podman`) and `Xorg` (or `Xwayland`)
+`bash`, `docker` or `podman`, `jq` and `Xorg` (or `Xwayland`)
  - `bash`: Shell interpreter `bash`.
    - Already installed on most common linux distributions.
  - `docker` or `podman`: Has to be installed.
    - Look at your distributions package management or at [Docker website](https://www.docker.com/). 
    - Common package names are `docker-ce`, `docker.io` or just `docker`.
+ - `jq` or `python` to parse container json info. Most distributions come with preinstalled python.
  - An `X` server. 
    - Probably already installed. 
    - As a rule of thumb: If you have a desktop and can move your mouse, you already have an `X` server. Also recent Wayland desktops regulary ship with X server `Xwayland`.
@@ -19,16 +20,16 @@
 This recommended base allows advanced usage of x11docker and an improved X security setup.
 Some of them are probably already installed on your system.
 
-Desired commands: `nxagent` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit`
+Desired commands: `nxagent` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit` `jq`
 
  - Across all systems you can use image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all listed packages and allows x11docker to run the X server in a container. You would not need to install anything on host.
 
 |System|Package names|
 |---|---|
-|Debian<br>Ubuntu<br>Mint|`nxagent` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils` `catatonit`|
-|Arch<br>Manjaro|`nxagent` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo` `catatonit`|
-|Fedora<br>CentOS<br>openSUSE|`nxagent` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils` `catatonit`|
-|Alpine|`nx-libs` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit`|
+|Debian<br>Ubuntu<br>Mint|`nxagent` `xinit` `xauth` `xclip` `x11-xserver-utils` `x11-utils` `catatonit` `jq`|
+|Arch<br>Manjaro|`nxagent` `xorg-xinit` `xorg-xauth` `xclip` `xorg-xhost` `xorg-xrandr` `xorg-xdpyinfo` `catatonit` `jq`|
+|Fedora<br>CentOS<br>openSUSE|`nxagent` `xorg-x11-xinit` `xorg-x11-xauth` `xclip` `xorg-x11-server-utils` `xorg-x11-utils` `catatonit` `jq`|
+|Alpine|`nx-libs` `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo` `catatonit` `jq`|
 
 #### Recommended additional base for `--gpu`
 Desired commands: `weston` `Xwayland` `xdotool` `xpra`
@@ -47,19 +48,20 @@ If you consider to maintain a distribution package of x11docker: Thank you very 
  - I think it is always a good strategy to minimize dependencies. Below I give some recommendations.
  - The only essential file from this repository is script `x11docker` itself. Other files can be omitted. The desired locations are described in [README.md/installed files](https://github.com/mviereck/x11docker#installed-files).
 ### Hard dependencies
-The only hard dependency to make some use of x11docker is `bash`. To run containers it also needs one of `python2|python3`.
- - Backends `docker|podman|nerdctl` are no hard dependency because x11docker can be used as an X server wrapper for host applications as well.
- - To set another default backend than `docker` you can create a file `/etc/x11docker/preset/default` with the content `--backend=podman`.
-   This way of configuration is explained in [README.md/option preset](https://github.com/mviereck/x11docker#preconfiguration-with---preset).
-   ```
-   $ cat /etc/x11docker/preset/default
-   --backend=podman
-   ```
+The only hard dependency to make some use of x11docker is `bash`.
 ### Soft dependencies
 Most useful soft dependencies are collected in image `x11docker/xserver`. However, as of now images can't be handled by package managers.
 So I recommend to install the following:
  - X server: One of `nxagent|Xephyr|xpra`
  - X tools: All of `xinit` `xauth` `xclip` `xhost` `xrandr` `xdpyinfo`
+ - Backends `docker|podman|nerdctl` are no hard dependency because x11docker can be used as an X server wrapper for host applications as well.
+   - To run containers x11docker also needs one of `jq|python2|python3`.
+   - To set another default backend than `docker` you can create a file `/etc/x11docker/preset/default` with the content `--backend=podman`.
+   This way of configuration is explained in [README.md/option preset](https://github.com/mviereck/x11docker#preconfiguration-with---preset).
+     ```
+     $ cat /etc/x11docker/preset/default
+     --backend=podman
+     ```
 
 ## Extended dependency description
 Don't worry, you probably rarely need the following bunch of information.
@@ -115,6 +117,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`dbus-launch`|-|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
 |`diff`|-|`diffutils`|`diffutils`|`diffutils`|`diffutils`|
 |`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
+|`jq`|-|`jq`|`jq`|`jq`|`jq`|
 |`kwin_wayland`|+|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
