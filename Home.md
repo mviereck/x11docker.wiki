@@ -9,6 +9,7 @@ This wiki provides some additional information.
  - [Option `--init`: Init system in container.](https://github.com/mviereck/x11docker/wiki/Init-systems) (tini, systemd, SysVinit, runit, OpenRC, s6-overlay and elogind)
 
 ### Special setups with x11docker
+ - [Packaging x11docker](https://github.com/mviereck/x11docker/wiki/Packaging-x11docker).
  - [Installation on MS Windows.](https://github.com/mviereck/x11docker/wiki/x11docker-on-MS-Windows)
  - [NVIDIA driver in docker container.](https://github.com/mviereck/x11docker/wiki/NVIDIA-driver-support-for-docker-container)
  - [`docker build` with interactive GUI.](https://github.com/mviereck/x11docker/wiki/docker-build-with-interactive-GUI)
