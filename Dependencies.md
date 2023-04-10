@@ -93,7 +93,7 @@ Table of all possibly needed commands and their package names for all possible x
 |---|---|---|---|---|---|
 |`catatonit`|+|`catatonit`|`catatonit`|`catatonit`|`catatonit`|
 |`curl`|-|`curl`|`curl`|`curl`|`curl`|
-|`cvt`|+|`xserver-xorg-core`|`libxcvt`|`libxcvt`|`libxcvt`|
+|`cvt`|+|`xserver-xorg-core` <br> or `xcvt` |`libxcvt`|`libxcvt`|`libxcvt`|
 |`dbus-launch`|-|`dbus-x11`|`dbus`|`dbus-x11`|`dbus-x11`|
 |`diff`|-|`diffutils`|`diffutils`|`diffutils`|`diffutils`|
 |`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
