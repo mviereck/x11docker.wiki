@@ -1,4 +1,4 @@
-# SSH X forwarding
+# SSH X forwarding using ssh server on host
 You can run x11docker on remote servers with `ssh -X` like a regular X application. Example:
 ```
 # Replace localhost with address of your desired server
@@ -10,6 +10,27 @@ If your server has e.g. `Xephyr` or `nxagent` installed, you can run desktop env
 ssh -X localhost -- x11docker --desktop x11docker/lxde
 ```
 It is recommended to provide a nested X server like `nxagent` on the remote machine to allow x11docker circumventing X security leaks.
+
+# SSH X forwarding using ssh server in container
+The image must contain `xauth`and an ssh server like `openssh-server`.
+Start the container with options 
+```
+--runasroot /usr/sbin/sshd --network --cap-default -- -p 8022:22 --
+```
+You need the container IP to access the ssh server. One possibility is to check the x11docker container info file:
+```
+read infofile < <(x11docker --printinfofile --runasroot /usr/sbin/sshd --network --cap-default -- -p 8022:22 -- IMAGE)
+cat $infofile
+ip="$(cat $infofile | grep containerip | cut -d= -f2)"
+```
+Access the container with:
+```
+ssh -Y $ip
+```
+Run a GUI. If it does not appear on your ssh client but on the X server of the container, than ```ssh``` did not set the environment variables properly. For that case x11docker provides a helper script in container ```/x11docker/sshenv```. You can source it in your shell to export the environment variables.
+```
+source /x11docker/sshenv
+```
 
 # SSH with xpra
 SSH setup with xpra allows detaching and reattaching to a remote session. 
