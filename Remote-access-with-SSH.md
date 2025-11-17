@@ -27,7 +27,7 @@ Access the container with:
 ```
 ssh -Y $ip
 ```
-Run a GUI. If it does not appear on your ssh client but on the X server of the container, than ```ssh``` did not set the environment variables properly. For that case x11docker provides a helper script in container ```/x11docker/sshenv```. You can source it in your shell to export the environment variables.
+Run a GUI. If it does not appear on your ssh client but on the X server of the container, than ```ssh``` did not set the environment variables properly. For that case x11docker provides a helper script in container ```/x11docker/sshenv```. You can source it in your ssh shell to export the environment variables.
 ```
 source /x11docker/sshenv
 ```
