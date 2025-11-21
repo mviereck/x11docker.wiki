@@ -15,9 +15,11 @@ So I recommend to install the following:
  - Other tools: `catatonit`
  - Backends `docker|podman|nerdctl` are no hard dependency because x11docker can be used as an X server wrapper for host applications as well.
    - To run containers x11docker also needs one of `jq|python2|python3`.
-   - To set another default backend than `docker` you can create a file `/etc/x11docker/preset/default` with the content `--backend=podman`.
-   This way of configuration is explained in [README.md/option preset](https://github.com/mviereck/x11docker#preconfiguration-with---preset).
-     ```
-     $ cat /etc/x11docker/preset/default
-     --backend=podman
-     ```
+## Setting default backend
+To set another default backend than `docker` you can create a file `/etc/x11docker/preset/default` with the content `--backend=podman`.
+This way of configuration is explained in [README.md/option preset](https://github.com/mviereck/x11docker#preconfiguration-with---preset).
+
+```
+$ cat /etc/x11docker/preset/default
+--backend=podman
+```
