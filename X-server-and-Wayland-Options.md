@@ -8,8 +8,6 @@ For a base of recommended dependencies and their package names see [Dependencies
 ## Image x11docker/xserver
 Instead of installing dependencies on host you can provide image [`x11docker/xserver`](https://github.com/mviereck/dockerfile-x11docker-xserver) that contains all recommended packages except `Xorg`.
  - Please install recommended tools `xauth` `xclip` `xrandr` `xdpyinfo` on host nonetheless.
- - Running from console is not possible using image `x11docker/xserver` but only nested in an already running X or Wayland session.
-   To run directly from console you need `Xorg` or `weston`+`Xwayland` on host.
 
 ## Recommended base
 | | Dependencies on host | Available options |
@@ -34,12 +32,10 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--xorg` | `Xorg`| [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | √ |
 | `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | √ | √ <br>(`xpra`>v3.0) | - |
 | `--xpra2-xwayland` | `xpra` `xdotool` | √ | √ <br>(`xpra`>v3.0) | - |
-| `--weston-xwayland` | `weston` `Xwayland` | √ | √ | √ |
-| `--kwin-xwayland` | `kwin_wayland` `Xwayland` | √ | √ | √ |
+| `--weston-xwayland` | `weston` `Xwayland` | √ | √ | - |
 | `--xwayland` | `Xwayland` | - | √ | - |
 | `--xvfb` | `Xvfb` | √ | √ | √ |
-| `--weston` | `weston` | √ | √ | √ |
-| `--kwin` | `kwin_wayland` | √ | √ | √ |
+| `--weston` | `weston` | √ | √ | - |
 | `--hostwayland` | - | - | √ | - |
 | `--runx` | [`runx`](https://github.com/mviereck/runx) (MS Windows only) | - | - | - |
 | `--xwin` | `xinit` and `xauth` in Cygwin (MS Windows only) | - | - | - |
@@ -59,11 +55,9 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--xpra-xwayland` | √ | √ | √ | >=470.x |
 | `--xpra2-xwayland` | √ | √ | √ | >=470.x |
 | `--weston-xwayland` | - | √ | √ | >=470.x |
-| `--kwin-xwayland` | - | √ | √ | >=470.x |
 | `--xwayland` | - | √ | √ | >=470.x |
 | `--xvfb` | - | √ | - | √ |
 | `--weston` | - | √ | √ | >=470.x |
-| `--kwin` | - | √ | √ | >=470.x |
 | `--hostwayland` | √ | - | √ | >=470.x |
 | `--runx` | √ | √ | √ | √ (with XWin) |
 | `--xwin` | √ | √ | √ | √ |
@@ -82,7 +76,6 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--xpra-xwayland` | Like `--xpra`, additionally supporting option `--gpu`. <br> Uses Weston and Xwayland in background. <br> Supports option `--desktop`, too, but `--weston-xwayland` is more performant in desktop mode. |
 | `--xpra2-xwayland` | Like `--xpra-xwayland`, but provides a bit more performance combining image `x11docker/xserver` with `xpra` on host. |
 | `--weston-xwayland` | All-rounder: can run nested on X or Wayland in a window or on its own from console. <br> Supports GPU acceleration, scaling (2x, 3x, 4x ...) and display rotation (0°, 90°, 180°, 270°, flipped, flipped-90°, ...). |
-| `--kwin-xwayland` | Like `--weston-xwayland`, but uses KWin instead of Weston. <br> Runs in X, in Wayland and from console. |
 | `--xwayland` | Core Xwayland needs a Wayland environment to run in. <br> Fullscreen display can be moved around with `[META][LMB]`. |
 | `--xvfb` | Invisible X server for custom access e.g. with [SSH](https://github.com/mviereck/x11docker/wiki/Remote-access-with-SSH) or [HTML5](https://github.com/mviereck/x11docker/wiki/Container-applications-running-in-Browser-with-HTML5). <br> Output of environment variables with `--printenv`. |
 | `--runx` | Runs X server XWin or VcXsrv for MS Windows. |
@@ -95,5 +88,4 @@ For package names in several distributions look at [Dependencies - Table of all 
 | --- | --- |
 | `--wayland` | Automatically sets up a Wayland environment. <br> Sets some Wayland environment variables. <br> Regards option `--desktop`. |
 | `--weston` | Weston without X to run pure Wayland applications. <br> Scaling and rotation is possible. <br> Runs in X, in Wayland and from console. |
-| `--kwin` | kwin_wayland without X to run pure Wayland applications. <br> Runs in X, in Wayland and from console. |
 | `--hostwayland` | Shares host Wayland socket without X to run pure Wayland applications. <br> Needs a running Wayland compositor. |
