@@ -104,6 +104,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
 |`pactl`|-|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|
 |`perl`|-|`perl`|`perl`|`perl`|`perl`|
+|`pipewire`|-|`pipewire`|`pipewire`|`pipewire`|`pipewire`|
 |`podman`|-|`podman`|`podman`|`podman`|`podman`|
 |`pulseaudio`|-|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
 |`python2`|-|`python2`|`python2`|`python2`|`python2`|
