@@ -102,6 +102,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`jq`|-|`jq`|`jq`|`jq`|`jq`|
 |`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
+|`pactl`|-|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|
 |`perl`|-|`perl`|`perl`|`perl`|`perl`|
 |`podman`|-|`podman`|`podman`|`podman`|`podman`|
 |`pulseaudio`|-|`pulseaudio`|`pulseaudio`|`pulseaudio`|`pulseaudio`|
