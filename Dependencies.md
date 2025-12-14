@@ -62,6 +62,7 @@ Some feature options have additional dependencies on host and/or in image.
 |`--install` | `xdg-utils` | - |
 |`--lang` | - | locale sources |
 |`--launcher` | `xdg-utils` | - |
+|`--pipewire` | `pipewire` | `pipewire`|
 |`--printer` | `cups` | CUPS client library. |
 |`--pulseaudio` | `pulseaudio` | `pulseaudio` client library.|
 |`--update`<br>`--update-master` | `wget` or `curl`<br>`tar` or `unzip`<br>`xdg-utils` | - |
@@ -75,6 +76,7 @@ Images don't have obliging dependencies except for some x11docker feature option
 |`--gpu` *|`mesa-utils`<br>`mesa-utils-extra`|`mesa-demos`|`glx-utils`<br>`mesa-dri-drivers`|`mesa-demos`<br>`mesa-dri-ati`<br>`mesa-dri-intel`<br>`mesa-dri-nouveau`<br>`mesa-dri-swrast`|
 |`--gpu` Video decoding support <br> (VA-API and VDPAU) |`vainfo`<br>`libxv1`<br>`va-driver-all`<br>`vdpau-driver-all`|`libxv`<br>`libva-utils`<br>`libva`<br>`libva-intel-driver`<br>`libva-vdpau-driver`|`libXv`<br>`libva-utils`<br>`libva`<br>`libva-intel-hybrid-driver`<br>`libva-vdpau-driver`|`libxv`<br>`libva-utils`<br>`libva`<br>`libva-glx`<br>`libva-intel-driver`<br>`libva-vdpau-driver`|
 |`--lang`|`locales`|`glibc`|`glibc-locale-source`|-|
+|`--pipewire`|`pipewire` <br> Optional, depends on client: <br>`pipewire-module-alsa`<br>`pipewire-module-pulse`<br>`pipewire-module-jack` |`pipewire` <br> Optional, depends on client: <br>`pipewire-alsa`<br>`pipewire-pulse`<br>`pipewire-jack`|`pipewire` <br> Optional, depends on client: <br>`pipewire-alsa`<br>`pipewire-pulseaudio`<br>`pipewire-plugin-jack`|`pipewire` <br> Optional, depends on client: <br>`pipewire-alsa`<br>`pipewire-pulse`<br>`pipewire-jack`|
 |`--printer`|`libcups2`|`libcups`|`cups-libs`|`cups-libs`|
 |`--pulseaudio`|`libpulse0`|`libpulse`|`pulseaudio-libs`|`pulseaudio-libs`|
 |`--dbus`<br>`--hostdbus`|`dbus`|`dbus`|`dbus`|`dbus`|
@@ -98,7 +100,6 @@ Table of all possibly needed commands and their package names for all possible x
 |`diff`|-|`diffutils`|`diffutils`|`diffutils`|`diffutils`|
 |`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`jq`|-|`jq`|`jq`|`jq`|`jq`|
-|`kwin_wayland`|+|`kwin-wayland`|`kwin`|`kwin-wayland`|-|
 |`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
 |`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
 |`perl`|-|`perl`|`perl`|`perl`|`perl`|
