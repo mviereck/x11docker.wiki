@@ -128,7 +128,7 @@ docker run --rm \
 
 ## JACK
 ### JACK clients in container with PipeWire on host
-This should work with a PipeWire JACK module in image. Compare chapter [PipeWire](#pipewire).
+This should work with a PipeWire JACK module on host and in image. Compare chapter [PipeWire](#pipewire).
 ### JACK setup for docker and x11docker containers with JACK server on host
 Look at this contribution of @domichel:
 [Howto get JACK audio working with a docker container #544](https://github.com/mviereck/x11docker/issues/544)
