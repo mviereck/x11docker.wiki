@@ -85,11 +85,29 @@ Note that such a setup is [discouraged](https://www.freedesktop.org/wiki/Softwar
  - To share the system socket `/var/run/pulse/native`, the container user must be added to group `pulse-access` with `--group-add pulse-access`. `PULSE_COOKIE` is not needed in that case. 
 
 ## PipeWire
-... to be continued
+A container gets access to PipeWire sharing the PipeWire unix socket from host. Usually it is `$XDG_RUNTIME_DIR/pipewire-0`.
+ - The pipewire socket must either be in `XDG_RUNTIME_DIR` of container, or its localization can be indicated with environment variable `PIPEWIRE_RUNTIME_DIR`.
+ - For ALSA client support the container needs the PipeWire ALSA module. 
+ - For Pulseaudio client support host and container need the PipeWire Pulseaudio module.
+   - The pulseaudio socket location on host can be achieved from `pactl --info`.
+   - The Pulseaudio socket created by PipeWire has to be shared. Usually it it `$XDG_RUNTIME_DIR/pulse/native`. 
+   - The environment variable `PULSE_SERVER` must point to the pulseaudio socket in container.
+ - For package names of modules compare [wiki: Dependencies in image](https://github.com/mviereck/x11docker/wiki/dependencies#dependencies-in-image).
+
+Example:
+```
+docker run --rm \
+  -v $XDG_RUNTIME_DIR/pipewire-0:/tmp/pipewire-0 \
+  -e PIPEWIRE_RUNTIME_DIR=/tmp \
+  -v $XDG_RUNTIME_DIR/pulse/native:/tmp/pulse.socket \
+  -e PULSE_SERVER=/tmp/pulse.socket
+  ...
+```
+
 
 ## JACK
 ### JACK clients in container with PipeWire on host
-... to be continued
+This should work with a PipeWire JACK module in image. Compare chapter [PipeWire](#pipewire).
 ### JACK setup for docker and x11docker containers with JACK server on host
 Look at this contribution of @domichel:
 [Howto get JACK audio working with a docker container #544](https://github.com/mviereck/x11docker/issues/544)
