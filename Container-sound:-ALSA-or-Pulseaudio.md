@@ -1,9 +1,15 @@
-# ALSA or Pulseaudio sound in docker container
-This page describes three possible ways how to set up sound for docker containers without x11docker.
-Most common is the easy ALSA setup. A bit more advanced, but with better integration in most desktop environments is a setup with Pulseaudio.
+# Sound in docker container: PipeWire, Pulseaudio, Jack and ALSA
+This page describes some possible ways how to set up sound for docker containers without x11docker.
 
-Pulseaudio can be provided with shared unix sockets or with a TCP connection.
-Both ways need Pulseaudio server on host and Pulseaudio client library (Debian: `libpulse0`) in image. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`.
+Quite common is the easy [ALSA](https://en.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture) setup. A bit more advanced, but with better integration in most desktop environments are setup with PipeWire or Pulseaudio.
+
+[Pulseaudio](https://www.freedesktop.org/wiki/Software/PulseAudio) is a sound server that has been standard on Linux desktops for several years. 
+It can be provided with shared unix sockets or with a TCP connection.
+Both ways need Pulseaudio server on host and Pulseaudio client library (Debian: `libpulse0`) in image. x11docker supports both ways with `--pulseaudio=socket` or `--pulseaudio=tcp`. 
+
+[PipeWire](https://pipewire.org/) is the successor of Pulseaudio. It becomes the standard sound system on Linux desktops. The setup here is done with two shared sockets. x11docker provides it with option `--pipewire`.
+
+[JACK](https://jackaudio.org/) is a professional sound server system for Linux.
 
 ## ALSA
 For ALSA sound just share sound devices with `--device /dev/snd`. You would not need the more advanced Pulseaudio setup, but will have trouble if more than one application tries to access the sound hardware. x11docker provides this setup with option `--alsa`.
@@ -15,7 +21,8 @@ For ALSA sound just share sound devices with `--device /dev/snd`. You would not 
    ```
  - Applications that only support Pulseaudio can be fooled with [apulse](https://github.com/i-rinat/apulse). Example: `apulse firefox` sets up a fake Pulseaudio environment, but forwards the sound signals to ALSA.
 
-## Pulseaudio with shared socket
+## Pulseaudio
+### Pulseaudio with shared socket
 
 Create pulseaudio socket:
 ```
@@ -42,7 +49,7 @@ docker run --rm \
 ```
 The cookie will be created by pulseaudio itself.
 
-## Pulseaudio over TCP
+### Pulseaudio over TCP
 
 Get IP address from host:
 ```
@@ -70,9 +77,19 @@ pactl load-module module-native-protocol-tcp  port=34567 auth-ip-acl=$Containeri
 ```
 Be aware that the TCP module is loaded *after* container is up and running. It takes a moment until pulseaudio server is available for container applications. If TCP connection fails, check for possible `iptables` and `ufw` settings that might prohibit the connection.
 
-## Pulseaudio as system wide daemon
+### Pulseaudio as system wide daemon
 If pulseaudio runs as a system wide daemon on host, `LC_ALL=C pactl info` shows `Server String: /var/run/pulse/native` and `User Name: pulse`.
 Note that such a setup is [discouraged](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/).
  - By default pulseaudio runs under an unprivileged user. 
  - If pulseaudio runs as a system wide daemon, the [TCP](#pulseaudio-over-tcp) setup works. 
  - To share the system socket `/var/run/pulse/native`, the container user must be added to group `pulse-access` with `--group-add pulse-access`. `PULSE_COOKIE` is not needed in that case. 
+
+## PipeWire
+... to be continued
+
+## JACK
+### JACK clients in container with PipeWire on host
+... to be continued
+### JACK setup for docker and x11docker containers with JACK server on host
+Look at this contribution of @domichel:
+[Howto get JACK audio working with a docker container #544](https://github.com/mviereck/x11docker/issues/544)
