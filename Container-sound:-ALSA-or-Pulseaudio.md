@@ -104,6 +104,27 @@ docker run --rm \
   ...
 ```
 
+Instead of sharing the host Pipewire socket it is possible to create a restricted socket in `/tmp` with `pw-container`.
+It is a bit difficult to catch the output of `pw-container`. This solution writes the output to a file and than reads from it:
+```
+echo "#! /bin/bash
+# helper script to get socket path. Reading output of pw-container directly somehow not possible.
+echo \$PIPEWIRE_REMOTE >/tmp/PIPEWIRE_REMOTE
+while :; do
+  sleep 1000
+done
+" >/tmp/pw_script
+
+bash /tmp/pw_script &
+PIPEWIRE_REMOTE="$(cat /tmp/PIPEWIRE_REMOTE)"
+```
+Use it like:
+```
+docker run --rm \
+  -v $PIPEWIRE_REMOTE:$PIPEWIRE_REMOTE \
+  -e PIPEWIRE_REMOTE=$PIPEWIRE_REMOTE
+  ...
+```
 
 ## JACK
 ### JACK clients in container with PipeWire on host
