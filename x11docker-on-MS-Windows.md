@@ -1,8 +1,8 @@
 # x11docker on MS Windows
 x11docker can run natively on MS Windows electively in one of:
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
-   - x11docker is supposed to run in WSL2, too. This is barely tested yet. Feedback is appreciated whether it works or fails. 
    - In WSL2 x11docker defaults to use a native Docker installation within WSL2. To use the Docker-for-win MobyVM instead, add option `--mobyvm`.
+   - `WSL2g` provides an X server on its own. There you can use nested X servers like e.g. `Xepyhr`. If available, `WSLg` is the most recommend environment to run x11docker on MS Windows.
  - [Cygwin](https://www.cygwin.com/) 
  - [MSYS2](https://www.msys2.org/)
 
@@ -14,7 +14,9 @@ x11docker on MS Windows provides basic functionality, but misses some features a
  - Provide an X server to allow graphical Linux applications.
 
 ### X server
-x11docker needs an X server on MS Windows. The X server can bei either XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
+x11docker needs an X server on MS Windows. 
+ - `WSLg` provides an X server on its own. There you can additionally use nested X servers like `Xephyr` or simply option `--hostdisplay`.
+ - Older WSL and WSL 2, and Cygwin or MSYS2 need XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
  - In Cygwin it is enough to install packages `xinit`, `xauth` and `xhost` using the Cygwin installer. That provides X server XWin. 
  - In WSL and WSL2 you need to install [`runx`](https://github.com/mviereck/runx) and `xhost` to provide X server VcXsrv or XWin.
  - In MSYS2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv.
@@ -29,7 +31,7 @@ x11docker needs an X server on MS Windows. The X server can bei either XWin from
      - Same issue might occur with option `--home`. You can specify another home base folder with e.g. `--homebasedir=D:/x11docker/home`.
 
 
- - Firewall settings in Windows can cause issues for container applications accessing the X server. 
+ - Firewall settings in Windows can cause issues for container applications accessing X servers `Xwin` or `Vcxsrv`. 
    If everything starts up without an obvious error, but no application window appears, have a look at ticket [#108](https://github.com/mviereck/x11docker/issues/108).
    ![Firewall](https://user-images.githubusercontent.com/6628437/52170408-c86a0d00-2749-11e9-8b73-ebc8801c3353.png)
 
