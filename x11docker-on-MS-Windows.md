@@ -3,13 +3,15 @@ x11docker can run natively on MS Windows electively in one of:
  - [WSL (Windows subsystem for Linux)](https://docs.microsoft.com/en-us/windows/wsl/about)
    - In WSL2 x11docker defaults to use a native Docker installation within WSL2. To use the Docker-for-win MobyVM instead, add option `--mobyvm`.
    - `WSL2g` provides an X server on its own. There you can use nested X servers like e.g. `Xepyhr`. If available, `WSLg` is the most recommend environment to run x11docker on MS Windows.
- - [Cygwin](https://www.cygwin.com/) 
+ - [Cygwin](https://www.cygwin.com/)
  - [MSYS2](https://www.msys2.org/)
+
 
 x11docker on MS Windows provides basic functionality, but misses some features available on Linux. For example,  options `--webcam`, `--pulseaudio` and `--printer` do not work. However, running in a Linux VM instead of running directly on MS Windows is fully supported.
 
 ## Installation
  - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation). 
+   - In Cygwin and MSYS2 please install package `procps`. 
    - For the [shortest way](https://github.com/mviereck/x11docker#shortest-way-for-first-installation) you might need to install `curl` first.
  - Provide an X server to allow graphical Linux applications.
 
