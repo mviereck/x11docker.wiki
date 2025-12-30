@@ -101,6 +101,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`docker`|-|`docker.io` or `docker-ce`|`docker`|`docker`|`docker`|
 |`jq`|-|`jq`|`jq`|`jq`|`jq`|
 |`lpstat`|-|`cups`|`cups`|`cups`|`cups`|
+| (library)<br> libdecor plugin cairo|+|`libdecor-0-plugin-1-cairo`|`libdecor`|`libdecor`|`libdecor`|
 |`nxagent`|+|`nxagent`|`nxagent`|`nxagent`|`nx-libs`|
 |`pactl`|-|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|`pulseaudio-utils`|
 |`perl`|-|`perl`|`perl`|`perl`|`perl`|
