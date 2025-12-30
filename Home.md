@@ -39,6 +39,8 @@ This wiki provides some additional information.
 #### Citeable paper at JOSS
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01349/status.svg)](https://doi.org/10.21105/joss.01349)
 #### Blog posts
+ - Joel Kitching:
+   - [GNOME development with x11docker containers](https://joelkitching.com/writing/x11docker-gnome-containers/)
  - Steve Jordahl: 
    - [Desktop Docker (1/3): Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-1-linux-graphical-containers/)
    - [Desktop Docker (2/3): Secure Linux Graphical Containers.](https://www.cbtechinc.com/desktop-docker-2-secure-linux-graphical-containers/)
