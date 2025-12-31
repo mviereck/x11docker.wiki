@@ -32,10 +32,11 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--xorg` | `Xorg`| [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | [(√)](https://github.com/mviereck/x11docker/wiki/Setup-for-option---xorg) | √ |
 | `--xpra-xwayland` | `xpra` `weston` `Xwayland` `xdotool` | √ | √ <br>(`xpra`>v3.0) | - |
 | `--xpra2-xwayland` | `xpra` `xdotool` | √ | √ <br>(`xpra`>v3.0) | - |
-| `--weston-xwayland` | `weston` `Xwayland` | √ | √ | - |
+| `--weston-xwayland` | `weston` `Xwayland` | √ | √ | √ |
 | `--xwayland` | `Xwayland` | - | √ | - |
+| `--satellite` | `Xwayland-satellite` | - | √ | - |
 | `--xvfb` | `Xvfb` | √ | √ | √ |
-| `--weston` | `weston` | √ | √ | - |
+| `--weston` | `weston` | √ | √ | √ |
 | `--hostwayland` | - | - | √ | - |
 | `--runx` | [`runx`](https://github.com/mviereck/runx) (MS Windows only) | - | - | - |
 | `--xwin` | `xinit` and `xauth` in Cygwin (MS Windows only) | - | - | - |
