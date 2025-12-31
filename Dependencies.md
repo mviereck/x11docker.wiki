@@ -134,6 +134,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`xrandr`|+|`x11-xserver-utils`|`xorg-xrandr`|`xorg-x11-server-utils`|`xrandr`|
 |`Xvfb`|+|`xvfb`|`xorg-server-xvfb`|`xorg-x11-server-Xvfb`|`xvfb`|
 |`Xwayland`|+|`xwayland`|`xorg-server-xwayland`|`xorg-x11-server-Xwayland`|`xorg-server-xwayland`|
+|`Xwayland-satellite`|+|-|`xwayland-satellite`|`xwayland-satellite`|`xwayland-satellite`|
 |`xwininfo`|+|`x11-utils`|`xorg-xwininfo`|`xorg-x11-utils`|`xwininfo`|
 |(Debian X wrapper<br>for `--xorg`)|+|`xserver-xorg-legacy`|-|-|-|
 
