@@ -44,7 +44,7 @@ For package names in several distributions look at [Dependencies - Table of all 
 | `--weston` | `weston` | √ | √ | √ |
 | `--hostwayland` | - | - | √ | - |
 | `--runx` | [`runx`](https://github.com/mviereck/runx) (MS Windows only) | - | - | - |
-| `--xwin` | `xinit` and `xauth` in Cygwin (MS Windows only) | - | - | - |
+| `--xwin` | `xinit`, `xwininfo` and `xauth` in Cygwin (MS Windows only) | - | - | - |
 
 # Description
 
