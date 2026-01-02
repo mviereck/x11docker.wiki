@@ -19,7 +19,7 @@ x11docker on MS Windows provides basic functionality, but misses some features a
 x11docker needs an X server on MS Windows. 
  - `WSLg` provides an X server on its own. There you can additionally use nested X servers like `Xephyr` or simply option `--hostdisplay`.
  - Older WSL and WSL 2, and Cygwin or MSYS2 need XWin from Cygwin/X or [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
- - In Cygwin it is enough to install packages `xinit`, `xauth` and `xhost` using the Cygwin installer. That provides X server XWin. 
+ - In Cygwin it is enough to install packages `xinit`, `xauth`, `xwininfo` and `xhost` using the Cygwin installer. That provides X server XWin. 
  - In WSL and WSL2 you need to install [`runx`](https://github.com/mviereck/runx) and `xhost` to provide X server VcXsrv or XWin.
  - In MSYS2 you need to install [`runx`](https://github.com/mviereck/runx) to provide X server VcXsrv.
    - In MSYS2 only X server VcXsrv is supported by `runx`. XWin is not supported in MSYS2.
