@@ -13,7 +13,6 @@ x11docker on MS Windows provides basic functionality, but misses some features a
  - To install x11docker in one of MSYS2, Cygwin or WSL follow the general [installation instructions](https://github.com/mviereck/x11docker#installation). 
    - In WSL please install `ipcalc`.
    - In Cygwin and MSYS2 please install package `procps`. 
-   - For the [shortest way](https://github.com/mviereck/x11docker#shortest-way-for-first-installation) you might need to install `curl` first.
  - Provide an X server to allow graphical Linux applications.
 
 ### X server
