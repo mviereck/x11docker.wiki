@@ -118,6 +118,7 @@ Table of all possibly needed commands and their package names for all possible x
 |`weston`|+|`weston`|`weston`|`weston`|`weston`|
 |`wmctrl`|+|`wmctrl`|`wmctrl`|`wmctrl`|`wmctrl`|
 |`wget`|-|`wget`|`wget`|`wget`|`wget`|
+|`wl-copy` `wl-paste`|+|`wl-clipboard`|`wl-clipboard`|`wl-clipboard`|`wl-clipboard`|
 |`xauth`|+|`xauth`|`xorg-xauth`|`xorg-x11-xauth`|`xauth`|
 |`xbindkeys`|+|`xbindkeys`|`xbindkeys`|`xbindkeys`|`xbindkeys`|
 |`xclip`|+|`xclip`|`xclip`|`xclip`|`xclip`|
