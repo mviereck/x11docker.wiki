@@ -39,6 +39,8 @@ This wiki provides some additional information.
 #### Citeable paper at JOSS
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01349/status.svg)](https://doi.org/10.21105/joss.01349)
 #### Blog posts
+ - recluzegeek:
+   - [Full Linux Desktop with x11docker](https://blog.recluzegeek.com/posts/full-linux-desktop-x11docker/)
  - Joel Kitching:
    - [GNOME development with x11docker containers](https://joelkitching.com/writing/x11docker-gnome-containers/)
  - Steve Jordahl: 
